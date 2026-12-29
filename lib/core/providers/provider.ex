@@ -20,9 +20,9 @@ defmodule Core.Providers.Provider do
   end
 
   cloak do
-    vault(Core.Vault)
-    attributes([:credentials])
-    on_decrypt({__MODULE__, :authorize_decrypt, []})
+    vault Core.Vault
+    attributes [:credentials]
+    on_decrypt {__MODULE__, :authorize_decrypt, []}
   end
 
   actions do

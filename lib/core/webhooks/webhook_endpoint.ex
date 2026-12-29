@@ -23,8 +23,9 @@ defmodule Core.Webhooks.WebhookEndpoint do
   end
 
   cloak do
-    vault(Core.Vault)
-    attributes([:secret])
+    vault Core.Vault
+    attributes [:secret]
+    on_decrypt {__MODULE__, :authorize_decrypt, []}
   end
 
   actions do
@@ -121,5 +122,14 @@ defmodule Core.Webhooks.WebhookEndpoint do
       allow_nil? false
       public? true
     end
+  end
+
+  @doc false
+  # O secret só é decifrado internamente (assinatura das entregas); o cliente
+  # o recebe apenas na criação e na rotação.
+  def authorize_decrypt(_resource, _records, _field, context) do
+    if is_nil(Map.get(context, :actor)),
+      do: :ok,
+      else: {:error, Ash.Error.Forbidden.exception([])}
   end
 end

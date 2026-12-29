@@ -69,7 +69,8 @@ config :gateway,
   dev_routes: true,
   token_signing_secret: "h8Y7TlgUrtU7J1WEyhKUmLruaP3Sc1hX",
   # permite webhooks para http://localhost em desenvolvimento
-  allow_http_webhooks: true
+  allow_http_webhooks: true,
+  allow_private_webhook_targets: true
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"

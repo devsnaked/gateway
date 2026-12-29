@@ -79,6 +79,7 @@ defmodule Core.Payments.Charge do
       description "QR emitido pelo provedor (interno)."
       accept [:pix_copy_paste, :expires_at]
       validate attribute_equals(:status, :pending)
+      change {Core.Webhooks.Changes.PublishStatusChange, event: "charge.created"}
     end
 
     update :mark_failed do
@@ -86,6 +87,7 @@ defmodule Core.Payments.Charge do
       accept [:failure_reason]
       validate attribute_equals(:status, :pending)
       change set_attribute(:status, :failed)
+      change Core.Webhooks.Changes.PublishStatusChange
     end
 
     update :mark_paid do
@@ -94,6 +96,7 @@ defmodule Core.Payments.Charge do
       validate attribute_in(:status, [:pending, :expired])
       change set_attribute(:status, :paid)
       change set_attribute(:paid_at, &DateTime.utc_now/0)
+      change Core.Webhooks.Changes.PublishStatusChange
     end
 
     update :mark_refunded do
@@ -102,6 +105,7 @@ defmodule Core.Payments.Charge do
       validate attribute_equals(:status, :paid)
       change set_attribute(:status, :refunded)
       change set_attribute(:refunded_at, &DateTime.utc_now/0)
+      change Core.Webhooks.Changes.PublishStatusChange
     end
 
     update :check_expiration do
@@ -110,6 +114,7 @@ defmodule Core.Payments.Charge do
       accept []
       validate attribute_equals(:status, :pending)
       change Core.Payments.Changes.CheckChargeExpiration
+      change Core.Webhooks.Changes.PublishStatusChange
     end
   end
 

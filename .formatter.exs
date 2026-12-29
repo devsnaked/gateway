@@ -1,6 +1,7 @@
 [
   import_deps: [
     :ash_authentication,
+    :ash_cloak,
     :ash_oban,
     :oban,
     :ash_json_api,

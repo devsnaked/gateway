@@ -87,6 +87,7 @@ defmodule Core.Payments.Payout do
       accept []
       validate attribute_equals(:status, :authorized)
       change Core.Payments.Changes.ConfirmPayout
+      change Core.Webhooks.Changes.PublishStatusChange
     end
 
     update :sync do
@@ -95,6 +96,7 @@ defmodule Core.Payments.Payout do
       accept []
       validate attribute_equals(:status, :processing)
       change Core.Payments.Changes.SyncPayout
+      change Core.Webhooks.Changes.PublishStatusChange
     end
 
     update :mark_completed do
@@ -103,6 +105,7 @@ defmodule Core.Payments.Payout do
       validate attribute_in(:status, [:authorized, :processing])
       change set_attribute(:status, :completed)
       change set_attribute(:completed_at, &DateTime.utc_now/0)
+      change Core.Webhooks.Changes.PublishStatusChange
     end
 
     update :mark_failed do
@@ -110,6 +113,7 @@ defmodule Core.Payments.Payout do
       accept [:failure_code, :failure_reason]
       validate attribute_in(:status, [:created, :authorized, :processing])
       change set_attribute(:status, :failed)
+      change Core.Webhooks.Changes.PublishStatusChange
     end
 
     update :mark_failed_after_retries do
@@ -117,6 +121,7 @@ defmodule Core.Payments.Payout do
       accept []
       change set_attribute(:status, :failed)
       change set_attribute(:failure_reason, "confirmation failed after retries")
+      change Core.Webhooks.Changes.PublishStatusChange
     end
 
     update :mark_returned do
@@ -124,6 +129,7 @@ defmodule Core.Payments.Payout do
       accept []
       validate attribute_equals(:status, :completed)
       change set_attribute(:status, :returned)
+      change Core.Webhooks.Changes.PublishStatusChange
     end
   end
 

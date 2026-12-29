@@ -25,7 +25,7 @@ defmodule Core.Webhooks.WebhookEndpointTest do
       ]).rows
 
     refute encrypted =~ secret
-    assert Ash.load!(endpoint, :secret, actor: developer).secret == secret
+    assert Ash.load!(endpoint, :secret, authorize?: false).secret == secret
   end
 
   test "ignora secret enviado pelo cliente", %{developer: developer} do
@@ -35,7 +35,7 @@ defmodule Core.Webhooks.WebhookEndpointTest do
         actor: developer
       )
 
-    refute Ash.load!(endpoint, :secret, actor: developer).secret == "whsec_meu"
+    refute Ash.load!(endpoint, :secret, authorize?: false).secret == "whsec_meu"
   end
 
   test "rotação troca o secret", %{developer: developer} do
@@ -43,7 +43,7 @@ defmodule Core.Webhooks.WebhookEndpointTest do
     rotated = Webhooks.rotate_webhook_secret!(endpoint, actor: developer)
 
     assert rotated.__metadata__.secret != endpoint.__metadata__.secret
-    assert Ash.load!(rotated, :secret, actor: developer).secret == rotated.__metadata__.secret
+    assert Ash.load!(rotated, :secret, authorize?: false).secret == rotated.__metadata__.secret
   end
 
   test "valida URL e eventos", %{developer: developer} do

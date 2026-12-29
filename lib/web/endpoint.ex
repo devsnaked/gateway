@@ -45,6 +45,8 @@ defmodule Web.Endpoint do
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json, AshJsonApi.Plug.Parser],
     pass: ["*/*"],
+    # webhooks de provedor precisam do corpo bruto para validar a assinatura
+    body_reader: {Web.CacheBodyReader, :read_body, []},
     json_decoder: Phoenix.json_library()
 
   plug Plug.MethodOverride

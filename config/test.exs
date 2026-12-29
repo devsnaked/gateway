@@ -2,14 +2,17 @@ import Config
 
 config :gateway,
   token_signing_secret: "06McTc3fLKyQ/zFJhC9D9vJ1L2ujfRXm",
-  allow_http_webhooks: true
+  allow_http_webhooks: true,
+  allow_private_webhook_targets: true
 
 config :bcrypt_elixir, log_rounds: 1
 config :gateway, Oban, testing: :manual
 
-# Chamadas HTTP aos provedores são atendidas por stubs (Req.Test) nos testes
+# Chamadas HTTP aos provedores e aos endpoints dos clientes são atendidas por stubs (Req.Test)
 config :gateway, Core.Providers.BrasilCash,
   req_options: [plug: {Req.Test, Core.Providers.BrasilCash}]
+
+config :gateway, Core.Webhooks.Delivery, req_options: [plug: {Req.Test, Core.Webhooks.Delivery}]
 
 config :gateway, Core.Vault,
   ciphers: [

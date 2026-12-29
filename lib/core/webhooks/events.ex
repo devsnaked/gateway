@@ -10,6 +10,7 @@ defmodule Core.Webhooks.Events do
     payout.processing
     payout.completed
     payout.failed
+    payout.returned
   )
 
   @spec all() :: [String.t()]

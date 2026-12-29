@@ -50,6 +50,12 @@ defmodule Web.Router do
     forward "/", Web.AshJsonApiRouter
   end
 
+  scope "/webhooks", Web do
+    pipe_through :api
+
+    post "/providers/:provider_id", ProviderWebhookController, :create
+  end
+
   scope "/api", Web do
     pipe_through :api
 
