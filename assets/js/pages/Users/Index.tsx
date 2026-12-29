@@ -70,8 +70,8 @@ export default function UsersIndex({ filters, users, roles, merchants }: Props) 
       ? [
           {
             key: "actions",
-            header: t("common.actions"),
-            className: "w-16 text-right",
+            header: "",
+            className: "w-12 text-right",
             cell: (row: AccessUser) => <UserRowActions user={row} roles={roles} merchants={merchants} />,
           },
         ]

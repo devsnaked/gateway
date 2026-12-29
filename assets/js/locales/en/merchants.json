@@ -58,14 +58,14 @@
       "selectProvider": "Select the provider",
       "noProviders": "No active provider available for this method.",
       "priorityHint": "From 1 to 100. The lowest number is tried first.",
-      "deleteLabel": "Delete {{name}} route",
       "deleteTitle": "Delete route?",
       "deleteDescription": "{{name}} will no longer be used for this merchant's {{method}}.",
       "toast": {
         "added": "Route added",
         "updated": "Route updated",
         "deleted": "Route deleted"
-      }
+      },
+      "actionsFor": "Actions for route {{name}}"
     }
   }
 }

@@ -6,12 +6,12 @@ import { toast } from "sonner";
 
 import { CursorPagination } from "@/components/cursor-pagination";
 import { DataTable, type Column } from "@/components/data-table";
-import { ConfirmAction } from "@/components/integration/confirm-action";
 import { MerchantFilter } from "@/components/integration/merchant-filter";
 import { SecretDialog } from "@/components/integration/secret-dialog";
 import { SignatureHelp } from "@/components/integration/signature-help";
 import { WebhookFormDialog } from "@/components/integration/webhook-form-dialog";
 import { PageHeader } from "@/components/page-header";
+import { RowActions } from "@/components/row-actions";
 import { StatusBadge } from "@/components/status-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -75,15 +75,18 @@ export default function WebhooksIndex({
     {
       key: "events",
       header: t("integration.webhooks.fields.events"),
-      cell: (row) => (
-        <div className="flex max-w-xs flex-wrap gap-1">
-          {row.events.map((event) => (
-            <Badge key={event} variant="secondary">
-              {t(`integration.events.${event}`, { defaultValue: event })}
-            </Badge>
-          ))}
-        </div>
-      ),
+      cell: (row) =>
+        row.events.length === eventsCatalog.length ? (
+          <Badge variant="secondary">{t("integration.webhooks.allEvents")}</Badge>
+        ) : (
+          <div className="flex max-w-xs flex-wrap gap-1">
+            {row.events.map((event) => (
+              <Badge key={event} variant="secondary">
+                {t(`integration.events.${event}`, { defaultValue: event })}
+              </Badge>
+            ))}
+          </div>
+        ),
     },
     {
       key: "active",
@@ -97,58 +100,42 @@ export default function WebhooksIndex({
       ? [
           {
             key: "actions",
-            header: t("common.actions"),
-            className: "text-right",
+            header: "",
+            className: "w-12 text-right",
             cell: (row: WebhookEndpoint) => (
-              <div className="flex justify-end gap-1">
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={t("common.edit")}
-                  title={t("common.edit")}
-                  onClick={() => setForm({ open: true, key: form.key + 1, endpoint: row })}
-                >
-                  <Pencil />
-                </Button>
-                <ConfirmAction
-                  trigger={
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={t("integration.webhooks.rotate.action")}
-                      title={t("integration.webhooks.rotate.action")}
-                    >
-                      <KeyRound />
-                    </Button>
-                  }
-                  title={t("integration.webhooks.rotate.title")}
-                  description={t("integration.webhooks.rotate.description")}
-                  confirmLabel={t("integration.webhooks.rotate.confirm")}
-                  onConfirm={() =>
-                    router.post(`/webhooks/${row.id}/rotate`, {}, notify(t("integration.webhooks.rotate.success")))
-                  }
-                />
-                <ConfirmAction
-                  trigger={
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      className="text-destructive"
-                      aria-label={t("common.delete")}
-                      title={t("common.delete")}
-                    >
-                      <Trash2 />
-                    </Button>
-                  }
-                  title={t("integration.webhooks.delete.title")}
-                  description={t("integration.webhooks.delete.description", { url: row.url })}
-                  confirmLabel={t("common.delete")}
-                  destructive
-                  onConfirm={() =>
-                    router.delete(`/webhooks/${row.id}`, notify(t("integration.webhooks.delete.success")))
-                  }
-                />
-              </div>
+              <RowActions
+                label={t("integration.webhooks.actionsFor", { url: row.url })}
+                testId={`webhook-actions-${row.url}`}
+                actions={[
+                  {
+                    label: t("common.edit"),
+                    icon: Pencil,
+                    onSelect: () => setForm({ open: true, key: form.key + 1, endpoint: row }),
+                  },
+                  {
+                    label: t("integration.webhooks.rotate.action"),
+                    icon: KeyRound,
+                    confirm: {
+                      title: t("integration.webhooks.rotate.title"),
+                      description: t("integration.webhooks.rotate.description"),
+                      confirmLabel: t("integration.webhooks.rotate.confirm"),
+                    },
+                    onSelect: () =>
+                      router.post(`/webhooks/${row.id}/rotate`, {}, notify(t("integration.webhooks.rotate.success"))),
+                  },
+                  {
+                    label: t("common.delete"),
+                    icon: Trash2,
+                    destructive: true,
+                    confirm: {
+                      title: t("integration.webhooks.delete.title"),
+                      description: t("integration.webhooks.delete.description", { url: row.url }),
+                      confirmLabel: t("common.delete"),
+                    },
+                    onSelect: () => router.delete(`/webhooks/${row.id}`, notify(t("integration.webhooks.delete.success"))),
+                  },
+                ]}
+              />
             ),
           },
         ]
@@ -205,25 +192,27 @@ export default function WebhooksIndex({
       ? [
           {
             key: "actions",
-            header: t("common.actions"),
-            className: "text-right",
-            cell: (row: WebhookDelivery) =>
-              row.status !== "delivered" && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    router.post(
-                      `/webhook-deliveries/${row.id}/redeliver`,
-                      {},
-                      notify(t("integration.webhooks.redeliver.success")),
-                    )
-                  }
-                >
-                  <RotateCw />
-                  {t("integration.webhooks.redeliver.action")}
-                </Button>
-              ),
+            header: "",
+            className: "w-12 text-right",
+            cell: (row: WebhookDelivery) => (
+              <RowActions
+                label={t("integration.webhooks.deliveryActions")}
+                testId={`delivery-actions-${row.id}`}
+                actions={[
+                  {
+                    label: t("integration.webhooks.redeliver.action"),
+                    icon: RotateCw,
+                    visible: row.status !== "delivered",
+                    onSelect: () =>
+                      router.post(
+                        `/webhook-deliveries/${row.id}/redeliver`,
+                        {},
+                        notify(t("integration.webhooks.redeliver.success")),
+                      ),
+                  },
+                ]}
+              />
+            ),
           },
         ]
       : []),

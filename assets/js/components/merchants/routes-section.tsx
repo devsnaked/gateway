@@ -5,19 +5,8 @@ import { toast } from "sonner";
 
 import { DataTable, type Column } from "@/components/data-table";
 import { AddRouteDialog } from "@/components/merchants/add-route-dialog";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import { RowActions } from "@/components/row-actions";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -90,45 +79,33 @@ export function RoutesSection({
       ? [
           {
             key: "actions",
-            header: t("common.actions"),
-            className: "w-20 text-right",
+            header: "",
+            className: "w-12 text-right",
             cell: (row: MerchantRoute) => (
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={t("merchants.routes.deleteLabel", { name: row.provider.name })}
-                  >
-                    <Trash2 />
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>{t("merchants.routes.deleteTitle")}</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      {t("merchants.routes.deleteDescription", {
+              <RowActions
+                label={t("merchants.routes.actionsFor", { name: row.provider.name })}
+                testId={`route-actions-${row.provider.name}`}
+                actions={[
+                  {
+                    label: t("common.delete"),
+                    icon: Trash2,
+                    destructive: true,
+                    confirm: {
+                      title: t("merchants.routes.deleteTitle"),
+                      description: t("merchants.routes.deleteDescription", {
                         name: row.provider.name,
                         method: t(`merchants.routes.methods.${row.method}`),
-                      })}
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-                    <AlertDialogAction
-                      variant="destructive"
-                      onClick={() =>
-                        router.delete(`/routes/${row.id}`, {
-                          ...VISIT,
-                          onSuccess: () => toast.success(t("merchants.routes.toast.deleted")),
-                        })
-                      }
-                    >
-                      {t("common.delete")}
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
+                      }),
+                      confirmLabel: t("common.delete"),
+                    },
+                    onSelect: () =>
+                      router.delete(`/routes/${row.id}`, {
+                        ...VISIT,
+                        onSuccess: () => toast.success(t("merchants.routes.toast.deleted")),
+                      }),
+                  },
+                ]}
+              />
             ),
           },
         ]

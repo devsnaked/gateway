@@ -58,14 +58,14 @@
       "selectProvider": "Selecione o provedor",
       "noProviders": "Nenhum provedor ativo disponível para este método.",
       "priorityHint": "De 1 a 100. O menor número é tentado primeiro.",
-      "deleteLabel": "Excluir rota de {{name}}",
       "deleteTitle": "Excluir rota?",
       "deleteDescription": "{{name}} deixa de ser usado para {{method}} deste cliente.",
       "toast": {
         "added": "Rota adicionada",
         "updated": "Rota atualizada",
         "deleted": "Rota excluída"
-      }
+      },
+      "actionsFor": "Ações da rota {{name}}"
     }
   }
 }

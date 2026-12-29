@@ -25,11 +25,13 @@ test("developer cria uma chave, vê o segredo uma vez e a revoga", async ({ page
 
   const row = page.getByRole("row").filter({ hasText: name });
   await expect(row).toContainText("Ativo");
-  await row.getByRole("button", { name: "Revogar" }).click();
+  await row.getByRole("button", { name: `Ações da chave ${name}` }).click();
+  await page.getByRole("menuitem", { name: "Revogar" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Revogar" }).click();
 
   await expect(row).toContainText("Revogada");
-  await expect(row.getByRole("button", { name: "Revogar" })).toHaveCount(0);
+  // Revogada não tem mais ações: o menu some
+  await expect(row.getByRole("button", { name: `Ações da chave ${name}` })).toHaveCount(0);
 });
 
 test("developer vê endpoints e entregas com falha e cria um endpoint", async ({ page }) => {
@@ -45,7 +47,9 @@ test("developer vê endpoints e entregas com falha e cria um endpoint", async ({
   const failed = page.getByRole("row").filter({ hasText: "HTTP 500" }).first();
   await expect(failed).toContainText("Falhou");
   await expect(failed).toContainText("https://loja.e2e.local/hooks");
-  await expect(failed.getByRole("button", { name: "Reenviar" })).toBeVisible();
+  await failed.getByRole("button", { name: "Ações da entrega" }).click();
+  await expect(page.getByRole("menuitem", { name: "Reenviar" })).toBeVisible();
+  await page.keyboard.press("Escape");
 
   await page.getByRole("tab", { name: "Endpoints" }).click();
   await page.getByRole("button", { name: "Novo endpoint" }).click();
@@ -56,7 +60,16 @@ test("developer vê endpoints e entregas com falha e cria um endpoint", async ({
 
   await expect(page.getByTestId("revealed-secret")).toHaveValue(/^whsec_/);
   await page.getByTestId("secret-dialog").getByRole("button", { name: "Fechar", exact: true }).click();
-  await expect(page.getByRole("row").filter({ hasText: url })).toBeVisible();
+  const created = page.getByRole("row").filter({ hasText: url });
+  await expect(created).toBeVisible();
+
+  // Ações do endpoint ficam no menu ⋯; excluir pede confirmação
+  await created.getByRole("button", { name: `Ações do endpoint ${url}` }).click();
+  await expect(page.getByRole("menuitem", { name: "Editar" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Gerar novo segredo" })).toBeVisible();
+  await page.getByRole("menuitem", { name: "Excluir" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Excluir" }).click();
+  await expect(created).toHaveCount(0);
 });
 
 test("cliente sem permissão não vê Chaves de API nem Webhooks", async ({ page }) => {

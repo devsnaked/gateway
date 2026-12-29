@@ -23,7 +23,7 @@ Gateway de pagamentos Pix multi-provedor. Phoenix 1.8 + Ash 3 (AshPostgres, AshO
 - Ações escondidas com `useCan()` e barradas no backend.
 - Página = rota em `lib/web/router.ex` + controller `render_inertia("Area/Page")` + `assets/js/pages/Area/Page.tsx`. Padrões em `charge_controller.ex` e `pages/Charges/*`.
 - Tela nova do painel entra em `assets/js/lib/navigation.ts` (sidebar, breadcrumb e busca Ctrl+K usam a mesma lista, filtrada por permissão). Rotas: `/` é a home pública, o painel começa em `/dashboard`.
-- Use os componentes do painel: `StatusBadge`, `ModeBadge`, `CopyValue` (IDs), `DataTable` (Skeleton e estado vazio), `PageHeader`, `DetailList`. Valores com `tabular-nums`; cores só por tokens (`primary`, `chart-*`).
+- Use os componentes do painel: `StatusBadge`, `ModeBadge`, `CopyValue` (IDs), `DataTable` (Skeleton e estado vazio), `PageHeader`, `DetailList`. Ações de linha sempre no menu ⋯ com `RowActions` (confirmação embutida; ações destrutivas por último). Valores com `tabular-nums`; cores só por tokens (`primary`, `chart-*`).
 - Dados de demonstração no dev: `mix demo.seed` (usuários por papel no README).
 - Mudou a API v1 (campos, status, eventos, erros)? Atualize a documentação do painel: `assets/js/locales/*/docs.json`, `assets/js/lib/docs-samples.ts` e `pages/Docs/Index.tsx`.
 

@@ -56,7 +56,8 @@
         "title": "New key secret",
         "description": "Send this value in the Authorization: Bearer header of API calls.",
         "warning": "This is the only time the secret is shown. Copy it and keep it somewhere safe; if you lose it, revoke the key and create another."
-      }
+      },
+      "actionsFor": "Actions for key {{name}}"
     },
     "webhooks": {
       "title": "Webhooks",
@@ -115,7 +116,10 @@
         "step2": "Compute the HMAC-SHA256 of \"t.body\" (the timestamp, a dot and the raw request body, without reformatting the JSON) with the endpoint secret, as hex.",
         "step3": "Compare it to v1 in constant time and reject timestamps older than 5 minutes to prevent replay.",
         "step4": "Reply 2xx quickly. Failures are retried with growing delays; use the event id to ignore repeats."
-      }
+      },
+      "actionsFor": "Actions for endpoint {{url}}",
+      "deliveryActions": "Delivery actions",
+      "allEvents": "All events"
     }
   }
 }

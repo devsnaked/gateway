@@ -6,13 +6,12 @@ import { toast } from "sonner";
 import { CursorPagination } from "@/components/cursor-pagination";
 import { DataTable, type Column } from "@/components/data-table";
 import { ApiKeyFormDialog } from "@/components/integration/api-key-form-dialog";
-import { ConfirmAction } from "@/components/integration/confirm-action";
 import { MerchantFilter } from "@/components/integration/merchant-filter";
 import { SecretDialog } from "@/components/integration/secret-dialog";
 import { ModeBadge } from "@/components/mode-badge";
 import { PageHeader } from "@/components/page-header";
+import { RowActions } from "@/components/row-actions";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { useCan } from "@/hooks/use-can";
 import { formatDateTime } from "@/lib/format";
 import type { Page } from "@/types";
@@ -90,34 +89,37 @@ export default function ApiKeysIndex({ revealedSecret, permissionsCatalog, filte
       ? [
           {
             key: "actions",
-            header: t("common.actions"),
-            className: "text-right",
-            cell: (row: ApiKey) =>
-              !row.revokedAt && (
-                <ConfirmAction
-                  trigger={
-                    <Button variant="ghost" size="sm" className="text-destructive">
-                      <Ban />
-                      {t("integration.apiKeys.revoke.action")}
-                    </Button>
-                  }
-                  title={t("integration.apiKeys.revoke.title", { name: row.name })}
-                  description={t("integration.apiKeys.revoke.description")}
-                  confirmLabel={t("integration.apiKeys.revoke.action")}
-                  destructive
-                  onConfirm={() =>
-                    router.post(
-                      `/api-keys/${row.id}/revoke`,
-                      {},
-                      {
-                        preserveScroll: true,
-                        onSuccess: () => toast.success(t("integration.apiKeys.revoke.success")),
-                        onError: (errors) => toast.error(Object.values(errors)[0]),
-                      },
-                    )
-                  }
-                />
-              ),
+            header: "",
+            className: "w-12 text-right",
+            cell: (row: ApiKey) => (
+              <RowActions
+                label={t("integration.apiKeys.actionsFor", { name: row.name })}
+                testId={`api-key-actions-${row.name}`}
+                actions={[
+                  {
+                    label: t("integration.apiKeys.revoke.action"),
+                    icon: Ban,
+                    destructive: true,
+                    visible: !row.revokedAt,
+                    confirm: {
+                      title: t("integration.apiKeys.revoke.title", { name: row.name }),
+                      description: t("integration.apiKeys.revoke.description"),
+                      confirmLabel: t("integration.apiKeys.revoke.action"),
+                    },
+                    onSelect: () =>
+                      router.post(
+                        `/api-keys/${row.id}/revoke`,
+                        {},
+                        {
+                          preserveScroll: true,
+                          onSuccess: () => toast.success(t("integration.apiKeys.revoke.success")),
+                          onError: (errors) => toast.error(Object.values(errors)[0]),
+                        },
+                      ),
+                  },
+                ]}
+              />
+            ),
           },
         ]
       : []),

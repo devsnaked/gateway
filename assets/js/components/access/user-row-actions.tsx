@@ -38,7 +38,7 @@ export function UserRowActions({
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
-            size="icon"
+            size="icon-sm"
             aria-label={t("access.users.actionsFor", { name: user.name })}
             data-testid={`user-actions-${user.email}`}
           >

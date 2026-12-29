@@ -56,7 +56,8 @@
         "title": "Segredo da nova chave",
         "description": "Use este valor no cabeçalho Authorization: Bearer das chamadas à API.",
         "warning": "Esta é a única vez que o segredo é exibido. Copie e guarde em local seguro; se perder, revogue a chave e crie outra."
-      }
+      },
+      "actionsFor": "Ações da chave {{name}}"
     },
     "webhooks": {
       "title": "Webhooks",
@@ -93,29 +94,32 @@
         "success": "Endpoint excluído"
       },
       "rotate": {
-        "action": "Rotacionar secret",
-        "title": "Gerar um secret novo?",
-        "description": "O secret atual para de valer na hora: atualize seu sistema com o novo para continuar validando as assinaturas.",
-        "confirm": "Gerar novo secret",
-        "success": "Secret rotacionado"
+        "action": "Gerar novo segredo",
+        "title": "Gerar um novo segredo?",
+        "description": "O segredo atual para de valer na hora: atualize seu sistema com o novo para continuar validando as assinaturas.",
+        "confirm": "Gerar novo segredo",
+        "success": "Segredo renovado"
       },
       "redeliver": {
         "action": "Reenviar",
         "success": "Reenvio agendado"
       },
       "secret": {
-        "title": "Secret do endpoint",
+        "title": "Segredo do endpoint",
         "description": "Use este valor para validar a assinatura x-gateway-signature das entregas.",
-        "warning": "Esta é a única vez que o secret é exibido. Copie e guarde em local seguro; se perder, rotacione para gerar outro."
+        "warning": "Esta é a única vez que o segredo é exibido. Copie e guarde em local seguro; se perder, gere um novo."
       },
       "signature": {
         "title": "Como validar a assinatura",
         "intro": "Cada entrega traz o cabeçalho x-gateway-signature no formato t=<timestamp>,v1=<assinatura>.",
         "step1": "Separe t (segundos Unix) e v1 do cabeçalho.",
-        "step2": "Calcule o HMAC-SHA256 de \"t.corpo\" (o timestamp, um ponto e o corpo bruto da requisição, sem reformatar o JSON) usando o secret do endpoint, em hexadecimal.",
+        "step2": "Calcule o HMAC-SHA256 de \"t.corpo\" (o timestamp, um ponto e o corpo bruto da requisição, sem reformatar o JSON) usando o segredo do endpoint, em hexadecimal.",
         "step3": "Compare com v1 em tempo constante e recuse timestamps com mais de 5 minutos, para evitar replay.",
         "step4": "Responda 2xx rapidamente. Falhas são reenviadas com espera crescente; use o id do evento para ignorar repetições."
-      }
+      },
+      "actionsFor": "Ações do endpoint {{url}}",
+      "deliveryActions": "Ações da entrega",
+      "allEvents": "Todos os eventos"
     }
   }
 }
