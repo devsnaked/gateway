@@ -71,6 +71,20 @@ mix phx.server                    # http://localhost:4010 (watchers de esbuild/t
 
 No Windows, os NIFs (bcrypt, picosat) precisam do ambiente do MSVC na primeira compilação (`vcvars64.bat`).
 
+#### Dados de demonstração
+
+`mix demo.seed` popula o banco de dev (só roda em `*_dev`, pode repetir sem duplicar): 3 clientes, provedores BrasilCash de homologação e produção com rotas, chaves de API, endpoints de webhook e ~30 dias de cobranças, pagamentos e entregas.
+
+| Usuário | Papel | Senha |
+|---|---|---|
+| admin@gateway.local | Administrador da plataforma | admin12345 |
+| operador@gateway.local | Operador da plataforma | demo12345 |
+| admin@lojaexemplo.com.br | Administrador do cliente (Loja Exemplo) | demo12345 |
+| dev@lojaexemplo.com.br | Desenvolvedor do cliente | demo12345 |
+| financeiro@lojaexemplo.com.br | Leitura do cliente | demo12345 |
+
+As credenciais dos provedores demo são fictícias: "Testar conexão" falha até você colocar as de homologação reais.
+
 ### Docker (release de produção: action `api (docker)`)
 
 ```sh

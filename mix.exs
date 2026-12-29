@@ -87,6 +87,7 @@ defmodule Core.MixProject do
       ],
       "assets.build": ["compile", "tailwind gateway", "esbuild gateway"],
       "assets.deploy": ["tailwind gateway --minify", "esbuild gateway --minify", "phx.digest"],
+      "demo.seed": ["run priv/repo/demo_seeds.exs"],
       "ecto.setup": ["ecto.create", "ecto.migrate", "run priv/repo/seeds.exs"],
       "ecto.reset": ["ecto.drop", "ecto.setup"],
       test: ["ash.setup --quiet", "test"],
