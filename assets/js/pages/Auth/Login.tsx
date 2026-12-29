@@ -52,6 +52,7 @@ export default function Login() {
               type="password"
               autoComplete="current-password"
               required
+              placeholder="••••••••"
               value={form.data.password}
               onChange={(event) => form.setData("password", event.target.value)}
             />
