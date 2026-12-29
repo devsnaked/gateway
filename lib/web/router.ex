@@ -40,6 +40,7 @@ defmodule Web.Router do
   scope "/", Web do
     pipe_through :browser
 
+    get "/", HomeController, :index
     put "/locale", LocaleController, :update
   end
 
@@ -47,7 +48,7 @@ defmodule Web.Router do
     pipe_through [:browser, :require_authenticated]
 
     delete "/logout", SessionController, :delete
-    get "/", DashboardController, :index
+    get "/dashboard", DashboardController, :index
 
     # Operações
     resources "/charges", ChargeController, only: [:index, :show]

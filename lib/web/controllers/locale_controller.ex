@@ -17,7 +17,7 @@ defmodule Web.LocaleController do
          %URI{path: path, query: query} when is_binary(path) <- URI.parse(referer) do
       if query, do: path <> "?" <> query, else: path
     else
-      _ -> ~p"/"
+      _ -> ~p"/dashboard"
     end
   end
 end

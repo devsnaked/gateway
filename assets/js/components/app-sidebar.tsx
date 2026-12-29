@@ -50,7 +50,7 @@ interface NavItem {
 const NAV: { group: string; items: NavItem[] }[] = [
   {
     group: "nav.main",
-    items: [{ label: "nav.dashboard", href: "/", icon: LayoutDashboard, permission: "dashboard.view" }],
+    items: [{ label: "nav.dashboard", href: "/dashboard", icon: LayoutDashboard, permission: "dashboard.view" }],
   },
   {
     group: "nav.operations",
@@ -101,7 +101,7 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <Link href="/">
+              <Link href="/dashboard">
                 <Avatar className="size-8 rounded-lg">
                   <AvatarFallback className="rounded-lg bg-primary text-primary-foreground">
                     <Wallet className="size-4" />
@@ -131,7 +131,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       tooltip={t(item.label)}
-                      isActive={item.href === "/" ? path === "/" : path.startsWith(item.href)}
+                      isActive={path.startsWith(item.href)}
                     >
                       <Link href={item.href} prefetch>
                         <item.icon />

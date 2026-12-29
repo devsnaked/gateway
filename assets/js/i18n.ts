@@ -4,6 +4,7 @@ import { initReactI18next } from "react-i18next";
 import enAccess from "@/locales/en/access.json";
 import enCommon from "@/locales/en/common.json";
 import enDashboard from "@/locales/en/dashboard.json";
+import enHome from "@/locales/en/home.json";
 import enIntegration from "@/locales/en/integration.json";
 import enMerchants from "@/locales/en/merchants.json";
 import enPayments from "@/locales/en/payments.json";
@@ -11,6 +12,7 @@ import enProviders from "@/locales/en/providers.json";
 import ptAccess from "@/locales/pt-BR/access.json";
 import ptCommon from "@/locales/pt-BR/common.json";
 import ptDashboard from "@/locales/pt-BR/dashboard.json";
+import ptHome from "@/locales/pt-BR/home.json";
 import ptIntegration from "@/locales/pt-BR/integration.json";
 import ptMerchants from "@/locales/pt-BR/merchants.json";
 import ptPayments from "@/locales/pt-BR/payments.json";
@@ -26,6 +28,7 @@ const resources = {
     translation: {
       ...ptCommon,
       ...ptDashboard,
+      ...ptHome,
       ...ptPayments,
       ...ptMerchants,
       ...ptIntegration,
@@ -37,6 +40,7 @@ const resources = {
     translation: {
       ...enCommon,
       ...enDashboard,
+      ...enHome,
       ...enPayments,
       ...enMerchants,
       ...enIntegration,

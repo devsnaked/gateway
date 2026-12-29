@@ -12,7 +12,7 @@ defmodule Web.SessionControllerTest do
   test "páginas protegidas exigem login e voltam para o destino depois", %{conn: conn} do
     user = user_fixture("platform_operator")
 
-    conn = get(conn, ~p"/?aba=1")
+    conn = get(conn, ~p"/dashboard?aba=1")
     assert redirected_to(conn) == ~p"/login"
 
     conn =
@@ -20,13 +20,13 @@ defmodule Web.SessionControllerTest do
       |> recycle()
       |> post(~p"/login", %{"email" => to_string(user.email), "password" => password()})
 
-    assert redirected_to(conn) == "/?aba=1"
+    assert redirected_to(conn) == "/dashboard?aba=1"
   end
 
   test "login válido abre o painel com usuário e permissões compartilhados", %{conn: conn} do
     user = user_fixture("platform_operator")
 
-    conn = conn |> log_in(user) |> get(~p"/")
+    conn = conn |> log_in(user) |> get(~p"/dashboard")
 
     assert inertia_component(conn) == "Dashboard/Index"
     auth = inertia_props(conn).auth
@@ -47,7 +47,7 @@ defmodule Web.SessionControllerTest do
 
   test "usuário logado não vê o login", %{conn: conn} do
     conn = conn |> log_in(user_fixture()) |> get(~p"/login")
-    assert redirected_to(conn) == ~p"/"
+    assert redirected_to(conn) == ~p"/dashboard"
   end
 
   test "logout revoga o token: o cookie antigo não serve mais", %{conn: conn} do
@@ -57,7 +57,7 @@ defmodule Web.SessionControllerTest do
     conn = delete(conn, ~p"/logout")
     assert redirected_to(conn) == ~p"/login"
 
-    stale = build_conn() |> put_req_header("cookie", cookie) |> get(~p"/")
+    stale = build_conn() |> put_req_header("cookie", cookie) |> get(~p"/dashboard")
     assert redirected_to(stale) == ~p"/login"
   end
 
@@ -81,13 +81,13 @@ defmodule Web.SessionControllerTest do
 
     Core.Accounts.update_user!(user, %{active: false}, authorize?: false)
 
-    assert conn |> get(~p"/") |> redirected_to() == ~p"/login"
+    assert conn |> get(~p"/dashboard") |> redirected_to() == ~p"/login"
   end
 
   test "sem a permissão da página responde 403 com a página de erro", %{conn: conn} do
     user = user_fixture(custom_role(:platform, ~w(charges.read)))
 
-    conn = conn |> log_in(user) |> get(~p"/")
+    conn = conn |> log_in(user) |> get(~p"/dashboard")
 
     assert conn.status == 403
     assert inertia_component(conn) == "Error"

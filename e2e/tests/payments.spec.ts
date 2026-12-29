@@ -26,8 +26,9 @@ test("lista de cobranças carrega async, filtra por status e abre o detalhe", as
   await expect(page).toHaveURL(/status=failed/);
 
   await page.getByRole("row").filter({ hasText: "pedido-e2e-3" }).click();
-  await expect(page.getByRole("heading", { name: "Cobrança" })).toBeVisible();
-  await expect(page.getByText("pedido-e2e-3")).toBeVisible();
+  await expect(page).toHaveURL(/\/charges\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("heading", { name: "Cobrança", exact: true })).toBeVisible();
+  await expect(page.getByText("pedido-e2e-3", { exact: true })).toBeVisible();
   await expect(page.getByText("BrasilCash Sandbox E2E (sandbox)")).toBeVisible();
 });
 
@@ -39,7 +40,7 @@ test("cliente só vê as próprias cobranças e não vê o provedor", async ({ p
   await expect(page.getByRole("row").filter({ hasText: "pedido-outra-1" })).toHaveCount(0);
 
   await page.getByRole("row").filter({ hasText: "pedido-e2e-1" }).click();
-  await expect(page.getByText("pedido-e2e-1")).toBeVisible();
+  await expect(page.getByText("pedido-e2e-1", { exact: true })).toBeVisible();
   await expect(page.getByText("BrasilCash Sandbox E2E")).toHaveCount(0);
 });
 

@@ -125,7 +125,7 @@ defmodule Web.PaymentsPanelTest do
     test "indicadores restritos ao cliente do usuário", %{conn: conn, mine: mine} do
       conn = log_in(conn, user_fixture("merchant_viewer", %{merchant_id: mine.id}))
 
-      {page, props} = deferred(conn, "/", ["stats", "recent"])
+      {page, props} = deferred(conn, "/dashboard", ["stats", "recent"])
       assert inertia_component(page) == "Dashboard/Index"
       assert props["stats"]["charges"]["count"] == 1
       assert props["stats"]["payouts"]["count"] == 1
@@ -136,7 +136,7 @@ defmodule Web.PaymentsPanelTest do
       role = custom_role(:platform, ~w(dashboard.view charges.read))
       conn = log_in(conn, user_fixture(role))
 
-      {_page, props} = deferred(conn, "/", ["stats", "recent"])
+      {_page, props} = deferred(conn, "/dashboard", ["stats", "recent"])
       assert props["stats"]["charges"]["count"] == 2
       assert props["stats"]["payouts"] == nil
       assert props["recent"]["payouts"] == nil

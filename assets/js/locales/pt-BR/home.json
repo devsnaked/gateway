@@ -1,0 +1,100 @@
+{
+  "home": {
+    "nav": {
+      "features": "Recursos",
+      "how": "Como funciona",
+      "api": "API",
+      "docs": "Documentação"
+    },
+    "signIn": "Entrar",
+    "goToPanel": "Ir para o painel",
+    "hero": {
+      "badge": "Pix in e Pix out · multi-provedor",
+      "title": "Um gateway Pix, todos os seus provedores",
+      "subtitle": "Receba e pague via Pix com uma única API. Escolha o provedor de cada cliente, acompanhe tudo em tempo real e receba webhooks assinados.",
+      "primary": "Acessar o painel",
+      "secondary": "Ver a documentação da API"
+    },
+    "preview": {
+      "title": "Cobrança Pix",
+      "subtitle": "Pedido #1042",
+      "amount": "Valor",
+      "status": "Status",
+      "provider": "Provedor",
+      "mode": "Modo",
+      "webhook": "Webhook charge.paid entregue",
+      "paid": "Pago",
+      "live": "Produção"
+    },
+    "features": {
+      "title": "Tudo o que um gateway de pagamentos precisa",
+      "subtitle": "Do roteamento entre provedores à notificação do seu sistema, com segurança em cada etapa.",
+      "items": {
+        "providers": {
+          "title": "Multi-provedor",
+          "description": "Associe provedores a cada cliente por método e prioridade. BrasilCash é o primeiro; novos provedores entram como um módulo."
+        },
+        "pix": {
+          "title": "Pix in e Pix out",
+          "description": "Cobranças por QR Code dinâmico e pagamentos por chave Pix, com confirmação assíncrona e sincronização automática."
+        },
+        "webhooks": {
+          "title": "Webhooks assinados",
+          "description": "Eventos de cobrança e pagamento com HMAC-SHA256, retentativas com espera crescente e reenvio manual."
+        },
+        "rbac": {
+          "title": "Papéis e permissões",
+          "description": "Controle de acesso por papel para a equipe da plataforma e para cada cliente, aplicado em todo o backend."
+        },
+        "api": {
+          "title": "API REST documentada",
+          "description": "Endpoints simples em JSON, idempotência por external_id e especificação OpenAPI com Swagger."
+        },
+        "security": {
+          "title": "Segurança por padrão",
+          "description": "Credenciais cifradas, chaves de API guardadas só como hash e segredos exibidos uma única vez."
+        }
+      }
+    },
+    "how": {
+      "title": "Como funciona",
+      "subtitle": "Do cadastro à primeira cobrança em poucos passos.",
+      "steps": {
+        "1": {
+          "title": "Cadastre o provedor",
+          "description": "Informe as credenciais da sua conta no provedor e teste a conexão."
+        },
+        "2": {
+          "title": "Associe ao cliente",
+          "description": "Defina quais provedores processam cada cliente, por método e prioridade."
+        },
+        "3": {
+          "title": "Integre pela API",
+          "description": "O cliente cria cobranças e pagamentos com uma chave de API de teste ou de produção."
+        },
+        "4": {
+          "title": "Receba os eventos",
+          "description": "O gateway acompanha o provedor e avisa o sistema do cliente a cada mudança."
+        }
+      }
+    },
+    "code": {
+      "title": "Integração em minutos",
+      "subtitle": "Crie uma cobrança Pix com uma chamada. O mesmo external_id nunca duplica a operação.",
+      "charge": "Cobrança",
+      "payout": "Pagamento",
+      "webhook": "Webhook",
+      "response": "Resposta"
+    },
+    "cta": {
+      "title": "Pronto para começar?",
+      "subtitle": "Entre no painel para configurar provedores, clientes e chaves de API."
+    },
+    "footer": {
+      "rights": "Gateway de pagamentos Pix",
+      "openapi": "Especificação OpenAPI",
+      "swagger": "Swagger",
+      "health": "Status"
+    }
+  }
+}

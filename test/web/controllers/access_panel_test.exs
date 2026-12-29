@@ -229,7 +229,7 @@ defmodule Web.AccessPanelTest do
         |> redirected_to()
       end
 
-      assert login.("nova-senha-456") == "/"
+      assert login.("nova-senha-456") == "/dashboard"
       assert login.(password()) == "/login"
     end
   end

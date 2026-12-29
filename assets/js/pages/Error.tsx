@@ -18,7 +18,7 @@ export default function Error({ status }: { status: 403 | 404 | 500 }) {
       </CardHeader>
       <CardFooter>
         <Button asChild>
-          <Link href="/">{t("error.back")}</Link>
+          <Link href="/dashboard">{t("error.back")}</Link>
         </Button>
       </CardFooter>
     </Card>

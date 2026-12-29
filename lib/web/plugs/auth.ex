@@ -43,7 +43,7 @@ defmodule Web.Plugs.Auth do
   @doc "Quem já está logado não vê a tela de login."
   def redirect_if_authenticated(conn, _opts) do
     if conn.assigns[:current_user] do
-      conn |> redirect(to: ~p"/") |> halt()
+      conn |> redirect(to: ~p"/dashboard") |> halt()
     else
       conn
     end

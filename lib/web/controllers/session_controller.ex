@@ -12,7 +12,7 @@ defmodule Web.SessionController do
   def create(conn, params) do
     case Accounts.sign_in(params["email"] || "", params["password"] || "") do
       {:ok, user} ->
-        return_to = get_session(conn, :return_to) || ~p"/"
+        return_to = get_session(conn, :return_to) || ~p"/dashboard"
 
         conn
         |> delete_session(:return_to)
