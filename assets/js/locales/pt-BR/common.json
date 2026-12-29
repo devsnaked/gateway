@@ -27,7 +27,9 @@
     "password": "Senha",
     "submit": "Entrar",
     "submitting": "Entrando...",
-    "backHome": "Voltar para o início"
+    "backHome": "Voltar para o início",
+    "showcaseTitle": "Cobranças e pagamentos Pix num só lugar",
+    "showcaseSubtitle": "Acompanhe cada operação, configure webhooks e gerencie as chaves da sua integração."
   },
   "userMenu": {
     "language": "Idioma",
@@ -70,6 +72,7 @@
     "confirm": "Confirmar",
     "close": "Fechar",
     "search": "Buscar",
+    "clearSearch": "Limpar busca",
     "filter": "Filtrar",
     "all": "Todos",
     "next": "Próxima",

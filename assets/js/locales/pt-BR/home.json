@@ -1,95 +1,30 @@
 {
   "home": {
     "nav": {
-      "product": "Produto",
-      "how": "Integração",
-      "api": "API",
       "docs": "Documentação"
     },
     "signIn": "Entrar",
     "goToPanel": "Ir para o painel",
     "hero": {
-      "eyebrow": "Pix para empresas",
       "title": "Receba e pague com Pix por uma única API",
-      "subtitle": "Cobranças por QR Code, pagamentos por chave e notificações em tempo real para o seu sistema. Ambiente de testes isolado e acompanhamento completo no painel.",
+      "subtitle": "Cobranças por QR Code, pagamentos por chave e notificações em tempo real para o seu sistema.",
       "primary": "Acessar o painel",
       "secondary": "Ler a documentação"
     },
-    "preview": {
-      "title": "Cobrança",
-      "order": "Pedido #1042",
-      "amount": "Valor",
-      "method": "Método",
-      "methodValue": "Pix · QR Code dinâmico",
-      "paidAt": "Pago em",
-      "paidAtValue": "hoje, 14:32",
-      "endToEnd": "End-to-end",
-      "event": "Evento enviado",
-      "eventValue": "charge.paid → 200 OK"
-    },
-    "features": {
-      "title": "O essencial para operar Pix",
-      "subtitle": "Tudo o que a sua empresa precisa para receber, pagar e conciliar.",
-      "items": {
-        "charges": {
-          "title": "Cobranças Pix",
-          "description": "QR Code dinâmico com valor, vencimento e referência do pedido. A confirmação chega assim que o pagamento cai."
-        },
-        "payouts": {
-          "title": "Pagamentos Pix",
-          "description": "Envie para qualquer chave Pix (CPF, CNPJ, email, telefone ou aleatória) e acompanhe até a liquidação."
-        },
-        "webhooks": {
-          "title": "Webhooks assinados",
-          "description": "Cada mudança de status vira um evento assinado com HMAC-SHA256, com retentativas automáticas e reenvio manual."
-        },
-        "api": {
-          "title": "API REST",
-          "description": "JSON simples, idempotência por referência do pedido, paginação por cursor e especificação OpenAPI."
-        },
-        "sandbox": {
-          "title": "Ambiente de testes",
-          "description": "Chaves de teste totalmente separadas da produção. Troque a chave e a integração continua igual."
-        },
-        "security": {
-          "title": "Segurança e controle",
-          "description": "Credenciais cifradas, chaves de API guardadas só como hash e permissões por papel para toda a equipe."
-        }
+    "screenshotAlt": "Painel do gateway com o volume diário de cobranças e pagamentos",
+    "highlights": {
+      "charges": {
+        "title": "Cobranças Pix",
+        "description": "QR Code dinâmico com valor, vencimento e a referência do seu pedido."
+      },
+      "payouts": {
+        "title": "Pagamentos Pix",
+        "description": "Envie para qualquer chave Pix e acompanhe até a liquidação."
+      },
+      "webhooks": {
+        "title": "Webhooks assinados",
+        "description": "Cada mudança de status chega ao seu sistema com assinatura e retentativas."
       }
-    },
-    "how": {
-      "title": "Integração em quatro passos",
-      "subtitle": "Do primeiro teste à produção sem mudar o código.",
-      "steps": {
-        "1": {
-          "title": "Gere as chaves",
-          "description": "No painel, crie uma chave de teste e outra de produção com as permissões necessárias."
-        },
-        "2": {
-          "title": "Crie uma cobrança",
-          "description": "Envie o valor e a referência do pedido; a resposta traz o Pix copia e cola."
-        },
-        "3": {
-          "title": "Receba os eventos",
-          "description": "Cadastre a URL do seu sistema e valide a assinatura de cada webhook."
-        },
-        "4": {
-          "title": "Vá para produção",
-          "description": "Troque a chave de teste pela de produção. O resto continua igual."
-        }
-      }
-    },
-    "code": {
-      "title": "Feito para desenvolvedores",
-      "subtitle": "Uma chamada cria a cobrança. A mesma referência do pedido nunca duplica a operação.",
-      "charge": "Cobrança",
-      "payout": "Pagamento",
-      "webhook": "Webhook",
-      "response": "Resposta"
-    },
-    "cta": {
-      "title": "Comece pelo ambiente de testes",
-      "subtitle": "Entre no painel para gerar as chaves e acompanhar cada operação."
     },
     "footer": {
       "rights": "Gateway de pagamentos Pix",

@@ -1,4 +1,4 @@
-import { Head, useForm } from "@inertiajs/react";
+import { Head, Link, useForm } from "@inertiajs/react";
 import { Loader2, LogIn } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -15,7 +15,7 @@ export default function Login() {
     <div className="space-y-6">
       <Head title={t("auth.title")} />
       <div className="space-y-1">
-        <h1 className="text-lg font-semibold tracking-tight">{t("auth.title")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("auth.title")}</h1>
         <p className="text-sm text-muted-foreground">{t("auth.subtitle")}</p>
       </div>
       <form
@@ -41,7 +41,12 @@ export default function Login() {
             {form.errors.email && <FieldError>{form.errors.email}</FieldError>}
           </Field>
           <Field>
-            <FieldLabel htmlFor="password">{t("auth.password")}</FieldLabel>
+            <div className="flex items-center justify-between">
+              <FieldLabel htmlFor="password">{t("auth.password")}</FieldLabel>
+              <Link href="/forgot-password" className="text-sm text-primary hover:underline">
+                {t("passwordReset.forgot.title")}
+              </Link>
+            </div>
             <Input
               id="password"
               type="password"
