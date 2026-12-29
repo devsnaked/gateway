@@ -14,7 +14,7 @@ defmodule Web.ChargeController do
 
     conn
     |> assign(:page_title, gettext("Charges"))
-    |> assign_prop(:filters, Map.take(params, ~w(status merchant_id)))
+    |> assign_prop(:filters, Map.take(params, ~w(status merchant_id q)))
     |> assign_prop(:merchants, inertia_defer(fn -> merchant_options(actor) end))
     |> assign_prop(
       :charges,
@@ -22,6 +22,13 @@ defmodule Web.ChargeController do
         Charge
         |> Panel.merchant_filter(params, actor)
         |> Panel.status_filter(params, @statuses)
+        |> Panel.search_filter(params, [
+          :external_id,
+          :txid,
+          :description,
+          :end_to_end_id,
+          {[:merchant], :name}
+        ])
         |> Panel.page(params, actor, &Serializer.records(&1, actor))
       end)
     )

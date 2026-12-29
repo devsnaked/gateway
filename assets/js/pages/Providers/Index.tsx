@@ -7,16 +7,18 @@ import { DataTable, type Column } from "@/components/data-table";
 import { PageHeader } from "@/components/page-header";
 import { ActiveBadge, EnvironmentBadge, LastCheckBadge } from "@/components/providers/provider-badges";
 import { ProviderFormDialog } from "@/components/providers/provider-form-dialog";
+import { SearchInput } from "@/components/search-input";
 import { Button } from "@/components/ui/button";
 import { useCan } from "@/hooks/use-can";
 import type { Provider, ProviderKind } from "@/types/providers";
 
 interface Props {
+  filters: { q?: string };
   kinds: ProviderKind[];
   providers?: Provider[];
 }
 
-export default function ProvidersIndex({ kinds, providers }: Props) {
+export default function ProvidersIndex({ filters, kinds, providers }: Props) {
   const { t } = useTranslation();
   const can = useCan();
   const [creating, setCreating] = useState(false);
@@ -57,6 +59,9 @@ export default function ProvidersIndex({ kinds, providers }: Props) {
           )
         }
       />
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchInput value={filters.q} only={["providers"]} placeholder={t("providers.search")} />
+      </div>
       <Deferred data="providers" fallback={<DataTable columns={columns} rowKey={(row) => row.id} />}>
         <DataTable
           columns={columns}

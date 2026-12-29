@@ -10,6 +10,7 @@ import { UserActiveSwitch, UserRowActions } from "@/components/access/user-row-a
 import { CursorPagination } from "@/components/cursor-pagination";
 import { DataTable, type Column } from "@/components/data-table";
 import { PageHeader } from "@/components/page-header";
+import { SearchInput } from "@/components/search-input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useCan } from "@/hooks/use-can";
@@ -19,7 +20,7 @@ import type { AccessUser, RoleRef } from "@/types/access";
 import type { Ref } from "@/types/payments";
 
 interface Props {
-  filters: { merchantId?: string };
+  filters: { merchantId?: string; q?: string };
   users?: Page<AccessUser>;
   roles?: RoleRef[];
   merchants?: Ref[];
@@ -92,9 +93,12 @@ export default function UsersIndex({ filters, users, roles, merchants }: Props) 
           )
         }
       />
-      {merchants && merchants.length > 0 && (
-        <MerchantFilter prop="users" value={filters.merchantId} merchants={merchants} />
-      )}
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchInput value={filters.q} only={["users"]} placeholder={t("access.searchUsers")} />
+        {merchants && merchants.length > 0 && (
+          <MerchantFilter prop="users" value={filters.merchantId} merchants={merchants} />
+        )}
+      </div>
       <Deferred data="users" fallback={<DataTable columns={columns} rowKey={(row) => row.id} />}>
         <DataTable columns={columns} rows={users?.data} rowKey={(row) => row.id} />
       </Deferred>

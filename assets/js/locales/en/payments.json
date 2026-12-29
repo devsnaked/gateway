@@ -1,5 +1,7 @@
 {
   "payments": {
+    "searchCharges": "Search by reference, txid, merchant…",
+    "searchPayouts": "Search by reference, key, merchant…",
     "charges": {
       "title": "Charges",
       "description": "Pix charges (dynamic QR) received by merchants.",

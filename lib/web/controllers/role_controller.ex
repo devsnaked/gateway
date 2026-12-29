@@ -10,15 +10,17 @@ defmodule Web.RoleController do
   plug Web.Plugs.RequirePermission, "roles.read" when action in [:index]
   plug Web.Plugs.RequirePermission, "roles.manage" when action in [:create, :update, :delete]
 
-  def index(conn, _params) do
+  def index(conn, params) do
     actor = conn.assigns.current_user
 
     conn
+    |> assign_prop(:filters, Map.take(params, ~w(q)))
     |> assign_prop(:catalog, Core.Authz.catalog())
     |> assign_prop(
       :roles,
       inertia_defer(fn ->
         Role
+        |> Panel.search_filter(params, [:name, :description])
         |> Ash.Query.sort(system?: :desc, scope: :asc, name: :asc)
         |> Ash.Query.load(:users_count)
         |> Ash.read!(actor: actor)

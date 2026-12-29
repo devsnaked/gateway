@@ -23,9 +23,14 @@ defmodule Web.MerchantController do
 
       _ ->
         conn
+        |> assign_prop(:filters, Map.take(params, ~w(q)))
         |> assign_prop(
           :merchants,
-          inertia_defer(fn -> Panel.page(Merchant, params, actor, &Serializer.merchants/1) end)
+          inertia_defer(fn ->
+            Merchant
+            |> Panel.search_filter(params, [:name, :document, :email])
+            |> Panel.page(params, actor, &Serializer.merchants/1)
+          end)
         )
         |> render_inertia("Merchants/Index")
     end

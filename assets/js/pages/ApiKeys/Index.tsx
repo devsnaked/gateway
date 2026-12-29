@@ -10,6 +10,7 @@ import { MerchantFilter } from "@/components/integration/merchant-filter";
 import { SecretDialog } from "@/components/integration/secret-dialog";
 import { ModeBadge } from "@/components/mode-badge";
 import { PageHeader } from "@/components/page-header";
+import { SearchInput } from "@/components/search-input";
 import { RowActions } from "@/components/row-actions";
 import { Badge } from "@/components/ui/badge";
 import { useCan } from "@/hooks/use-can";
@@ -136,7 +137,10 @@ export default function ApiKeysIndex({ revealedSecret, permissionsCatalog, filte
           )
         }
       />
-      <MerchantFilter value={filters.merchant_id} merchants={merchants} only={["apiKeys"]} />
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchInput value={filters.q} only={["apiKeys"]} placeholder={t("integration.searchApiKeys")} />
+        <MerchantFilter value={filters.merchantId} merchants={merchants} only={["apiKeys"]} />
+      </div>
       <Deferred data="apiKeys" fallback={<DataTable columns={columns} rowKey={(row) => row.id} />}>
         <DataTable columns={columns} rows={apiKeys?.data} rowKey={(row) => row.id} />
       </Deferred>

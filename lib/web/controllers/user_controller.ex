@@ -12,12 +12,13 @@ defmodule Web.UserController do
     actor = conn.assigns.current_user
 
     conn
-    |> assign_prop(:filters, Map.take(params, ~w(merchant_id)))
+    |> assign_prop(:filters, Map.take(params, ~w(merchant_id q)))
     |> assign_prop(
       :users,
       inertia_defer(fn ->
         User
         |> Panel.merchant_filter(params, actor)
+        |> Panel.search_filter(params, [:name, :email])
         |> Panel.page(params, actor, &Serializer.users/1)
       end)
     )

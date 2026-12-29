@@ -47,7 +47,13 @@ export default function ChargesIndex({ filters, merchants, charges }: Props) {
   return (
     <>
       <PageHeader title={t("payments.charges.title")} description={t("payments.charges.description")} />
-      <ListFilters prop="charges" filters={filters} statuses={STATUSES} merchants={merchants} />
+      <ListFilters
+        prop="charges"
+        filters={filters}
+        statuses={STATUSES}
+        merchants={merchants}
+        search={{ placeholder: t("payments.searchCharges") }}
+      />
       <Deferred data="charges" fallback={<DataTable columns={columns} rowKey={(row) => row.id} />}>
         <DataTable
           columns={columns}

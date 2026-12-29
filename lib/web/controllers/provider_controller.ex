@@ -11,15 +11,17 @@ defmodule Web.ProviderController do
   # Resultado do último "Testar conexão", lido (e apagado) no próximo show.
   @check_key :provider_check
 
-  def index(conn, _params) do
+  def index(conn, params) do
     actor = conn.assigns.current_user
 
     conn
+    |> assign_prop(:filters, Map.take(params, ~w(q)))
     |> assign_prop(:kinds, Serializer.kinds())
     |> assign_prop(
       :providers,
       inertia_defer(fn ->
         Provider
+        |> Panel.search_filter(params, [:name])
         |> Ash.Query.sort(name: :asc)
         |> Ash.read!(actor: actor)
         |> Serializer.records()

@@ -20,13 +20,14 @@ defmodule Web.WebhookController do
     |> delete_session(:revealed_secret)
     |> assign_prop(:revealed_secret, secret)
     |> assign_prop(:events_catalog, Core.Webhooks.Events.all())
-    |> assign_prop(:filters, Map.take(params, ~w(merchant_id)))
+    |> assign_prop(:filters, Map.take(params, ~w(merchant_id q)))
     |> assign_prop(:merchants, inertia_defer(fn -> merchant_options(actor) end))
     |> assign_prop(
       :endpoints,
       inertia_defer(fn ->
         WebhookEndpoint
         |> Panel.merchant_filter(params, actor)
+        |> Panel.search_filter(params, [:url, :description, {[:merchant], :name}])
         |> Ash.Query.sort(inserted_at: :desc, id: :desc)
         |> Ash.read!(actor: actor)
         |> Serializer.endpoints()
@@ -37,6 +38,11 @@ defmodule Web.WebhookController do
       inertia_defer(fn ->
         WebhookDelivery
         |> Panel.merchant_filter(params, actor)
+        |> Panel.search_filter(params, [
+          :event_type,
+          :last_error,
+          {[:webhook_endpoint], :url}
+        ])
         |> Panel.page(params, actor, &Serializer.deliveries/1)
       end)
     )

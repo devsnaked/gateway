@@ -16,13 +16,14 @@ defmodule Web.ApiKeyController do
     |> delete_session(:revealed_secret)
     |> assign_prop(:revealed_secret, secret)
     |> assign_prop(:permissions_catalog, Core.Authz.api_key_permissions())
-    |> assign_prop(:filters, Map.take(params, ~w(merchant_id)))
+    |> assign_prop(:filters, Map.take(params, ~w(merchant_id q)))
     |> assign_prop(:merchants, inertia_defer(fn -> merchant_options(actor) end))
     |> assign_prop(
       :api_keys,
       inertia_defer(fn ->
         ApiKey
         |> Panel.merchant_filter(params, actor)
+        |> Panel.search_filter(params, [:name, :prefix, {[:merchant], :name}])
         |> Panel.page(params, actor, &Serializer.api_keys/1)
       end)
     )

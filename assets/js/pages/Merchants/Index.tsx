@@ -7,6 +7,7 @@ import { DataTable, type Column } from "@/components/data-table";
 import { formatDocument } from "@/components/merchants/format";
 import { MerchantFormDialog } from "@/components/merchants/merchant-form-dialog";
 import { PageHeader } from "@/components/page-header";
+import { SearchInput } from "@/components/search-input";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { useCan } from "@/hooks/use-can";
@@ -14,7 +15,13 @@ import { formatDateTime } from "@/lib/format";
 import type { Page } from "@/types";
 import type { MerchantRow } from "@/types/merchants";
 
-export default function MerchantsIndex({ merchants }: { merchants?: Page<MerchantRow> }) {
+export default function MerchantsIndex({
+  filters,
+  merchants,
+}: {
+  filters: { q?: string };
+  merchants?: Page<MerchantRow>;
+}) {
   const { t } = useTranslation();
   const can = useCan();
 
@@ -46,6 +53,9 @@ export default function MerchantsIndex({ merchants }: { merchants?: Page<Merchan
           )
         }
       />
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchInput value={filters.q} only={["merchants"]} placeholder={t("merchants.search")} />
+      </div>
       <Deferred data="merchants" fallback={<DataTable columns={columns} rowKey={(row) => row.id} />}>
         <DataTable
           columns={columns}

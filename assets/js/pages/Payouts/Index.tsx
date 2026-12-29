@@ -51,7 +51,13 @@ export default function PayoutsIndex({ filters, merchants, payouts }: Props) {
   return (
     <>
       <PageHeader title={t("payments.payouts.title")} description={t("payments.payouts.description")} />
-      <ListFilters prop="payouts" filters={filters} statuses={STATUSES} merchants={merchants} />
+      <ListFilters
+        prop="payouts"
+        filters={filters}
+        statuses={STATUSES}
+        merchants={merchants}
+        search={{ placeholder: t("payments.searchPayouts") }}
+      />
       <Deferred data="payouts" fallback={<DataTable columns={columns} rowKey={(row) => row.id} />}>
         <DataTable
           columns={columns}

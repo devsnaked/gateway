@@ -11,6 +11,7 @@ import { SecretDialog } from "@/components/integration/secret-dialog";
 import { SignatureHelp } from "@/components/integration/signature-help";
 import { WebhookFormDialog } from "@/components/integration/webhook-form-dialog";
 import { PageHeader } from "@/components/page-header";
+import { SearchInput } from "@/components/search-input";
 import { RowActions } from "@/components/row-actions";
 import { StatusBadge } from "@/components/status-badge";
 import { Badge } from "@/components/ui/badge";
@@ -232,7 +233,14 @@ export default function WebhooksIndex({
           )
         }
       />
-      <MerchantFilter value={filters.merchant_id} merchants={merchants} only={["endpoints", "deliveries"]} />
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchInput
+          value={filters.q}
+          only={["endpoints", "deliveries"]}
+          placeholder={t("integration.searchWebhooks")}
+        />
+        <MerchantFilter value={filters.merchantId} merchants={merchants} only={["endpoints", "deliveries"]} />
+      </div>
       <Tabs defaultValue="endpoints" className="gap-4">
         <TabsList>
           <TabsTrigger value="endpoints">{t("integration.webhooks.tabs.endpoints")}</TabsTrigger>

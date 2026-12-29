@@ -15,6 +15,7 @@ defmodule Web.Panel do
   import Phoenix.Controller, only: [redirect: 2]
 
   require Ash.Query
+  require Ash.Expr
 
   @default_limit 20
 
@@ -74,6 +75,71 @@ defmodule Web.Panel do
     |> Ash.read!(actor: actor)
     |> Enum.map(&%{id: &1.id, name: &1.name})
   end
+
+  @search_max 100
+
+  @doc """
+  Busca textual do parâmetro `q` (sem diferenciar maiúsculas) nos `fields`,
+  que aceitam caminhos de relação (`{[:merchant], :name}`). Curingas do termo
+  são literais; UUID válido também casa o `id`; em `:document` também casa só
+  os dígitos do termo. Roda na própria query, então as policies do ator
+  continuam valendo.
+  """
+  @spec search_filter(Ash.Query.t() | module(), map(), [atom() | {[atom()], atom()}]) ::
+          Ash.Query.t()
+  def search_filter(query, params, fields) do
+    query = Ash.Query.new(query)
+
+    case search_term(params) do
+      nil ->
+        query
+
+      term ->
+        pattern = like_pattern(term)
+        digits = String.replace(term, ~r/\D/, "")
+
+        condition =
+          fields
+          |> Enum.flat_map(&field_conditions(&1, pattern, digits))
+          |> Kernel.++(id_condition(term))
+          |> Enum.reduce(fn condition, acc -> Ash.Expr.expr(^acc or ^condition) end)
+
+        Ash.Query.filter(query, ^condition)
+    end
+  end
+
+  @doc "Termo de busca normalizado (`q` aparado e limitado) ou `nil`."
+  @spec search_term(map()) :: String.t() | nil
+  def search_term(params) do
+    with q when is_binary(q) <- params["q"],
+         term when term != "" <- q |> String.trim() |> String.slice(0, @search_max) do
+      term
+    else
+      _ -> nil
+    end
+  end
+
+  defp field_conditions(field, pattern, digits) do
+    {path, name} = if is_atom(field), do: {[], field}, else: field
+    ref = Ash.Expr.ref(path, name)
+    base = Ash.Expr.expr(ilike(^ref, ^pattern))
+
+    if name == :document and digits != "" do
+      [base, Ash.Expr.expr(ilike(^ref, ^like_pattern(digits)))]
+    else
+      [base]
+    end
+  end
+
+  defp id_condition(term) do
+    case Ecto.UUID.cast(term) do
+      {:ok, id} -> [Ash.Expr.expr(id == ^id)]
+      :error -> []
+    end
+  end
+
+  # `\` é o escape padrão do ILIKE no Postgres.
+  defp like_pattern(term), do: "%" <> String.replace(term, ~r/[\\%_]/, "\\\\\\0") <> "%"
 
   @doc "Devolve os erros do Ash ao formulário (traduzidos) e volta para `to`."
   @spec form_error(Plug.Conn.t(), term(), String.t()) :: Plug.Conn.t()

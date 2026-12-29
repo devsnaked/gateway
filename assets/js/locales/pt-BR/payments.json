@@ -1,5 +1,7 @@
 {
   "payments": {
+    "searchCharges": "Buscar por referência, txid, cliente…",
+    "searchPayouts": "Buscar por referência, chave, cliente…",
     "charges": {
       "title": "Cobranças",
       "description": "Cobranças Pix (QR dinâmico) recebidas pelos clientes.",
