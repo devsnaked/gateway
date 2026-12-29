@@ -51,7 +51,7 @@ msgstr ""
 msgid "This API key does not have permission for this operation"
 msgstr ""
 
-#: lib/web/controllers/charge_controller.ex:37
+#: lib/web/controllers/charge_controller.ex:44
 #, elixir-autogen, elixir-format
 msgid "Charge"
 msgstr ""
@@ -66,7 +66,7 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
-#: lib/web/controllers/payout_controller.ex:37
+#: lib/web/controllers/payout_controller.ex:44
 #, elixir-autogen, elixir-format
 msgid "Payout"
 msgstr ""
@@ -74,4 +74,24 @@ msgstr ""
 #: lib/web/controllers/payout_controller.ex:16
 #, elixir-autogen, elixir-format
 msgid "Payouts"
+msgstr ""
+
+#: lib/web/controllers/password_reset_controller.ex:12
+#, elixir-autogen, elixir-format
+msgid "Forgot password"
+msgstr ""
+
+#: lib/web/controllers/password_reset_controller.ex:43
+#, elixir-autogen, elixir-format
+msgid "Password changed. Sign in with your new password."
+msgstr ""
+
+#: lib/web/controllers/password_reset_controller.ex:28
+#, elixir-autogen, elixir-format
+msgid "Reset password"
+msgstr ""
+
+#: lib/web/controllers/password_reset_controller.ex:49
+#, elixir-autogen, elixir-format
+msgid "This link is invalid or has expired. Request a new one."
 msgstr ""

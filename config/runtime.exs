@@ -22,6 +22,17 @@ end
 
 config :gateway, Web.Endpoint, http: [port: String.to_integer(System.get_env("PORT", "4010"))]
 
+# Variável vazia (ex.: `${SMTP_HOST:-}` no docker compose) conta como não definida.
+env = fn key, default ->
+  case System.get_env(key) do
+    value when value in [nil, ""] -> default
+    value -> value
+  end
+end
+
+# Remetente dos emails do sistema (recuperação de senha)
+config :gateway, :mail_from, env.("MAIL_FROM", "Gateway <no-reply@localhost>")
+
 if config_env() == :prod do
   database_url =
     System.get_env("DATABASE_URL") ||
@@ -94,6 +105,28 @@ if config_env() == :prod do
     token_signing_secret:
       System.get_env("TOKEN_SIGNING_SECRET") ||
         raise("Missing environment variable `TOKEN_SIGNING_SECRET`!")
+
+  # Envio de email: SMTP quando SMTP_HOST existe; sem ele, os emails só vão para o log
+  # (só o destinatário, nunca o corpo com o link).
+  if smtp_host = env.("SMTP_HOST", nil) do
+    smtp_username = env.("SMTP_USERNAME", nil)
+
+    config :gateway, Core.Mailer,
+      adapter: Swoosh.Adapters.SMTP,
+      relay: smtp_host,
+      port: String.to_integer(env.("SMTP_PORT", "587")),
+      username: smtp_username,
+      password: env.("SMTP_PASSWORD", nil),
+      auth: if(smtp_username, do: :always, else: :never),
+      tls: :if_available
+  else
+    IO.warn(
+      "SMTP_HOST não definido: emails (recuperação de senha) só serão registrados no log",
+      []
+    )
+
+    config :gateway, Core.Mailer, adapter: Swoosh.Adapters.Logger, level: :warning
+  end
 
   # ## SSL Support
   #

@@ -93,9 +93,17 @@ docker compose up --build         # http://localhost:4011
 
 O container cria o banco `gateway_prod`, migra, garante os papéis de sistema, cria o admin de `ADMIN_EMAIL`/`ADMIN_PASSWORD` (se não houver usuários) e sobe o servidor.
 
+#### Email (recuperação de senha)
+
+"Esqueci minha senha" no login (`/forgot-password`) envia um link de uso único, válido por 1 hora (`/reset-password/<token>`); definir a senha nova encerra todas as sessões abertas do usuário. A resposta é sempre a mesma, exista ou não o email, e só usuários ativos recebem o link.
+
+- **Dev:** os emails ficam na caixa local em `/dev/mailbox` (JSON em `/dev/mailbox/json`); nada sai da máquina.
+- **Produção:** defina `SMTP_HOST` (e `SMTP_PORT`, padrão 587, `SMTP_USERNAME`, `SMTP_PASSWORD`; TLS quando o servidor oferecer). Sem `SMTP_HOST` o envio só vai para o log (apenas o destinatário) e a release avisa no boot. Remetente em `MAIL_FROM` (padrão `Gateway <no-reply@localhost>`).
+
 ### Endereços
 
-- Página inicial pública: `/`; painel: `/dashboard` (login em `/login`)
+- Página inicial pública: `/`; painel: `/dashboard` (login em `/login`, recuperação de senha em `/forgot-password`)
+- Caixa de emails do dev: `/dev/mailbox`
 - Documentação de integração (exige login): `/docs`; exemplos em cURL, Node.js, Python e PHP gerados de `assets/js/lib/docs-samples.ts`
 - API: `/api/v1/charges`, `/api/v1/payouts`; spec em `/api/v1/openapi.json` e Swagger em `/api/v1/docs`
 - Webhooks dos provedores: `/webhooks/providers/<id do provedor>` (a URL aparece no detalhe do provedor)
@@ -132,4 +140,4 @@ mix precommit                     # antes de commitar
 - `assets/` — painel React (`js/pages`, `js/components`, `js/components/ui` = shadcn, `js/locales`)
 - `e2e/` — testes Playwright
 - `priv/repo/` — migrações geradas pelo Ash, `seeds.exs`, `e2e_seeds.exs`
-- `config/runtime.exs` — variáveis de produção: `DATABASE_URL`, `SECRET_KEY_BASE`, `CLOAK_KEY`, `TOKEN_SIGNING_SECRET`, `PHX_HOST`, `PORT`
+- `config/runtime.exs` — variáveis de produção: `DATABASE_URL`, `SECRET_KEY_BASE`, `CLOAK_KEY`, `TOKEN_SIGNING_SECRET`, `PHX_HOST`, `PORT`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_FROM`

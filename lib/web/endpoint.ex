@@ -40,7 +40,7 @@ defmodule Web.Endpoint do
     cookie_key: "request_logger"
 
   plug Plug.RequestId
-  plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
+  plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint], log: {__MODULE__, :log_level, []}
 
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],
@@ -53,4 +53,9 @@ defmodule Web.Endpoint do
   plug Plug.Head
   plug Plug.Session, @session_options
   plug Web.Router
+
+  @doc false
+  # O caminho do link de recuperação de senha leva o token: não vai para o log.
+  def log_level(%Plug.Conn{request_path: "/reset-password/" <> _}), do: false
+  def log_level(_conn), do: :info
 end

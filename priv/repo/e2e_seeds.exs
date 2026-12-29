@@ -8,6 +8,7 @@
 #   admin@e2e.local     Administrador da plataforma
 #   operador@e2e.local  Operador da plataforma (só leitura)
 #   cliente@e2e.local   Leitura do cliente "Loja E2E"
+#   reset@e2e.local     Operador usado só no E2E de recuperação de senha (a senha muda)
 database = Core.Repo.config()[:database]
 
 unless String.ends_with?(database, "_e2e") do
@@ -37,7 +38,8 @@ for {name, email, role, merchant_id} <- [
       {"Admin E2E", "admin@e2e.local", "platform_admin", nil},
       {"Operador E2E", "operador@e2e.local", "platform_operator", nil},
       {"Cliente E2E", "cliente@e2e.local", "merchant_viewer", merchant.id},
-      {"Dev E2E", "dev@e2e.local", "merchant_developer", merchant.id}
+      {"Dev E2E", "dev@e2e.local", "merchant_developer", merchant.id},
+      {"Reset E2E", "reset@e2e.local", "platform_operator", nil}
     ] do
   Core.Accounts.create_user!(
     %{name: name, email: email, password: password, role_id: roles[role].id, merchant_id: merchant_id},

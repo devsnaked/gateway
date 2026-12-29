@@ -35,6 +35,12 @@ defmodule Web.Router do
 
     get "/login", SessionController, :new
     post "/login", SessionController, :create
+
+    # Recuperação de senha
+    get "/forgot-password", PasswordResetController, :new
+    post "/forgot-password", PasswordResetController, :create
+    get "/reset-password/:token", PasswordResetController, :edit
+    post "/reset-password", PasswordResetController, :update
   end
 
   scope "/", Web do
@@ -122,6 +128,8 @@ defmodule Web.Router do
       pipe_through [:fetch_session, :protect_from_forgery]
 
       live_dashboard "/dashboard", metrics: Web.Telemetry
+      # caixa de saída local dos emails (adaptador Swoosh.Adapters.Local)
+      forward "/mailbox", Plug.Swoosh.MailboxPreview
     end
   end
 end

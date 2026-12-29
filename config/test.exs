@@ -7,6 +7,7 @@ config :gateway,
 
 config :bcrypt_elixir, log_rounds: 1
 config :gateway, Oban, testing: :manual
+config :gateway, Core.Mailer, adapter: Swoosh.Adapters.Test
 
 # Chamadas HTTP aos provedores e aos endpoints dos clientes são atendidas por stubs (Req.Test)
 config :gateway, Core.Providers.BrasilCash,

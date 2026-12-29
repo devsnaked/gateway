@@ -122,3 +122,6 @@ msgstr ""
 
 msgid "payer document must be a valid CPF or CNPJ"
 msgstr ""
+
+msgid "does not match"
+msgstr ""

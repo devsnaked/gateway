@@ -34,6 +34,13 @@ defmodule Core.Accounts.User do
         hash_provider AshAuthentication.BcryptProvider
         registration_enabled? false
         sign_in_tokens_enabled? false
+
+        resettable do
+          sender Core.Accounts.Senders.PasswordReset
+          token_lifetime {1, :hours}
+          password_reset_action_name :reset_password_with_token
+          request_password_reset_action_name :request_password_reset_token
+        end
       end
     end
   end
@@ -57,6 +64,44 @@ defmodule Core.Accounts.User do
       get? true
       filter expr(active == true)
       prepare AshAuthentication.Preparations.FilterBySubject
+    end
+
+    read :get_active_by_email do
+      description "Usuário ativo pelo email (destinatário da recuperação de senha)."
+      argument :email, :ci_string, allow_nil?: false
+      get? true
+      filter expr(email == ^arg(:email) and active == true)
+    end
+
+    action :request_password_reset_token do
+      description "Envia o link de recuperação se houver usuário ativo com o email."
+      argument :email, :ci_string, allow_nil?: false
+
+      run {AshAuthentication.Strategy.Password.RequestPasswordReset, action: :get_active_by_email}
+    end
+
+    update :reset_password_with_token do
+      description "Troca a senha com o token do email; as sessões existentes são revogadas."
+      require_atomic? false
+      accept []
+      argument :reset_token, :string, allow_nil?: false, sensitive?: true
+
+      argument :password, :string,
+        sensitive?: true,
+        allow_nil?: false,
+        constraints: [min_length: 8]
+
+      argument :password_confirmation, :string, sensitive?: true, allow_nil?: false
+
+      validate AshAuthentication.Strategy.Password.ResetTokenValidation
+      validate AshAuthentication.Strategy.Password.PasswordConfirmationValidation
+      change AshAuthentication.Strategy.Password.HashPasswordChange
+      # exigido pela estratégia; o JWT gerado não é usado (o usuário entra de novo pelo login)
+      change AshAuthentication.GenerateTokenChange
+
+      metadata :token, :string do
+        allow_nil? false
+      end
     end
 
     read :sign_in_with_password do

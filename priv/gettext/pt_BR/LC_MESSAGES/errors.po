@@ -122,3 +122,6 @@ msgstr "o nome do pagador é obrigatório"
 
 msgid "payer document must be a valid CPF or CNPJ"
 msgstr "o documento do pagador deve ser um CPF ou CNPJ válido"
+
+msgid "does not match"
+msgstr "não confere"

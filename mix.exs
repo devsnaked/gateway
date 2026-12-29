@@ -44,6 +44,8 @@ defmodule Core.MixProject do
       {:ash_authentication, "~> 4.0"},
       {:oban, "~> 2.0"},
       {:req, "~> 0.7"},
+      {:swoosh, "~> 1.17"},
+      {:gen_smtp, "~> 1.2"},
       {:ash_oban, "~> 0.10"},
       {:ash_cloak, "~> 0.5"},
       {:cloak, "~> 1.1"},

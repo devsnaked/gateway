@@ -41,6 +41,43 @@ defmodule Core.Accounts do
     end
   end
 
+  @doc """
+  Pede o link de recuperação de senha. Sempre retorna `:ok`, exista ou não o
+  email (sem enumeração de usuários); só usuários ativos recebem o email.
+  """
+  def request_password_reset(email) do
+    _ =
+      AshAuthentication.Strategy.action(password_strategy(), :reset_request, %{"email" => email})
+
+    :ok
+  end
+
+  @doc """
+  Troca a senha com o token recebido por email. O token é de uso único e as
+  sessões existentes do usuário são revogadas. Erros: `{:error, :invalid_token}`
+  ou `{:error, %Ash.Error.Invalid{}}` (senha inválida ou sem confirmação).
+  """
+  def reset_password(token, password, password_confirmation) do
+    case AshAuthentication.Strategy.action(password_strategy(), :reset, %{
+           "reset_token" => token,
+           "password" => password,
+           "password_confirmation" => password_confirmation
+         }) do
+      {:ok, user} ->
+        {:ok, user}
+
+      {:error, %Ash.Error.Invalid{errors: errors} = error} ->
+        if Enum.any?(errors, &match?(%{field: :reset_token}, &1)),
+          do: {:error, :invalid_token},
+          else: {:error, error}
+
+      {:error, _} ->
+        {:error, :invalid_token}
+    end
+  end
+
+  defp password_strategy, do: AshAuthentication.Info.strategy!(Core.Accounts.User, :password)
+
   @doc "Carrega o que as policies precisam no ator (papel e cliente)."
   def load_actor!(user), do: Ash.load!(user, [:role, :merchant], authorize?: false)
 

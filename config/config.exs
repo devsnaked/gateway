@@ -87,6 +87,11 @@ config :gateway, Web.Endpoint,
   pubsub_server: Core.PubSub,
   live_view: [signing_salt: "MQLvueXX"]
 
+# Emails (recuperação de senha). Dev usa a caixa local em /dev/mailbox; o adaptador
+# de produção é escolhido em runtime.exs. Nenhum adaptador usado precisa de cliente HTTP.
+config :gateway, Core.Mailer, adapter: Swoosh.Adapters.Local
+config :swoosh, :api_client, false
+
 # Build do painel: esbuild (React/TS, um chunk por página) e Tailwind v4
 config :esbuild,
   version: "0.25.0",
