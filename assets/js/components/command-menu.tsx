@@ -63,7 +63,7 @@ export function CommandMenu() {
         <CommandList>
           <CommandEmpty>{t("shell.noMatches")}</CommandEmpty>
           {NAV.map(({ group, items }) => {
-            const visible = items.filter((item) => can(item.permission));
+            const visible = items.filter((item) => !item.permission || can(item.permission));
             if (visible.length === 0) return null;
             return (
               <CommandGroup key={group} heading={t(group)}>

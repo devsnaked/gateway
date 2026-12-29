@@ -93,8 +93,6 @@
     },
     "footer": {
       "rights": "Pix payment gateway",
-      "openapi": "OpenAPI spec",
-      "swagger": "API reference",
       "health": "Status"
     }
   }

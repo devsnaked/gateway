@@ -1,6 +1,7 @@
 import {
   ArrowDownToLine,
   ArrowUpFromLine,
+  BookOpen,
   Building2,
   KeyRound,
   LayoutDashboard,
@@ -15,7 +16,8 @@ export interface NavItem {
   label: string;
   href: string;
   icon: LucideIcon;
-  permission: string;
+  /** Sem permissão: visível para qualquer usuário logado. */
+  permission?: string;
 }
 
 export interface NavGroup {
@@ -48,6 +50,7 @@ export const NAV: NavGroup[] = [
     items: [
       { label: "nav.apiKeys", href: "/api-keys", icon: KeyRound, permission: "api_keys.read" },
       { label: "nav.webhooks", href: "/webhooks", icon: Webhook, permission: "webhooks.read" },
+      { label: "nav.docs", href: "/docs", icon: BookOpen },
     ],
   },
   {

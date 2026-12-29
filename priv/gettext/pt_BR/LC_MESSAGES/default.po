@@ -3,7 +3,7 @@ msgstr ""
 "Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n>1);\n"
 
-#: lib/web/controllers/dashboard_controller.ex:8
+#: lib/web/controllers/dashboard_controller.ex:19
 #, elixir-autogen, elixir-format
 msgid "Dashboard"
 msgstr "Painel"
@@ -42,3 +42,28 @@ msgstr "Recurso não encontrado"
 #, elixir-autogen, elixir-format
 msgid "This API key does not have permission for this operation"
 msgstr "Esta chave de API não tem permissão para esta operação"
+
+#: lib/web/controllers/charge_controller.ex:37
+#, elixir-autogen, elixir-format
+msgid "Charge"
+msgstr "Cobrança"
+
+#: lib/web/controllers/charge_controller.ex:16
+#, elixir-autogen, elixir-format
+msgid "Charges"
+msgstr "Cobranças"
+
+#: lib/web/controllers/docs_controller.ex:7
+#, elixir-autogen, elixir-format
+msgid "Documentation"
+msgstr "Documentação"
+
+#: lib/web/controllers/payout_controller.ex:37
+#, elixir-autogen, elixir-format
+msgid "Payout"
+msgstr "Pagamento"
+
+#: lib/web/controllers/payout_controller.ex:16
+#, elixir-autogen, elixir-format
+msgid "Payouts"
+msgstr "Pagamentos"

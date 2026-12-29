@@ -93,8 +93,6 @@
     },
     "footer": {
       "rights": "Gateway de pagamentos Pix",
-      "openapi": "Especificação OpenAPI",
-      "swagger": "Referência da API",
       "health": "Status"
     }
   }

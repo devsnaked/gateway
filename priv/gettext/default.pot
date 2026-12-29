@@ -11,7 +11,7 @@
 msgid ""
 msgstr ""
 
-#: lib/web/controllers/dashboard_controller.ex:8
+#: lib/web/controllers/dashboard_controller.ex:19
 #, elixir-autogen, elixir-format
 msgid "Dashboard"
 msgstr ""
@@ -49,4 +49,29 @@ msgstr ""
 #: lib/web/api/v1/errors.ex:63
 #, elixir-autogen, elixir-format
 msgid "This API key does not have permission for this operation"
+msgstr ""
+
+#: lib/web/controllers/charge_controller.ex:37
+#, elixir-autogen, elixir-format
+msgid "Charge"
+msgstr ""
+
+#: lib/web/controllers/charge_controller.ex:16
+#, elixir-autogen, elixir-format
+msgid "Charges"
+msgstr ""
+
+#: lib/web/controllers/docs_controller.ex:7
+#, elixir-autogen, elixir-format
+msgid "Documentation"
+msgstr ""
+
+#: lib/web/controllers/payout_controller.ex:37
+#, elixir-autogen, elixir-format
+msgid "Payout"
+msgstr ""
+
+#: lib/web/controllers/payout_controller.ex:16
+#, elixir-autogen, elixir-format
+msgid "Payouts"
 msgstr ""

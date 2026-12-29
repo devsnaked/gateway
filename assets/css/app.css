@@ -124,3 +124,63 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* Syntax highlight dos exemplos de código (highlight.js), nos dois temas */
+:root {
+  --code-keyword: #cf222e;
+  --code-string: #0a3069;
+  --code-number: #0550ae;
+  --code-attr: #0550ae;
+  --code-title: #8250df;
+  --code-comment: #6e7781;
+  --code-meta: #953800;
+}
+.dark {
+  --code-keyword: #ff7b72;
+  --code-string: #a5d6ff;
+  --code-number: #79c0ff;
+  --code-attr: #79c0ff;
+  --code-title: #d2a8ff;
+  --code-comment: #8b949e;
+  --code-meta: #ffa657;
+}
+.hljs-keyword,
+.hljs-built_in,
+.hljs-literal,
+.hljs-selector-tag {
+  color: var(--code-keyword);
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-template-string,
+.hljs-addition {
+  color: var(--code-string);
+}
+.hljs-number,
+.hljs-variable,
+.hljs-template-variable {
+  color: var(--code-number);
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-property,
+.hljs-params {
+  color: var(--code-attr);
+}
+.hljs-title,
+.hljs-function,
+.hljs-section,
+.hljs-name {
+  color: var(--code-title);
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--code-comment);
+  font-style: italic;
+}
+.hljs-meta,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-subst {
+  color: var(--code-meta);
+}

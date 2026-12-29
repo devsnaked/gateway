@@ -1,0 +1,242 @@
+{
+  "docs": {
+    "title": "Documentação da API",
+    "subtitle": "Integre cobranças e pagamentos Pix ao seu sistema.",
+    "onThisPage": "Nesta página",
+    "copy": "Copiar",
+    "copied": "Código copiado",
+    "request": "Requisição",
+    "response": "Resposta",
+    "table": {
+      "field": "Campo",
+      "type": "Tipo",
+      "description": "Descrição",
+      "status": "Status",
+      "event": "Evento",
+      "code": "Código",
+      "http": "HTTP",
+      "permission": "Permissão"
+    },
+    "required": "obrigatório",
+    "optional": "opcional",
+    "nav": {
+      "overview": "Visão geral",
+      "quickstart": "Início rápido",
+      "authentication": "Autenticação",
+      "environments": "Ambientes",
+      "charges": "Cobranças",
+      "payouts": "Pagamentos",
+      "webhooks": "Webhooks",
+      "idempotency": "Idempotência",
+      "pagination": "Paginação",
+      "errors": "Erros",
+      "reference": "Referência"
+    },
+    "groups": {
+      "start": "Começando",
+      "resources": "Recursos",
+      "concepts": "Conceitos"
+    },
+    "overview": {
+      "p1": "A API do gateway é REST: recebe e devolve JSON, usa códigos HTTP padrão e autenticação por chave de API. Valores monetários são sempre inteiros em centavos (<c>amount_cents: 2590</c> = R$ 25,90).",
+      "base": "Endereço base",
+      "p2": "Datas vêm em ISO 8601 (UTC). As mensagens de erro seguem o header <c>Accept-Language</c> (<c>pt-BR</c> ou <c>en</c>; padrão pt-BR)."
+    },
+    "quickstart": {
+      "s1": "Em <b>Chaves de API</b>, crie uma chave de teste com as permissões de cobrança.",
+      "s2": "Crie uma cobrança enviando a chave no header <c>Authorization</c>.",
+      "s3": "Mostre ao pagador o <c>pix_copy_paste</c> (ou um QR Code gerado a partir dele).",
+      "s4": "Em <b>Webhooks</b>, cadastre a URL do seu sistema para receber o evento <c>charge.paid</c>."
+    },
+    "authentication": {
+      "p1": "Envie a chave em todas as requisições no header <c>Authorization: Bearer SUA_CHAVE</c>. Chaves começam com <c>gw_test_</c> ou <c>gw_live_</c> e aparecem uma única vez, na criação: o gateway guarda só um hash.",
+      "p2": "Cada chave tem as próprias permissões:",
+      "perms": {
+        "charges.read": "Consultar e listar cobranças",
+        "charges.create": "Criar cobranças",
+        "payouts.read": "Consultar e listar pagamentos",
+        "payouts.create": "Criar pagamentos"
+      },
+      "p3": "Sem chave, com chave inválida ou revogada, ou com o cliente suspenso, a resposta é <c>401 unauthorized</c>. Sem a permissão da operação, <c>403 forbidden</c>. Uma chave só enxerga as operações do próprio cliente.",
+      "warning": "Use a chave apenas no seu servidor. Nunca a coloque em páginas web, aplicativos ou repositórios."
+    },
+    "environments": {
+      "p1": "O modo da chave define o ambiente: chaves <c>gw_test_</c> usam o provedor de homologação e não movimentam dinheiro; chaves <c>gw_live_</c> operam em produção. O campo <c>mode</c> de cada cobrança e pagamento (<c>test</c> ou <c>live</c>) indica onde a operação foi criada.",
+      "p2": "A integração é idêntica nos dois ambientes: para ir para produção, basta trocar a chave."
+    },
+    "charges": {
+      "intro": "Uma cobrança é um Pix com QR Code dinâmico: valor fixo, vencimento e a referência do seu pedido.",
+      "create": {
+        "title": "Criar uma cobrança",
+        "p": "Responde <c>201</c> com a cobrança em <c>pending</c> e o <c>pix_copy_paste</c>. Se o provedor recusar a emissão, a resposta também é <c>201</c>, com <c>status: failed</c> e <c>failure_reason</c>."
+      },
+      "retrieve": {
+        "title": "Consultar uma cobrança",
+        "p": "Busque pelo <c>id</c>. Um id inexistente ou de outro cliente retorna <c>404</c>."
+      },
+      "list": {
+        "title": "Listar cobranças",
+        "p": "Mais recentes primeiro, com paginação por cursor. Filtros: <c>status</c> e <c>external_id</c> (igualdade exata)."
+      },
+      "object": "O objeto cobrança",
+      "statuses": "Status da cobrança",
+      "params": {
+        "amount_cents": "Valor em centavos, de 1 a 10000000000.",
+        "description": "Texto livre, até 140 caracteres.",
+        "external_id": "Sua referência (ex.: id do pedido), até 100 caracteres, única por cliente. Garante a idempotência.",
+        "expires_in_seconds": "Validade do QR Code em segundos, de 60 a 604800 (7 dias). Padrão: 3600.",
+        "payer": "Pagador esperado: <c>name</c> e <c>document</c> (CPF ou CNPJ válido) obrigatórios; <c>email</c> opcional."
+      },
+      "fields": {
+        "id": "Identificador da cobrança (UUID).",
+        "object": "Sempre <c>charge</c>.",
+        "mode": "<c>test</c> ou <c>live</c>, conforme a chave usada.",
+        "status": "Situação atual (veja abaixo).",
+        "amount_cents": "Valor cobrado, em centavos.",
+        "paid_amount_cents": "Valor efetivamente pago.",
+        "description": "Descrição enviada na criação.",
+        "external_id": "Sua referência.",
+        "txid": "Identificador Pix da cobrança, gerado pelo gateway (32 caracteres).",
+        "pix_copy_paste": "Código Pix copia e cola; gere o QR Code a partir dele.",
+        "end_to_end_id": "Identificador da transação no Pix, após o pagamento.",
+        "payer": "Pagador esperado, como enviado.",
+        "payer_info": "Quem pagou, segundo o provedor.",
+        "failure_reason": "Motivo da recusa, quando houver.",
+        "expires_at": "Vencimento do QR Code.",
+        "paid_at": "Data do pagamento.",
+        "refunded_at": "Data da devolução.",
+        "created_at": "Data de criação."
+      },
+      "status": {
+        "pending": "Aguardando pagamento.",
+        "paid": "Paga. Veja <c>paid_at</c>, <c>paid_amount_cents</c> e <c>end_to_end_id</c>.",
+        "expired": "Venceu sem pagamento. Um pagamento tardio ainda pode levá-la a <c>paid</c>.",
+        "failed": "O provedor recusou a emissão. Veja <c>failure_reason</c>.",
+        "refunded": "Pagamento devolvido ao pagador. Veja <c>refunded_at</c>."
+      }
+    },
+    "payouts": {
+      "intro": "Um pagamento envia um Pix para uma chave. O processamento é assíncrono: acompanhe pelo status ou pelos webhooks.",
+      "create": {
+        "title": "Criar um pagamento",
+        "p": "Responde <c>201</c>, normalmente em <c>authorized</c>; a confirmação no provedor acontece logo em seguida. A chave volta normalizada (ex.: CPF só com dígitos)."
+      },
+      "retrieve": {
+        "title": "Consultar um pagamento",
+        "p": "Busque pelo <c>id</c>. Um id inexistente ou de outro cliente retorna <c>404</c>."
+      },
+      "list": {
+        "title": "Listar pagamentos",
+        "p": "Mais recentes primeiro, com paginação por cursor. Filtros: <c>status</c> e <c>external_id</c>."
+      },
+      "object": "O objeto pagamento",
+      "statuses": "Status do pagamento",
+      "keys": "Formatos de chave Pix",
+      "params": {
+        "amount_cents": "Valor em centavos, de 1 a 10000000000.",
+        "key_type": "Tipo da chave: <c>cpf</c>, <c>cnpj</c>, <c>email</c>, <c>phone</c> ou <c>evp</c>.",
+        "key": "Chave Pix, até 77 caracteres, validada conforme o tipo.",
+        "description": "Texto livre, até 140 caracteres.",
+        "external_id": "Sua referência, até 100 caracteres, única por cliente. Garante a idempotência."
+      },
+      "keyTypes": {
+        "cpf": "CPF válido; a pontuação é aceita e removida.",
+        "cnpj": "CNPJ válido; a pontuação é removida.",
+        "email": "Email válido; gravado em minúsculas.",
+        "phone": "Celular com <c>+55</c>, DDD e 9 dígitos, ex.: <c>+5511999999999</c>.",
+        "evp": "Chave aleatória (UUID)."
+      },
+      "fields": {
+        "id": "Identificador do pagamento (UUID).",
+        "object": "Sempre <c>payout</c>.",
+        "mode": "<c>test</c> ou <c>live</c>, conforme a chave usada.",
+        "status": "Situação atual (veja abaixo).",
+        "amount_cents": "Valor enviado, em centavos.",
+        "fee_cents": "Tarifa do provedor, em centavos.",
+        "key_type": "Tipo da chave Pix.",
+        "key": "Chave Pix normalizada.",
+        "description": "Descrição enviada na criação.",
+        "external_id": "Sua referência.",
+        "end_to_end_id": "Identificador da transação no Pix, após a liquidação.",
+        "receiver": "Titular da chave, segundo o provedor.",
+        "failure_code": "Código da recusa (ex.: <c>AC03</c>).",
+        "failure_reason": "Motivo da recusa.",
+        "completed_at": "Data da liquidação.",
+        "created_at": "Data de criação."
+      },
+      "status": {
+        "created": "Registrado no gateway.",
+        "authorized": "Intenção criada no provedor; nenhum dinheiro saiu ainda.",
+        "processing": "Confirmado e em liquidação.",
+        "completed": "Liquidado. Veja <c>completed_at</c> e <c>end_to_end_id</c>.",
+        "failed": "Recusado. Veja <c>failure_code</c> e <c>failure_reason</c>.",
+        "returned": "Devolvido pelo recebedor depois de liquidado."
+      }
+    },
+    "webhooks": {
+      "intro": "A cada mudança de status o gateway envia um <c>POST</c> em JSON para os endpoints cadastrados em <b>Webhooks</b> no painel. Cada endpoint escolhe os eventos que recebe e tem um segredo <c>whsec_</c> próprio, exibido uma única vez.",
+      "events": "Eventos",
+      "eventList": {
+        "charge.created": "QR Code emitido no provedor.",
+        "charge.paid": "Cobrança paga.",
+        "charge.expired": "Cobrança venceu sem pagamento.",
+        "charge.failed": "Emissão recusada pelo provedor.",
+        "charge.refunded": "Pagamento da cobrança devolvido.",
+        "payout.processing": "Pagamento confirmado, em liquidação.",
+        "payout.completed": "Pagamento liquidado.",
+        "payout.failed": "Pagamento recusado.",
+        "payout.returned": "Pagamento devolvido pelo recebedor."
+      },
+      "payload": {
+        "title": "A requisição",
+        "p": "O corpo traz o <c>id</c> do evento (igual em todas as tentativas), <c>type</c>, <c>created_at</c> e <c>data</c>, com o objeto completo da cobrança ou do pagamento, no mesmo formato da API."
+      },
+      "signature": {
+        "title": "Verificar a assinatura",
+        "p1": "O header <c>x-gateway-signature</c> tem o formato <c>t=TIMESTAMP,v1=ASSINATURA</c>. A assinatura é o HMAC-SHA256, em hexadecimal, de <c>TIMESTAMP.CORPO</c>, usando como chave o segredo do endpoint (a string <c>whsec_...</c> inteira).",
+        "p2": "Calcule sobre o corpo bruto recebido, compare em tempo constante e recuse timestamps com mais de 5 minutos. O timestamp muda a cada tentativa."
+      },
+      "retries": {
+        "title": "Entrega e retentativas",
+        "p1": "Responda com qualquer status <c>2xx</c> em até 10 segundos; redirecionamentos não são seguidos. Se falhar, o gateway tenta de novo após 30 s, 2 min, 10 min, 1 h, 6 h e 24 h (7 tentativas no total). Depois disso a entrega fica como falha e pode ser reenviada pelo painel.",
+        "p2": "Responda rápido e processe o evento em segundo plano. Use o <c>id</c> do evento para descartar duplicatas.",
+        "p3": "Em produção a URL precisa usar HTTPS, e destinos que resolvem para endereços internos são bloqueados."
+      }
+    },
+    "idempotency": {
+      "p1": "Envie <c>external_id</c> para repetir uma criação com segurança (por exemplo, depois de um timeout). Se o cliente já tem uma operação com esse <c>external_id</c> e os mesmos dados, a API devolve a operação existente com <c>201</c>. Com dados diferentes, responde <c>409 conflict</c>.",
+      "p2": "Nas cobranças compara-se <c>amount_cents</c>; nos pagamentos, <c>amount_cents</c>, <c>key_type</c> e <c>key</c>. Sem <c>external_id</c>, cada requisição cria uma operação nova."
+    },
+    "pagination": {
+      "p1": "As listagens são paginadas por cursor, das operações mais recentes para as mais antigas. <c>limit</c> vai de 1 a 100 (padrão 20). Quando <c>has_more</c> é <c>true</c>, envie o <c>next_cursor</c> recebido no parâmetro <c>cursor</c> para buscar a próxima página."
+    },
+    "errors": {
+      "p1": "Erros usam os códigos HTTP e um corpo padrão com <c>code</c>, <c>message</c> e, nos erros de validação, <c>fields</c> com a mensagem de cada campo.",
+      "codes": {
+        "unauthorized": "Chave ausente, inválida ou revogada, ou cliente suspenso.",
+        "forbidden": "A chave não tem a permissão da operação.",
+        "not_found": "Recurso inexistente ou de outro cliente.",
+        "conflict": "<c>external_id</c> já usado em outra operação.",
+        "validation_error": "Parâmetros inválidos, ou nenhum provedor disponível para a operação."
+      },
+      "p2": "Erros 5xx são temporários: repita a requisição com o mesmo <c>external_id</c>."
+    },
+    "reference": {
+      "p1": "A especificação OpenAPI descreve todos os endpoints e schemas e pode ser usada para gerar clientes.",
+      "swagger": "Referência interativa (Swagger)",
+      "openapi": "Especificação OpenAPI (JSON)",
+      "health": "Status da API"
+    },
+    "listParams": {
+      "chargeStatus": "Filtra por status: <c>pending</c>, <c>paid</c>, <c>expired</c>, <c>failed</c> ou <c>refunded</c>.",
+      "payoutStatus": "Filtra por status: <c>created</c>, <c>authorized</c>, <c>processing</c>, <c>completed</c>, <c>failed</c> ou <c>returned</c>.",
+      "external_id": "Filtra pela sua referência (igualdade exata).",
+      "limit": "Itens por página, de 1 a 100. Padrão: 20.",
+      "cursor": "O <c>next_cursor</c> da página anterior."
+    },
+    "envRows": {
+      "test": "Homologação: usa o sandbox do provedor, sem movimentar dinheiro.",
+      "live": "Produção: operações reais."
+    }
+  }
+}

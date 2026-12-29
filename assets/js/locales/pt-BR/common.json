@@ -17,7 +17,8 @@
     "webhooks": "Webhooks",
     "access": "Acesso",
     "users": "Usuários",
-    "roles": "Papéis"
+    "roles": "Papéis",
+    "docs": "Documentação"
   },
   "auth": {
     "title": "Entrar",

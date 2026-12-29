@@ -17,7 +17,8 @@
     "webhooks": "Webhooks",
     "access": "Access",
     "users": "Users",
-    "roles": "Roles"
+    "roles": "Roles",
+    "docs": "Documentation"
   },
   "auth": {
     "title": "Sign in",

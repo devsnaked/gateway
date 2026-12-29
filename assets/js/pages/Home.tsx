@@ -125,7 +125,7 @@ export default function Home() {
                 </Link>
               </Button>
               <Button variant="outline" asChild>
-                <a href="/api/v1/docs">{t("home.hero.secondary")}</a>
+                <Link href="/docs">{t("home.hero.secondary")}</Link>
               </Button>
             </div>
           </div>
@@ -216,13 +216,9 @@ export default function Home() {
             <span>{t("home.footer.rights")}</span>
           </div>
           <nav className="flex items-center gap-4">
-            <a href="/api/v1/docs" className="hover:text-foreground">
-              {t("home.footer.swagger")}
-            </a>
-            <Separator orientation="vertical" className="h-3" />
-            <a href="/api/v1/openapi.json" className="hover:text-foreground">
-              {t("home.footer.openapi")}
-            </a>
+            <Link href="/docs" className="hover:text-foreground">
+              {t("home.nav.docs")}
+            </Link>
             <Separator orientation="vertical" className="h-3" />
             <a href="/api/health" className="hover:text-foreground">
               {t("home.footer.health")}

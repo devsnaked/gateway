@@ -49,6 +49,7 @@ defmodule Web.Router do
 
     delete "/logout", SessionController, :delete
     get "/dashboard", DashboardController, :index
+    get "/docs", DocsController, :index
 
     # Operações
     resources "/charges", ChargeController, only: [:index, :show]
