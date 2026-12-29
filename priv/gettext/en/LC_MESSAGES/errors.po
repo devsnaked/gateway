@@ -107,3 +107,18 @@ msgstr ""
 
 msgid "not supported by this provider"
 msgstr ""
+
+msgid "no provider available for this operation"
+msgstr ""
+
+msgid "already used for a different operation"
+msgstr ""
+
+msgid "invalid pix key for type %{type}"
+msgstr ""
+
+msgid "payer name is required"
+msgstr ""
+
+msgid "payer document must be a valid CPF or CNPJ"
+msgstr ""

@@ -107,3 +107,18 @@ msgstr "campos obrigatórios ausentes: %{fields}"
 
 msgid "not supported by this provider"
 msgstr "não suportado por este provedor"
+
+msgid "no provider available for this operation"
+msgstr "nenhum provedor disponível para esta operação"
+
+msgid "already used for a different operation"
+msgstr "já usado em outra operação"
+
+msgid "invalid pix key for type %{type}"
+msgstr "chave Pix inválida para o tipo %{type}"
+
+msgid "payer name is required"
+msgstr "o nome do pagador é obrigatório"
+
+msgid "payer document must be a valid CPF or CNPJ"
+msgstr "o documento do pagador deve ser um CPF ou CNPJ válido"

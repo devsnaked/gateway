@@ -83,7 +83,7 @@ config :spark,
 config :gateway,
   ecto_repos: [Core.Repo],
   generators: [timestamp_type: :utc_datetime, binary_id: true],
-  ash_domains: [Core.Accounts, Core.Merchants, Core.Webhooks, Core.Providers]
+  ash_domains: [Core.Accounts, Core.Merchants, Core.Webhooks, Core.Providers, Core.Payments]
 
 # Configure the endpoint
 config :gateway, Web.Endpoint,
