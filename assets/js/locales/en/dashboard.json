@@ -12,6 +12,15 @@
     "failuresCount": "{{charges}} charges and {{payouts}} payouts",
     "recentCharges": "Latest charges",
     "recentPayouts": "Latest payouts",
-    "seeAll": "See all"
+    "seeAll": "See all",
+    "chartTitle": "Daily volume",
+    "chartDescription": "Paid charges and completed payouts in the last {{days}} days",
+    "chartCharges": "Charges",
+    "chartPayouts": "Payouts",
+    "conversion": "Charge conversion",
+    "conversionDetail": "paid charges over issued",
+    "vsPrevious": "vs. previous {{days}} days",
+    "noPrevious": "no previous period",
+    "emptyChart": "No activity in the period."
   }
 }

@@ -3,10 +3,11 @@ import { ArrowLeft, Copy } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
+import { CopyValue } from "@/components/copy-value";
 import { DetailList } from "@/components/detail-list";
+import { ModeBadge } from "@/components/mode-badge";
 import { PageHeader } from "@/components/page-header";
 import { StatusBadge } from "@/components/status-badge";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
@@ -22,16 +23,16 @@ export default function ChargeShow({ charge }: { id: string; charge?: Charge }) 
   };
 
   const details = (c: Charge): [string, React.ReactNode][] => [
-    [t("payments.fields.id"), c.id],
+    [t("payments.fields.id"), <CopyValue value={c.id} />],
     [t("common.merchant"), c.merchant.name],
-    [t("common.mode"), <Badge variant="outline">{t(`mode.${c.mode}`)}</Badge>],
+    [t("common.mode"), <ModeBadge mode={c.mode} />],
     [t("common.status"), <StatusBadge status={c.status} />],
     [t("common.amount"), formatMoney(c.amountCents)],
     [t("payments.fields.paidAmount"), formatMoney(c.paidAmountCents)],
-    [t("payments.fields.txid"), c.txid],
-    [t("payments.fields.externalId"), c.externalId],
+    [t("payments.fields.txid"), <CopyValue value={c.txid} />],
+    [t("payments.fields.externalId"), <CopyValue value={c.externalId} />],
     [t("payments.fields.description"), c.description],
-    [t("payments.fields.endToEnd"), c.endToEndId],
+    [t("payments.fields.endToEnd"), <CopyValue value={c.endToEndId} />],
     [t("payments.fields.payer"), c.payer ? `${c.payer.name ?? ""} ${c.payer.document ?? ""}`.trim() : null],
     [t("payments.fields.payerInfo"), c.payerInfo ? `${c.payerInfo.name ?? ""} ${c.payerInfo.document ?? ""}`.trim() : null],
     [t("common.createdAt"), formatDateTime(c.createdAt)],
@@ -39,7 +40,7 @@ export default function ChargeShow({ charge }: { id: string; charge?: Charge }) 
     [t("payments.fields.paidAt"), formatDateTime(c.paidAt)],
     [t("payments.fields.refundedAt"), formatDateTime(c.refundedAt)],
     [t("payments.fields.failureReason"), c.failureReason],
-    ...(c.provider ? ([[t("payments.fields.provider"), `${c.provider.name} (${c.provider.environment})`]] as [string, string][]) : []),
+    ...(c.provider ? ([[t("payments.fields.provider"), `${c.provider.name} · ${t(`providers.environments.${c.provider.environment}`)}`]] as [string, string][]) : []),
   ];
 
   return (

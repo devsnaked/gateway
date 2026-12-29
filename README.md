@@ -95,7 +95,7 @@ O container cria o banco `gateway_prod`, migra, garante os papéis de sistema, c
 
 ### Endereços
 
-- Painel: `/` (login em `/login`)
+- Página inicial pública: `/`; painel: `/dashboard` (login em `/login`)
 - API: `/api/v1/charges`, `/api/v1/payouts`; spec em `/api/v1/openapi.json` e Swagger em `/api/v1/docs`
 - Webhooks dos provedores: `/webhooks/providers/<id do provedor>` (a URL aparece no detalhe do provedor)
 - Health: `/api/health`

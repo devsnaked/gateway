@@ -29,7 +29,7 @@ test("lista de cobranças carrega async, filtra por status e abre o detalhe", as
   await expect(page).toHaveURL(/\/charges\/[0-9a-f-]{36}$/);
   await expect(page.getByRole("heading", { name: "Cobrança", exact: true })).toBeVisible();
   await expect(page.getByText("pedido-e2e-3", { exact: true })).toBeVisible();
-  await expect(page.getByText("BrasilCash Sandbox E2E (sandbox)")).toBeVisible();
+  await expect(page.getByText("BrasilCash Sandbox E2E · Sandbox")).toBeVisible();
 });
 
 test("cliente só vê as próprias cobranças e não vê o provedor", async ({ page }) => {

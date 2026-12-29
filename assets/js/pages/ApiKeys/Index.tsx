@@ -9,6 +9,7 @@ import { ApiKeyFormDialog } from "@/components/integration/api-key-form-dialog";
 import { ConfirmAction } from "@/components/integration/confirm-action";
 import { MerchantFilter } from "@/components/integration/merchant-filter";
 import { SecretDialog } from "@/components/integration/secret-dialog";
+import { ModeBadge } from "@/components/mode-badge";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -49,7 +50,7 @@ export default function ApiKeysIndex({ revealedSecret, permissionsCatalog, filte
     {
       key: "mode",
       header: t("common.mode"),
-      cell: (row) => <Badge variant="outline">{t(`mode.${row.mode}`)}</Badge>,
+      cell: (row) => <ModeBadge mode={row.mode} />,
     },
     {
       key: "permissions",

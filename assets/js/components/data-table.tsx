@@ -1,6 +1,8 @@
+import { Inbox } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
@@ -32,12 +34,15 @@ export function DataTable<T>({
   const { t } = useTranslation();
 
   return (
-    <div className="overflow-hidden rounded-lg border">
+    <div className="overflow-hidden rounded-xl border bg-card">
       <Table>
-        <TableHeader className="bg-muted/50">
-          <TableRow>
+        <TableHeader className="bg-muted/40">
+          <TableRow className="hover:bg-transparent">
             {columns.map((column) => (
-              <TableHead key={column.key} className={column.className}>
+              <TableHead
+                key={column.key}
+                className={cn("h-10 text-xs font-medium tracking-wide text-muted-foreground uppercase", column.className)}
+              >
                 {column.header}
               </TableHead>
             ))}
@@ -55,9 +60,17 @@ export function DataTable<T>({
               </TableRow>
             ))}
           {rows?.length === 0 && (
-            <TableRow>
-              <TableCell colSpan={columns.length} className="h-24 text-center text-muted-foreground">
-                {t("common.noResults")}
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={columns.length} className="p-0">
+                <Empty className="border-0 py-10">
+                  <EmptyHeader>
+                    <EmptyMedia variant="icon">
+                      <Inbox />
+                    </EmptyMedia>
+                    <EmptyTitle>{t("common.noResults")}</EmptyTitle>
+                    <EmptyDescription>{t("empty.description")}</EmptyDescription>
+                  </EmptyHeader>
+                </Empty>
               </TableCell>
             </TableRow>
           )}

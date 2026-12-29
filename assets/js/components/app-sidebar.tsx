@@ -1,19 +1,5 @@
 import { Link, router, usePage } from "@inertiajs/react";
-import {
-  ArrowDownToLine,
-  ArrowUpFromLine,
-  Building2,
-  ChevronsUpDown,
-  KeyRound,
-  LayoutDashboard,
-  LogOut,
-  Plug,
-  ShieldCheck,
-  Users,
-  Webhook,
-  Wallet,
-  type LucideIcon,
-} from "lucide-react";
+import { ChevronsUpDown, LogOut, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { PreferencesMenu } from "@/components/preferences-menu";
@@ -39,48 +25,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { useCan } from "@/hooks/use-can";
-
-interface NavItem {
-  label: string;
-  href: string;
-  icon: LucideIcon;
-  permission: string;
-}
-
-const NAV: { group: string; items: NavItem[] }[] = [
-  {
-    group: "nav.main",
-    items: [{ label: "nav.dashboard", href: "/dashboard", icon: LayoutDashboard, permission: "dashboard.view" }],
-  },
-  {
-    group: "nav.operations",
-    items: [
-      { label: "nav.charges", href: "/charges", icon: ArrowDownToLine, permission: "charges.read" },
-      { label: "nav.payouts", href: "/payouts", icon: ArrowUpFromLine, permission: "payouts.read" },
-    ],
-  },
-  {
-    group: "nav.registry",
-    items: [
-      { label: "nav.merchants", href: "/merchants", icon: Building2, permission: "merchants.read" },
-      { label: "nav.providers", href: "/providers", icon: Plug, permission: "providers.read" },
-    ],
-  },
-  {
-    group: "nav.integration",
-    items: [
-      { label: "nav.apiKeys", href: "/api-keys", icon: KeyRound, permission: "api_keys.read" },
-      { label: "nav.webhooks", href: "/webhooks", icon: Webhook, permission: "webhooks.read" },
-    ],
-  },
-  {
-    group: "nav.access",
-    items: [
-      { label: "nav.users", href: "/users", icon: Users, permission: "users.read" },
-      { label: "nav.roles", href: "/roles", icon: ShieldCheck, permission: "roles.read" },
-    ],
-  },
-];
+import { NAV } from "@/lib/navigation";
 
 export function AppSidebar() {
   const { t } = useTranslation();
@@ -102,11 +47,9 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/dashboard">
-                <Avatar className="size-8 rounded-lg">
-                  <AvatarFallback className="rounded-lg bg-primary text-primary-foreground">
-                    <Wallet className="size-4" />
-                  </AvatarFallback>
-                </Avatar>
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
+                  <Zap className="size-4" fill="currentColor" />
+                </span>
                 <span className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-semibold">{t("app.name")}</span>
                   <span className="truncate text-xs text-muted-foreground">{t("app.tagline")}</span>

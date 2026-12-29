@@ -22,6 +22,9 @@ Gateway de pagamentos Pix multi-provedor. Phoenix 1.8 + Ash 3 (AshPostgres, AshO
 - Texto sempre via i18n (`assets/js/locales/<lang>/<area>.json`, pt-BR e en). Props chegam em camelCase (inclusive `errors` e `filters`).
 - Ações escondidas com `useCan()` e barradas no backend.
 - Página = rota em `lib/web/router.ex` + controller `render_inertia("Area/Page")` + `assets/js/pages/Area/Page.tsx`. Padrões em `charge_controller.ex` e `pages/Charges/*`.
+- Tela nova do painel entra em `assets/js/lib/navigation.ts` (sidebar, breadcrumb e busca Ctrl+K usam a mesma lista, filtrada por permissão). Rotas: `/` é a home pública, o painel começa em `/dashboard`.
+- Use os componentes do painel: `StatusBadge`, `ModeBadge`, `CopyValue` (IDs), `DataTable` (Skeleton e estado vazio), `PageHeader`, `DetailList`. Valores com `tabular-nums`; cores só por tokens (`primary`, `chart-*`).
+- Dados de demonstração no dev: `mix demo.seed` (usuários por papel no README).
 
 ## Testes
 

@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 import { CursorPagination } from "@/components/cursor-pagination";
 import { DataTable, type Column } from "@/components/data-table";
 import { ListFilters } from "@/components/list-filters";
+import { ModeBadge } from "@/components/mode-badge";
 import { PageHeader } from "@/components/page-header";
 import { StatusBadge } from "@/components/status-badge";
-import { Badge } from "@/components/ui/badge";
 import { formatDateTime, formatMoney } from "@/lib/format";
 import type { Page } from "@/types";
 import type { Charge, Ref } from "@/types/payments";
@@ -23,20 +23,24 @@ export default function ChargesIndex({ filters, merchants, charges }: Props) {
   const { t } = useTranslation();
 
   const columns: Column<Charge>[] = [
-    { key: "createdAt", header: t("common.createdAt"), cell: (row) => formatDateTime(row.createdAt) },
-    { key: "merchant", header: t("common.merchant"), cell: (row) => row.merchant.name },
+    {
+      key: "createdAt",
+      header: t("common.createdAt"),
+      cell: (row) => <span className="text-muted-foreground tabular-nums">{formatDateTime(row.createdAt)}</span>,
+    },
+    { key: "merchant", header: t("common.merchant"), cell: (row) => <span className="font-medium">{row.merchant.name}</span> },
     { key: "externalId", header: t("payments.fields.externalId"), cell: (row) => row.externalId ?? "—" },
     {
       key: "mode",
       header: t("common.mode"),
-      cell: (row) => <Badge variant="outline">{t(`mode.${row.mode}`)}</Badge>,
+      cell: (row) => <ModeBadge mode={row.mode} />,
     },
     { key: "status", header: t("common.status"), cell: (row) => <StatusBadge status={row.status} /> },
     {
       key: "amount",
       header: t("common.amount"),
       className: "text-right",
-      cell: (row) => formatMoney(row.amountCents),
+      cell: (row) => <span className="font-medium tabular-nums">{formatMoney(row.amountCents)}</span>,
     },
   ];
 

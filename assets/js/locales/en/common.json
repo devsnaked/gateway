@@ -25,7 +25,13 @@
     "email": "Email",
     "password": "Password",
     "submit": "Sign in",
-    "submitting": "Signing in..."
+    "submitting": "Signing in...",
+    "panelTitle": "Pix payments under control",
+    "panelSubtitle": "Route charges and payouts across providers, track every operation and notify your systems securely.",
+    "point1": "Multiple providers per merchant, with priority",
+    "point2": "Signed webhooks with retries",
+    "point3": "Roles and permissions for the whole team",
+    "backHome": "Back to home"
   },
   "userMenu": {
     "language": "Language",
@@ -109,5 +115,23 @@
     "delivered": "Delivered",
     "active": "Active",
     "suspended": "Suspended"
+  },
+  "shell": {
+    "search": "Search...",
+    "searchPlaceholder": "Go to a page or action...",
+    "noMatches": "Nothing found.",
+    "pages": "Pages",
+    "actions": "Actions",
+    "toggleTheme": "Toggle theme",
+    "themeLight": "Use light theme",
+    "themeDark": "Use dark theme",
+    "switchLanguage": "Mudar idioma para Português",
+    "home": "Home page",
+    "details": "Details",
+    "logout": "Sign out"
+  },
+  "empty": {
+    "title": "Nothing here yet",
+    "description": "Records will show up in this list once there are any."
   }
 }

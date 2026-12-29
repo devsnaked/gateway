@@ -12,6 +12,15 @@
     "failuresCount": "{{charges}} cobranças e {{payouts}} pagamentos",
     "recentCharges": "Últimas cobranças",
     "recentPayouts": "Últimos pagamentos",
-    "seeAll": "Ver todos"
+    "seeAll": "Ver todos",
+    "chartTitle": "Volume diário",
+    "chartDescription": "Cobranças pagas e pagamentos concluídos nos últimos {{days}} dias",
+    "chartCharges": "Cobranças",
+    "chartPayouts": "Pagamentos",
+    "conversion": "Conversão de cobranças",
+    "conversionDetail": "cobranças pagas sobre emitidas",
+    "vsPrevious": "vs. {{days}} dias anteriores",
+    "noPrevious": "sem período anterior",
+    "emptyChart": "Sem movimento no período."
   }
 }

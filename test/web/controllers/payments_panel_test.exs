@@ -141,5 +141,46 @@ defmodule Web.PaymentsPanelTest do
       assert props["stats"]["payouts"] == nil
       assert props["recent"]["payouts"] == nil
     end
+
+    test "série diária soma só o concluído do cliente, com um ponto por dia", %{
+      conn: conn,
+      mine: mine,
+      charge: charge
+    } do
+      charge
+      |> Ash.Changeset.for_update(:mark_paid, %{paid_amount_cents: 1000}, authorize?: false)
+      |> Ash.update!()
+
+      conn = log_in(conn, user_fixture("merchant_viewer", %{merchant_id: mine.id}))
+      {_page, props} = deferred(conn, "/dashboard", ["series", "stats"])
+
+      assert length(props["series"]) == 30
+      assert props["series"] |> Enum.map(& &1["chargesCents"]) |> Enum.sum() == 1000
+      assert props["series"] |> Enum.map(& &1["payoutsCents"]) |> Enum.sum() == 0
+      assert List.last(props["series"])["date"] =~ ~r/^\d{4}-\d{2}-\d{2}$/
+      assert props["stats"]["charges"]["doneAmountCents"] == 1000
+    end
+
+    test "variação usa o período anterior", %{conn: conn, mine: mine, charge: charge} do
+      charge
+      |> Ash.Changeset.for_update(:mark_paid, %{paid_amount_cents: 1000}, authorize?: false)
+      |> Ash.update!()
+
+      old = create_charge(mine, 400)
+      old |> Ash.Changeset.for_update(:mark_paid, %{}, authorize?: false) |> Ash.update!()
+
+      Core.Repo.query!(
+        "update charges set inserted_at = now() - interval '45 days' where id = $1",
+        [
+          Ecto.UUID.dump!(old.id)
+        ]
+      )
+
+      conn = log_in(conn, user_fixture("merchant_viewer", %{merchant_id: mine.id}))
+      {_page, props} = deferred(conn, "/dashboard", ["stats"])
+
+      assert props["stats"]["charges"]["doneAmountCents"] == 1000
+      assert props["stats"]["charges"]["previousDoneAmountCents"] == 400
+    end
   end
 end

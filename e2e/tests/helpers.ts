@@ -15,6 +15,8 @@ export async function login(page: Page, user: (typeof USERS)[keyof typeof USERS]
   await page.getByLabel("Email").fill(user.email);
   await page.getByLabel("Senha").fill(PASSWORD);
   await page.getByRole("button", { name: "Entrar" }).click();
+  // o primeiro acesso do servidor de dev ainda pode estar compilando
+  await expect(page).toHaveURL(/\/dashboard/, { timeout: 20_000 });
   await expect(page.getByTestId("welcome")).toContainText(user.name);
 }
 
