@@ -98,4 +98,33 @@ defmodule Core.Fixtures do
     |> Map.merge(attrs)
     |> Core.Webhooks.create_webhook_endpoint!(authorize?: false)
   end
+
+  @doc "Credenciais válidas de uma conta BrasilCash de teste."
+  def brasil_cash_credentials do
+    %{
+      "client_id" => "cid",
+      "client_secret" => "csecret",
+      "username" => "api-user",
+      "password" => "api-pass",
+      "webhook_secret" => "whsec_provedor",
+      "pix_key" => "11222333000181"
+    }
+  end
+
+  def provider_fixture(attrs \\ %{}) do
+    %{
+      name: "BrasilCash #{System.unique_integer([:positive])}",
+      kind: :brasil_cash,
+      environment: :sandbox,
+      credentials: brasil_cash_credentials()
+    }
+    |> Map.merge(attrs)
+    |> Core.Providers.create_provider!(authorize?: false)
+  end
+
+  def route_fixture(merchant, provider, method, attrs \\ %{}) do
+    %{merchant_id: merchant.id, provider_id: provider.id, method: method}
+    |> Map.merge(attrs)
+    |> Core.Providers.create_merchant_provider!(authorize?: false)
+  end
 end

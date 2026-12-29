@@ -101,3 +101,9 @@ msgstr ""
 
 msgid "platform roles cannot belong to a merchant"
 msgstr ""
+
+msgid "missing required fields: %{fields}"
+msgstr ""
+
+msgid "not supported by this provider"
+msgstr ""

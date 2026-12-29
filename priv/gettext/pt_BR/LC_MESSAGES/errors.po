@@ -101,3 +101,9 @@ msgstr "é obrigatório para papéis de cliente"
 
 msgid "platform roles cannot belong to a merchant"
 msgstr "papéis da plataforma não podem pertencer a um cliente"
+
+msgid "missing required fields: %{fields}"
+msgstr "campos obrigatórios ausentes: %{fields}"
+
+msgid "not supported by this provider"
+msgstr "não suportado por este provedor"
