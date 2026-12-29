@@ -12,6 +12,9 @@ config :gateway, Web.Endpoint,
     ]
   ]
 
+# Assets com digest gerados por `mix assets.deploy`
+config :gateway, Web.Endpoint, cache_static_manifest: "priv/static/cache_manifest.json"
+
 # Do not print debug messages in production
 config :logger, level: :info
 

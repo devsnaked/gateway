@@ -1,22 +1,34 @@
-This is a web application written using the Phoenix web framework.
+# Gateway — guia para agentes
 
-## Project guidelines
+Gateway de pagamentos Pix multi-provedor. Phoenix 1.8 + Ash 3 (AshPostgres, AshOban, AshCloak, AshAuthentication) sobre PostgreSQL; painel em Inertia v3 + React 19 + TypeScript + Tailwind v4 + shadcn/ui. **Sem LiveView.** OTP app `:gateway`; módulos `Core.*` (domínio, `lib/core`) e `Web.*` (`lib/web`). Comentários, docs e textos de UI em português; identificadores em inglês. Arquitetura e fluxos: `README.md`.
 
-- Use `mix precommit` alias when you are done with all changes and fix any pending issues
-- Use the already included and available `:req` (`Req`) library for HTTP requests, **avoid** `:httpoison`, `:tesla`, and `:httpc`. Req is included by default and is the preferred HTTP client for Phoenix apps
+## Regras do projeto
 
-### Phoenix v1.8 guidelines
+- Antes de terminar: `mix precommit` (warnings como erro, format, testes) **e** `npm --prefix assets run check` (tsc). Mudou tela: rode o E2E (`npm --prefix e2e test`, exige o Postgres do compose).
+- **Permissões são policies Ash** com `Core.Authz.Checks.Can`/`CanAccess`; nunca `if` de permissão em controller (só `Web.Plugs.RequirePermission` como porta da página). Permissão nova: catálogo em `lib/core/authz.ex` (com escopos), papéis de sistema em `lib/core/accounts/seeds.ex`, rótulos em `assets/js/locales/*/access.json`.
+- `authorize?: false` só em código interno (jobs, webhooks, seeds) e nunca com dados vindos do usuário sem checagem anterior.
+- Valores em **centavos** (inteiros). Nada de float para dinheiro.
+- Segredos no banco sempre cifrados (AshCloak + `Core.Vault`) e decifrados só sem ator; segredo de chave de API só como hash SHA-256. Segredos são mostrados uma única vez.
+- Chamada a provedor **fora** da transação do banco (`after_transaction`) ou em job AshOban; nunca segure transação esperando HTTP na criação.
+- Provedor novo = módulo que implementa `Core.Providers.Adapter` + registro em `Core.Providers.Adapters` (passo a passo no README).
+- Migrações só via `mix ash.codegen <nome>`; nunca escreva migração à mão.
+- Erros de validação: `message` em inglês (msgid) e tradução pt_BR em `priv/gettext/pt_BR/LC_MESSAGES/errors.po` (+ `errors.pot` e `en`).
+- HTTP com `Req`; nos testes, `Req.Test` (`Core.ProviderStub` para a BrasilCash).
 
-- **Always** begin your LiveView templates with `<Layouts.app flash={@flash} ...>` which wraps all inner content
-- The `MyAppWeb.Layouts` module is aliased in the `my_app_web.ex` file, so you can use it without needing to alias it again
-- Anytime you run into errors with no `current_scope` assign:
-  - You failed to follow the Authenticated Routes guidelines, or you failed to pass `current_scope` to `<Layouts.app>`
-  - **Always** fix the `current_scope` error by moving your routes to the proper `live_session` and ensure you pass `current_scope` as needed
-- Phoenix v1.8 moved the `<.flash_group>` component to the `Layouts` module. You are **forbidden** from calling `<.flash_group>` outside of the `layouts.ex` module
-- Out of the box, `core_components.ex` imports an `<.icon name="hero-x-mark" class="w-5 h-5"/>` component for hero icons. **Always** use the `<.icon>` component for icons, **never** use `Heroicons` modules or similar
-- **Always** use the imported `<.input>` component for form inputs from `core_components.ex` when available. `<.input>` is imported and using it will save steps and prevent errors
-- If you override the default input classes (`<.input class="myclass px-2 py-1 rounded-lg">)`) class with your own values, no default classes are inherited, so your
-custom classes must fully style the input
+## Painel (front)
+
+- **Só componentes shadcn** (`assets/js/components/ui`). Depois de `npx shadcn add`, troque `from "cn"` por `from "@/lib/utils"` e remova o pacote `cn` que o CLI instala por engano.
+- Dados da página como **deferred props** (`inertia_defer`) com Skeleton no front (`<Deferred>`, `DataTable` sem `rows`); listas por cursor com `Web.Panel.page/4`.
+- Texto sempre via i18n (`assets/js/locales/<lang>/<area>.json`, pt-BR e en). Props chegam em camelCase (inclusive `errors` e `filters`).
+- Ações escondidas com `useCan()` e barradas no backend.
+- Página = rota em `lib/web/router.ex` + controller `render_inertia("Area/Page")` + `assets/js/pages/Area/Page.tsx`. Padrões em `charge_controller.ex` e `pages/Charges/*`.
+
+## Testes
+
+- ExUnit: `Core.DataCase`/`Web.ConnCase`, fixtures em `test/support/fixtures.ex`, `deferred/3` para resolver deferred props, `AshOban.Test.schedule_and_run_triggers/1` para jobs.
+- E2E Playwright em `e2e/` contra servidor real com banco `gateway_e2e` semeado por `priv/repo/e2e_seeds.exs`.
+- Windows: NIFs (bcrypt, picosat) compilam com o ambiente do MSVC (`vcvars64.bat`).
+
 
 
 <!-- usage-rules-start -->

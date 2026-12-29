@@ -26,9 +26,9 @@ ARG RUNNER_IMAGE="docker.io/debian:${DEBIAN_VERSION}"
 
 FROM ${BUILDER_IMAGE} AS builder
 
-# install build dependencies
+# install build dependencies (Node só para o build dos assets do painel)
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends build-essential git \
+  && apt-get install -y --no-install-recommends build-essential git nodejs npm \
   && rm -rf /var/lib/apt/lists/*
 
 # prepare build dir
@@ -52,12 +52,21 @@ RUN mkdir config
 COPY config/config.exs config/${MIX_ENV}.exs config/
 RUN mix deps.compile
 
+# dependências do front (cache separado do código)
+COPY assets/package.json assets/package-lock.json assets/
+RUN npm ci --prefix assets --no-audit --no-fund
+
 COPY priv priv
 
 COPY lib lib
 
+COPY assets assets
+
 # Compile the release
 RUN mix compile
+
+# build dos assets (esbuild + tailwind minificados e com digest)
+RUN mix assets.deploy
 
 # Changes to config/runtime.exs don't require recompiling the code
 COPY config/runtime.exs config/

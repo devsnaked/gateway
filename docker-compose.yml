@@ -32,12 +32,17 @@ services:
       DATABASE_URL: ecto://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/gateway_prod
       SECRET_KEY_BASE: ${SECRET_KEY_BASE}
       CLOAK_KEY: ${CLOAK_KEY}
+      TOKEN_SIGNING_SECRET: ${TOKEN_SIGNING_SECRET}
+      # admin inicial criado no primeiro setup (só quando não há usuários)
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       PHX_HOST: ${PHX_HOST:-localhost}
       PHX_SERVER: "true"
       PORT: "4000"
     ports:
       - "${API_DOCKER_PORT:-4011}:4000"
-    # Release não tem `mix ash.setup`: cria o banco (idempotente) e migra antes de subir.
+    # Release não tem `mix ash.setup`: cria o banco (idempotente), migra, garante os
+    # papéis de sistema e o admin inicial, e sobe o servidor.
     command: ["sh", "-c", "/app/bin/gateway eval 'Core.Release.setup()' && /app/bin/server"]
 
 volumes:

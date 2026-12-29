@@ -1,50 +1,120 @@
 # Gateway
 
-API em Elixir/Phoenix 1.8 + Ash 3 sobre PostgreSQL (AshPostgres), exposta como JSON:API (AshJsonApi) com OpenAPI/Swagger.
+Gateway de pagamentos **Pix multi-provedor**. Clientes (merchants) integram por uma API REST única; o gateway roteia cada operação para o provedor configurado para aquele cliente (BrasilCash é o primeiro), recebe os webhooks dos provedores, mantém o estado das operações e avisa os clientes por webhooks assinados. Um painel web administra clientes, provedores, rotas, chaves, webhooks, usuários e papéis.
 
 ## Stack
 
-- Phoenix 1.8 (somente API, sem HTML/assets), Bandit
-- Ash 3, AshPostgres, AshPhoenix, AshJsonApi + OpenApiSpex
-- PostgreSQL 17 via Docker Compose
+- **Backend:** Elixir 1.19, Phoenix 1.8, Ash 3 (AshPostgres, AshOban, AshCloak, AshAuthentication), PostgreSQL 17, Oban
+- **Painel:** Inertia v3, React 19, TypeScript, Tailwind v4, shadcn/ui, i18next (pt-BR/en)
+- **API pública:** REST JSON em `/api/v1`, documentada com OpenAPI (OpenApiSpex)
+- **Testes:** ExUnit e Playwright (E2E)
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+  subgraph Cliente
+    sys[Sistema do cliente]
+  end
+  subgraph Gateway
+    api[API v1<br/>Bearer gw_live_/gw_test_]
+    pay[Core.Payments<br/>Charge / Payout]
+    router[Core.Providers.Router]
+    adapter[Adapter do provedor]
+    inbound[/webhooks/providers/:id<br/>InboundEvent]
+    out[WebhookDelivery<br/>HMAC + retentativas]
+    oban[(Oban / AshOban)]
+  end
+  prov[Provedor<br/>BrasilCash]
+
+  sys -- cria cobrança/pagamento --> api --> pay --> router --> adapter --> prov
+  prov -- webhook --> inbound --> oban --> pay
+  pay -- mudança de status --> out --> oban -- POST assinado --> sys
+```
+
+### Domínios (`lib/core`)
+
+| Domínio | Recursos | Papel |
+|---|---|---|
+| `Core.Accounts` | User, Role, Token | Login do painel, papéis e permissões |
+| `Core.Authz` | catálogo + checks | RBAC: permissões por escopo (`platform`/`merchant`) usadas em todas as policies |
+| `Core.Merchants` | Merchant, ApiKey | Clientes do gateway e chaves de API (só hash SHA-256 no banco) |
+| `Core.Providers` | Provider, MerchantProvider | Contas nos provedores (credenciais cifradas), rotas por cliente/método/prioridade, adapters |
+| `Core.Payments` | Charge, Payout | Cobranças Pix (QR dinâmico) e pagamentos Pix por chave |
+| `Core.Webhooks` | WebhookEndpoint, WebhookDelivery, InboundEvent | Webhooks de saída para clientes e de entrada dos provedores |
+
+### Permissões (RBAC)
+
+- Cada **papel** tem um escopo e uma lista de permissões do catálogo (`lib/core/authz.ex`): `dashboard.view`, `merchants.*`, `providers.*`, `routing.manage`, `charges.*`, `payouts.*`, `api_keys.*`, `webhooks.*`, `users.*`, `roles.*`.
+- Escopo `platform` enxerga todos os clientes; escopo `merchant` só o próprio cliente. Chaves de API são atores de escopo `merchant` com permissões próprias (`charges.*`, `payouts.*`).
+- Papéis de sistema (imutáveis): Administrador e Operador da plataforma; Administrador, Desenvolvedor e Leitura do cliente. Papéis customizados são criados no painel.
+- Proteções: ninguém atribui papel com permissão que não tem, nem desativa a si mesmo; cliente suspenso perde o acesso de usuários e chaves.
+
+### Fluxos
+
+- **Cobrança (cash-in):** `POST /api/v1/charges` → roteia o provedor (`pix_in`, ambiente pelo modo da chave: `test`→sandbox, `live`→produção) → grava `pending` → depois do commit emite o QR no provedor (copia e cola). O webhook do provedor marca `paid`. O job `Charge.expire` consulta o provedor antes de expirar, para pegar webhooks perdidos.
+- **Pagamento (cash-out):** `POST /api/v1/payouts` → grava `created` → cria a intenção no provedor (`authorized`, nada saiu ainda) → job `Payout.confirm` confirma de forma assíncrona (`processing`) → webhook ou o job `Payout.sync` levam a `completed`/`failed`. O id do pagamento é a chave de idempotência no provedor.
+- **Idempotência:** repetir `external_id` com os mesmos dados devolve a mesma operação; com dados diferentes, `409`.
+- **Webhooks de entrada:** `POST /webhooks/providers/:provider_id`, assinatura validada pelo adapter, dedup por evento, processados no AshOban. Um provedor só altera operações dele.
+- **Webhooks de saída:** a cada mudança de status (`charge.*`, `payout.*`), uma entrega por endpoint inscrito. Header `x-gateway-signature: t=<unix>,v1=<HMAC-SHA256 de "t.corpo">`; retentativas de 30 s a 24 h (7 tentativas); destinos internos bloqueados (SSRF); reenvio manual no painel.
+
+## Rodando
+
+### Desenvolvimento (painel do Cube: actions `db` e `api`)
+
+```sh
+cp .env.example .env              # preencha os segredos (comandos no próprio arquivo)
+docker compose up -d db           # Postgres em localhost:5442
+mix setup                         # deps, banco, seed (admin@gateway.local / admin12345), assets
+mix phx.server                    # http://localhost:4010 (watchers de esbuild/tailwind)
+```
+
+No Windows, os NIFs (bcrypt, picosat) precisam do ambiente do MSVC na primeira compilação (`vcvars64.bat`).
+
+### Docker (release de produção: action `api (docker)`)
+
+```sh
+docker compose up --build         # http://localhost:4011
+```
+
+O container cria o banco `gateway_prod`, migra, garante os papéis de sistema, cria o admin de `ADMIN_EMAIL`/`ADMIN_PASSWORD` (se não houver usuários) e sobe o servidor.
+
+### Endereços
+
+- Painel: `/` (login em `/login`)
+- API: `/api/v1/charges`, `/api/v1/payouts`; spec em `/api/v1/openapi.json` e Swagger em `/api/v1/docs`
+- Webhooks dos provedores: `/webhooks/providers/<id do provedor>` (a URL aparece no detalhe do provedor)
+- Health: `/api/health`
+
+## Testes
+
+```sh
+mix test                          # ExUnit (precisa do Postgres)
+npm --prefix assets run check     # tsc do painel
+npm --prefix e2e test             # Playwright: sobe o Phoenix na porta 4020 com o banco gateway_e2e semeado
+mix precommit                     # antes de commitar
+```
+
+## Como adicionar um provedor
+
+1. Crie `lib/core/providers/<nome>.ex` com `@behaviour Core.Providers.Adapter` e implemente:
+   - `methods/0`: `[:pix_in, :pix_out]` (os que o provedor suporta);
+   - `fields/0`: campos da conta (`%{key, secret?, required?}`). Todos ficam cifrados; os `secret?` nunca voltam para a tela;
+   - `create_charge/2`, `get_charge/2`: QR dinâmico identificado pelo `txid` do gateway;
+   - `create_payout/2`, `confirm_payout/2`, `cancel_payout/2`, `get_payout/2`: pagamento por chave em dois passos (use `external_id`/`idempotency_key` recebidos);
+   - `balance/1`: usado no "Testar conexão";
+   - `verify_webhook/3` e `parse_webhook/2`: valide a assinatura e converta o payload em `Core.Providers.Event` (`:charge_paid`, `:payout_completed`, `:payout_failed`, ...; `:ignored` para o resto).
+   Falhas sempre como `{:error, %Core.Providers.Error{}}`, com `retryable?: true` para rede/5xx/429.
+2. Registre o tipo em `Core.Providers.Adapters` (`@adapters %{brasil_cash: ..., novo: Core.Providers.Novo}`).
+3. Traduza o nome do tipo e os rótulos dos campos em `assets/js/locales/*/providers.json`.
+4. Testes com `Req.Test` (veja `test/core/providers/brasil_cash_test.exs`) e configure `req_options` do novo módulo em `config/test.exs`.
+5. No painel: cadastre a conta em **Provedores**, teste a conexão, configure o webhook do provedor para a URL exibida e associe a conta aos clientes em **Clientes → Rotas de processamento**.
 
 ## Estrutura
 
-- `lib/gateway/` — domínio (domínios e recursos Ash), `repo.ex` (AshPostgres.Repo), `release.ex` (setup/migrações na release)
-- `lib/web/` — `router.ex`, `ash_json_api_router.ex`, `controllers/` (ex.: `HealthController`)
-- `priv/repo/migrations/` e `priv/resource_snapshots/` — gerados pelo Ash (`mix ash.codegen <nome>`), não escrever à mão
-- `config/` — `dev.exs`/`test.exs` leem `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`; `runtime.exs` lê `PORT`, `DATABASE_URL`, `SECRET_KEY_BASE`, `PHX_HOST` (prod)
-- `Dockerfile`, `rel/overlays/bin/` — release de produção
-- `docker-compose.yml` — `db` (Postgres) e `api` (release)
-
-## Rodando em dev
-
-```sh
-cp .env.example .env          # e preencha SECRET_KEY_BASE (mix phx.gen.secret)
-docker compose up -d db       # Postgres em localhost:5442
-mix setup                     # deps + ash.setup (cria banco e migra)
-mix phx.server                # http://localhost:4010
-```
-
-No Cube, o painel **Gateway** tem as actions `db`, `api` e `api (docker)`.
-
-## Stack completa em Docker
-
-```sh
-docker compose up --build     # API em http://localhost:4011
-```
-
-O container cria o banco `gateway_prod` (se não existir), roda as migrações e sobe o servidor.
-
-## Endpoints
-
-- `GET /api/health` — 200 `{"status":"ok","database":"ok"}` ou 503 se o banco não responde
-- `/api/json/*` — rotas JSON:API dos domínios Ash registrados em `Web.AshJsonApiRouter`
-- `/api/json/open_api` — spec OpenAPI; `/api/json/swaggerui` — Swagger UI
-- `/dev/dashboard` — LiveDashboard (apenas dev)
-
-## Comandos
-
-- Testes: `mix test` (precisa do Postgres no ar)
-- Antes de commitar: `mix precommit`
-- Nova migração a partir dos recursos: `mix ash.codegen <nome>` e `mix ash.migrate`
+- `lib/core/` — domínios Ash (recursos, changes, validations, checks), adapters de provedor, `Core.Release` (setup da release)
+- `lib/web/` — router, controllers do painel (Inertia), `api/v1` (API pública + OpenAPI), plugs (sessão, permissão, idioma, chave de API), serializers
+- `assets/` — painel React (`js/pages`, `js/components`, `js/components/ui` = shadcn, `js/locales`)
+- `e2e/` — testes Playwright
+- `priv/repo/` — migrações geradas pelo Ash, `seeds.exs`, `e2e_seeds.exs`
+- `config/runtime.exs` — variáveis de produção: `DATABASE_URL`, `SECRET_KEY_BASE`, `CLOAK_KEY`, `TOKEN_SIGNING_SECRET`, `PHX_HOST`, `PORT`
