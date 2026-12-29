@@ -3,17 +3,16 @@ import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSet, FieldLegend } from "@/components/ui/field";
+  FormDialogBody,
+  FormDialogContent,
+  FormDialogFooter,
+  FormDialogForm,
+  FormDialogHeader,
+  FormSection,
+} from "@/components/form-dialog";
+import { Dialog } from "@/components/ui/dialog";
+import { Field, FieldError, FieldGroup, FieldLabel, FieldSet, FieldLegend } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -50,14 +49,14 @@ export function ProviderFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>{t(provider ? "providers.form.editTitle" : "providers.form.createTitle")}</DialogTitle>
-          <DialogDescription>{t("providers.form.description")}</DialogDescription>
-        </DialogHeader>
+      <FormDialogContent>
+        <FormDialogHeader
+          title={t(provider ? "providers.form.editTitle" : "providers.form.createTitle")}
+          description={t("providers.form.description")}
+        />
         {/* Dentro do DialogContent: o formulário recomeça a cada abertura. */}
         <ProviderForm kinds={kinds} provider={provider} onDone={() => onOpenChange(false)} />
-      </DialogContent>
+      </FormDialogContent>
     </Dialog>
   );
 }
@@ -104,122 +103,115 @@ function ProviderForm({
   };
 
   return (
-    <form onSubmit={submit} className="space-y-6">
-      <FieldGroup>
-        <Field data-invalid={!!errors.name}>
-          <FieldLabel htmlFor="provider-name">{t("providers.fields.name")}</FieldLabel>
-          <Input
-            id="provider-name"
-            value={form.data.name}
-            onChange={(event) => form.setData("name", event.target.value)}
-            aria-invalid={!!errors.name}
-          />
-          <FieldError>{errors.name}</FieldError>
-        </Field>
-
-        {!provider && (
-          <>
-            <Field data-invalid={!!errors.kind}>
-              <FieldLabel htmlFor="provider-kind">{t("providers.fields.kind")}</FieldLabel>
-              <Select
-                value={form.data.kind}
-                onValueChange={(kind) => form.setData((data) => ({ ...data, kind, credentials: {} }))}
-              >
-                <SelectTrigger id="provider-kind" className="w-full" aria-invalid={!!errors.kind}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {kinds?.map((kind) => (
-                    <SelectItem key={kind.kind} value={kind.kind}>
-                      {t(`providers.kinds.${kind.kind}`, { defaultValue: kind.kind })}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <FieldError>{errors.kind}</FieldError>
+    <FormDialogForm onSubmit={submit}>
+      <FormDialogBody>
+        <FormSection title={t("providers.form.accountSection")}>
+          <FieldGroup>
+            <Field data-invalid={!!errors.name}>
+              <FieldLabel htmlFor="provider-name">{t("providers.fields.name")}</FieldLabel>
+              <Input
+                id="provider-name"
+                value={form.data.name}
+                onChange={(event) => form.setData("name", event.target.value)}
+                aria-invalid={!!errors.name}
+              />
+              <FieldError>{errors.name}</FieldError>
             </Field>
 
-            <FieldSet data-invalid={!!errors.environment}>
-              <FieldLegend variant="label">{t("providers.fields.environment")}</FieldLegend>
-              <RadioGroup
-                value={form.data.environment}
-                onValueChange={(environment) => form.setData("environment", environment as Environment)}
-                className="flex gap-6"
-              >
-                {ENVIRONMENTS.map((environment) => (
-                  <Field key={environment} orientation="horizontal" className="w-auto">
-                    <RadioGroupItem id={`provider-environment-${environment}`} value={environment} />
-                    <FieldLabel htmlFor={`provider-environment-${environment}`} className="font-normal">
-                      {t(`providers.environments.${environment}`)}
-                    </FieldLabel>
-                  </Field>
-                ))}
-              </RadioGroup>
-              <FieldError>{errors.environment}</FieldError>
-            </FieldSet>
-          </>
-        )}
+            {!provider && (
+              <>
+                <Field data-invalid={!!errors.kind}>
+                  <FieldLabel htmlFor="provider-kind">{t("providers.fields.kind")}</FieldLabel>
+                  <Select
+                    value={form.data.kind}
+                    onValueChange={(kind) => form.setData((data) => ({ ...data, kind, credentials: {} }))}
+                  >
+                    <SelectTrigger id="provider-kind" className="w-full" aria-invalid={!!errors.kind}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {kinds?.map((kind) => (
+                        <SelectItem key={kind.kind} value={kind.kind}>
+                          {t(`providers.kinds.${kind.kind}`, { defaultValue: kind.kind })}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FieldError>{errors.kind}</FieldError>
+                </Field>
 
-        <Field orientation="horizontal">
-          <Switch
-            id="provider-active"
-            checked={form.data.active}
-            onCheckedChange={(active) => form.setData("active", active)}
-          />
-          <FieldLabel htmlFor="provider-active" className="font-normal">
-            {t("providers.fields.active")}
-          </FieldLabel>
-        </Field>
-      </FieldGroup>
+                <FieldSet data-invalid={!!errors.environment}>
+                  <FieldLegend variant="label">{t("providers.fields.environment")}</FieldLegend>
+                  <RadioGroup
+                    value={form.data.environment}
+                    onValueChange={(environment) => form.setData("environment", environment as Environment)}
+                    className="grid grid-cols-2 gap-2"
+                  >
+                    {ENVIRONMENTS.map((environment) => (
+                      <FieldLabel key={environment} htmlFor={`provider-environment-${environment}`}>
+                        <Field orientation="horizontal">
+                          <RadioGroupItem id={`provider-environment-${environment}`} value={environment} />
+                          <span>{t(`providers.environments.${environment}`)}</span>
+                        </Field>
+                      </FieldLabel>
+                    ))}
+                  </RadioGroup>
+                  <FieldError>{errors.environment}</FieldError>
+                </FieldSet>
+              </>
+            )}
 
-      <FieldSet data-invalid={!!errors.credentials}>
-        <FieldLegend>{t("providers.credentials.title")}</FieldLegend>
-        <FieldDescription>
-          {t(provider ? "providers.form.credentialsEditHint" : "providers.form.credentialsHint")}
-        </FieldDescription>
-        <FieldGroup className="gap-4">
-          {fields.map((field) => {
-            const saved = "set" in field && field.set;
-            const id = `provider-credential-${field.key}`;
-            const error = errors[`credentials.${field.key}`];
+            <Field orientation="horizontal">
+              <Switch
+                id="provider-active"
+                checked={form.data.active}
+                onCheckedChange={(active) => form.setData("active", active)}
+              />
+              <FieldLabel htmlFor="provider-active" className="font-normal">
+                {t("providers.fields.active")}
+              </FieldLabel>
+            </Field>
+          </FieldGroup>
+        </FormSection>
 
-            return (
-              <Field key={field.key} data-invalid={!!error}>
-                <FieldLabel htmlFor={id}>
-                  {t(`providers.credentialFields.${field.key}`, { defaultValue: field.key })}
-                  {field.required && <span className="text-muted-foreground">*</span>}
-                </FieldLabel>
-                <Input
-                  id={id}
-                  type={field.secret ? "password" : "text"}
-                  autoComplete={field.secret ? "new-password" : "off"}
-                  value={form.data.credentials[field.key] ?? ""}
-                  placeholder={field.secret && saved ? t("providers.form.secretSaved") : undefined}
-                  onChange={(event) =>
-                    form.setData("credentials", { ...form.data.credentials, [field.key]: event.target.value })
-                  }
-                  aria-invalid={!!error}
-                />
-                <FieldError>{error}</FieldError>
-              </Field>
-            );
-          })}
-        </FieldGroup>
-        <FieldError>{errors.credentials}</FieldError>
-      </FieldSet>
+        <FormSection
+          title={t("providers.credentials.title")}
+          description={t(provider ? "providers.form.credentialsEditHint" : "providers.form.credentialsHint")}
+        >
+          <FieldGroup className="gap-4">
+            {fields.map((field) => {
+              const saved = "set" in field && field.set;
+              const id = `provider-credential-${field.key}`;
+              const error = errors[`credentials.${field.key}`];
 
-      <FieldError>{errors.base}</FieldError>
+              return (
+                <Field key={field.key} data-invalid={!!error}>
+                  <FieldLabel htmlFor={id}>
+                    {t(`providers.credentialFields.${field.key}`, { defaultValue: field.key })}
+                    {field.required && <span className="text-muted-foreground">*</span>}
+                  </FieldLabel>
+                  <Input
+                    id={id}
+                    type={field.secret ? "password" : "text"}
+                    autoComplete={field.secret ? "new-password" : "off"}
+                    value={form.data.credentials[field.key] ?? ""}
+                    placeholder={field.secret && saved ? t("providers.form.secretSaved") : undefined}
+                    onChange={(event) =>
+                      form.setData("credentials", { ...form.data.credentials, [field.key]: event.target.value })
+                    }
+                    aria-invalid={!!error}
+                  />
+                  <FieldError>{error}</FieldError>
+                </Field>
+              );
+            })}
+          </FieldGroup>
+          <FieldError>{errors.credentials}</FieldError>
+        </FormSection>
 
-      <DialogFooter>
-        <DialogClose asChild>
-          <Button type="button" variant="outline">
-            {t("common.cancel")}
-          </Button>
-        </DialogClose>
-        <Button type="submit" disabled={form.processing}>
-          {t(provider ? "common.save" : "common.create")}
-        </Button>
-      </DialogFooter>
-    </form>
+        <FieldError>{errors.base}</FieldError>
+      </FormDialogBody>
+      <FormDialogFooter submitLabel={t(provider ? "common.save" : "common.create")} processing={form.processing} />
+    </FormDialogForm>
   );
 }

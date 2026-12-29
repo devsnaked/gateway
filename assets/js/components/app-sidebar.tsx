@@ -47,7 +47,7 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/dashboard">
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-foreground text-background">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
                   <Zap className="size-3.5" fill="currentColor" />
                 </span>
                 <span className="grid flex-1 text-left text-sm leading-tight">

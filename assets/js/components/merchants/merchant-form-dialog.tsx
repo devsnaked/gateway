@@ -1,20 +1,16 @@
 import { useForm } from "@inertiajs/react";
-import { Loader2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+  FormDialogBody,
+  FormDialogContent,
+  FormDialogFooter,
+  FormDialogForm,
+  FormDialogHeader,
+} from "@/components/form-dialog";
+import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { Merchant } from "@/types/merchants";
@@ -55,67 +51,57 @@ export function MerchantFormDialog({ merchant, trigger }: { merchant?: Merchant;
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent>
-        <form onSubmit={submit} className="grid gap-6">
-          <DialogHeader>
-            <DialogTitle>{t(editing ? "merchants.form.editTitle" : "merchants.form.createTitle")}</DialogTitle>
-            <DialogDescription>
-              {t(editing ? "merchants.form.editDescription" : "merchants.form.createDescription")}
-            </DialogDescription>
-          </DialogHeader>
-          <FieldGroup>
-            <Field data-invalid={Boolean(form.errors.name)}>
-              <FieldLabel htmlFor="merchant-name">{t("merchants.fields.name")}</FieldLabel>
-              <Input
-                id="merchant-name"
-                required
-                value={form.data.name}
-                onChange={(event) => form.setData("name", event.target.value)}
-                aria-invalid={Boolean(form.errors.name)}
-              />
-              {form.errors.name && <FieldError>{form.errors.name}</FieldError>}
-            </Field>
-            {!editing && (
-              <Field data-invalid={Boolean(form.errors.document)}>
-                <FieldLabel htmlFor="merchant-document">{t("merchants.fields.document")}</FieldLabel>
+      <FormDialogContent size="sm">
+        <FormDialogHeader
+          title={t(editing ? "merchants.form.editTitle" : "merchants.form.createTitle")}
+          description={t(editing ? "merchants.form.editDescription" : "merchants.form.createDescription")}
+        />
+        <FormDialogForm onSubmit={submit}>
+          <FormDialogBody>
+            <FieldGroup>
+              <Field data-invalid={Boolean(form.errors.name)}>
+                <FieldLabel htmlFor="merchant-name">{t("merchants.fields.name")}</FieldLabel>
                 <Input
-                  id="merchant-document"
+                  id="merchant-name"
                   required
-                  inputMode="numeric"
-                  value={form.data.document}
-                  onChange={(event) => form.setData("document", event.target.value)}
-                  aria-invalid={Boolean(form.errors.document)}
+                  value={form.data.name}
+                  onChange={(event) => form.setData("name", event.target.value)}
+                  aria-invalid={Boolean(form.errors.name)}
                 />
-                <FieldDescription>{t("merchants.form.documentHint")}</FieldDescription>
-                {form.errors.document && <FieldError>{form.errors.document}</FieldError>}
+                {form.errors.name && <FieldError>{form.errors.name}</FieldError>}
               </Field>
-            )}
-            <Field data-invalid={Boolean(form.errors.email)}>
-              <FieldLabel htmlFor="merchant-email">{t("merchants.fields.email")}</FieldLabel>
-              <Input
-                id="merchant-email"
-                type="email"
-                required
-                value={form.data.email}
-                onChange={(event) => form.setData("email", event.target.value)}
-                aria-invalid={Boolean(form.errors.email)}
-              />
-              {form.errors.email && <FieldError>{form.errors.email}</FieldError>}
-            </Field>
-          </FieldGroup>
-          <DialogFooter>
-            <DialogClose asChild>
-              <Button type="button" variant="outline">
-                {t("common.cancel")}
-              </Button>
-            </DialogClose>
-            <Button type="submit" disabled={form.processing}>
-              {form.processing && <Loader2 className="animate-spin" />}
-              {t(editing ? "common.save" : "common.create")}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
+              {!editing && (
+                <Field data-invalid={Boolean(form.errors.document)}>
+                  <FieldLabel htmlFor="merchant-document">{t("merchants.fields.document")}</FieldLabel>
+                  <Input
+                    id="merchant-document"
+                    required
+                    inputMode="numeric"
+                    value={form.data.document}
+                    onChange={(event) => form.setData("document", event.target.value)}
+                    aria-invalid={Boolean(form.errors.document)}
+                  />
+                  <FieldDescription>{t("merchants.form.documentHint")}</FieldDescription>
+                  {form.errors.document && <FieldError>{form.errors.document}</FieldError>}
+                </Field>
+              )}
+              <Field data-invalid={Boolean(form.errors.email)}>
+                <FieldLabel htmlFor="merchant-email">{t("merchants.fields.email")}</FieldLabel>
+                <Input
+                  id="merchant-email"
+                  type="email"
+                  required
+                  value={form.data.email}
+                  onChange={(event) => form.setData("email", event.target.value)}
+                  aria-invalid={Boolean(form.errors.email)}
+                />
+                {form.errors.email && <FieldError>{form.errors.email}</FieldError>}
+              </Field>
+            </FieldGroup>
+          </FormDialogBody>
+          <FormDialogFooter submitLabel={t(editing ? "common.save" : "common.create")} processing={form.processing} />
+        </FormDialogForm>
+      </FormDialogContent>
     </Dialog>
   );
 }

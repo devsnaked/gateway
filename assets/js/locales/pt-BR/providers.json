@@ -1,5 +1,6 @@
 {
   "providers": {
+    "search": "Buscar por nome…",
     "title": "Provedores",
     "description": "Contas nos provedores de pagamento usadas para processar cobranças e pagamentos Pix.",
     "show": "Provedor",
@@ -49,7 +50,8 @@
       "credentialsHint": "Campos marcados com * são obrigatórios.",
       "credentialsEditHint": "Deixe em branco para manter o valor salvo.",
       "secretSaved": "Já salvo — deixe em branco para manter",
-      "created": "Provedor criado"
+      "created": "Provedor criado",
+      "accountSection": "Conta no provedor"
     },
     "check": {
       "action": "Testar conexão",

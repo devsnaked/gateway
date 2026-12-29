@@ -1,5 +1,7 @@
 {
   "integration": {
+    "searchApiKeys": "Buscar por nome, prefixo ou cliente…",
+    "searchWebhooks": "Buscar por URL, evento, erro ou cliente…",
     "permissions": {
       "charges": {
         "read": "Consultar cobranças",

@@ -1,5 +1,6 @@
 {
   "merchants": {
+    "search": "Search by name, document or email…",
     "title": "Merchants",
     "description": "Companies integrated with the gateway and the provider routes of each one.",
     "show": "Merchant",

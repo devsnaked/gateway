@@ -1,5 +1,7 @@
 {
   "integration": {
+    "searchApiKeys": "Search by name, prefix or merchant…",
+    "searchWebhooks": "Search by URL, event, error or merchant…",
     "permissions": {
       "charges": {
         "read": "Read charges",

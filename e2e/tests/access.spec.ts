@@ -57,7 +57,8 @@ test("admin cria um papel customizado marcando permissões", async ({ page }) =>
   await dialog.getByLabel("Nome", { exact: true }).fill(name);
   await dialog.getByLabel("Descrição", { exact: true }).fill("Atendimento aos clientes");
   await dialog.getByLabel("Cliente", { exact: true }).check();
-  await expect(dialog.getByLabel("Gerenciar provedores", { exact: true })).toBeDisabled();
+  // Permissões fora do escopo de cliente nem aparecem
+  await expect(dialog.getByLabel("Gerenciar provedores", { exact: true })).toHaveCount(0);
   await dialog.getByLabel("Ver cobranças", { exact: true }).check();
   await dialog.getByLabel("Ver pagamentos", { exact: true }).check();
   await dialog.getByRole("button", { name: "Criar" }).click();

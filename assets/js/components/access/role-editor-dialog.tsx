@@ -9,14 +9,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  FormDialogBody,
+  FormDialogContent,
+  FormDialogFooter,
+  FormDialogForm,
+  FormDialogHeader,
+} from "@/components/form-dialog";
+import { Dialog, DialogClose } from "@/components/ui/dialog";
 import {
   Field,
   FieldContent,
@@ -126,121 +125,125 @@ export function RoleEditorDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
-        <form onSubmit={submit} className="grid gap-6">
-          <DialogHeader>
-            <DialogTitle>{title}</DialogTitle>
-            <DialogDescription>{description}</DialogDescription>
-          </DialogHeader>
-
-          <FieldGroup>
-            {readOnly && role ? (
-              <div className="grid gap-2">
-                <div className="flex flex-wrap gap-1">
-                  {role.system && <Badge>{t("access.roles.system")}</Badge>}
-                  <Badge variant="outline">{t(`scope.${role.scope}`)}</Badge>
+      <FormDialogContent size="xl">
+        <FormDialogForm onSubmit={submit}>
+          <FormDialogHeader title={title} description={description} />
+          <FormDialogBody>
+            <FieldGroup>
+              {readOnly && role ? (
+                <div className="grid gap-2">
+                  <div className="flex flex-wrap gap-1">
+                    {role.system && <Badge>{t("access.roles.system")}</Badge>}
+                    <Badge variant="outline">{t(`scope.${role.scope}`)}</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    {roleDescription(role) || t("access.roles.noDescription")}
+                  </p>
                 </div>
-                <p className="text-sm text-muted-foreground">{roleDescription(role) || t("access.roles.noDescription")}</p>
-              </div>
-            ) : (
-              <>
-                <Field data-invalid={Boolean(errors.name)}>
-                  <FieldLabel htmlFor="role-name">{t("access.roles.fields.name")}</FieldLabel>
-                  <Input
-                    id="role-name"
-                    required
-                    value={form.data.name}
-                    onChange={(event) => form.setData("name", event.target.value)}
-                    aria-invalid={Boolean(errors.name)}
-                  />
-                  {errors.name && <FieldError>{errors.name}</FieldError>}
-                </Field>
-
-                <Field data-invalid={Boolean(errors.description)}>
-                  <FieldLabel htmlFor="role-description">{t("access.roles.fields.description")}</FieldLabel>
-                  <Textarea
-                    id="role-description"
-                    rows={2}
-                    value={form.data.description}
-                    onChange={(event) => form.setData("description", event.target.value)}
-                    aria-invalid={Boolean(errors.description)}
-                  />
-                  {errors.description && <FieldError>{errors.description}</FieldError>}
-                </Field>
-
-                {role ? (
-                  <Field>
-                    <FieldLabel>{t("access.roles.fields.scope")}</FieldLabel>
-                    <div>
-                      <Badge variant="outline">{t(`scope.${role.scope}`)}</Badge>
-                    </div>
+              ) : (
+                <>
+                  <Field data-invalid={Boolean(errors.name)}>
+                    <FieldLabel htmlFor="role-name">{t("access.roles.fields.name")}</FieldLabel>
+                    <Input
+                      id="role-name"
+                      required
+                      value={form.data.name}
+                      onChange={(event) => form.setData("name", event.target.value)}
+                      aria-invalid={Boolean(errors.name)}
+                    />
+                    {errors.name && <FieldError>{errors.name}</FieldError>}
                   </Field>
-                ) : (
-                  <FieldSet data-invalid={Boolean(errors.scope)}>
-                    <FieldLegend variant="label">{t("access.roles.fields.scope")}</FieldLegend>
-                    <FieldDescription>{t("access.roles.fields.scopeHint")}</FieldDescription>
-                    <RadioGroup
-                      value={form.data.scope}
-                      onValueChange={(value) => changeScope(value as Scope)}
-                      className="grid gap-3 sm:grid-cols-2"
-                    >
-                      {SCOPES.map((scope) => (
-                        <Field key={scope} orientation="horizontal">
-                          <RadioGroupItem id={`role-scope-${scope}`} value={scope} />
-                          <FieldContent>
-                            <FieldLabel htmlFor={`role-scope-${scope}`}>{t(`scope.${scope}`)}</FieldLabel>
-                            <FieldDescription>{t(`access.roles.fields.${scope}Description`)}</FieldDescription>
-                          </FieldContent>
-                        </Field>
-                      ))}
-                    </RadioGroup>
-                    {errors.scope && <FieldError>{errors.scope}</FieldError>}
-                  </FieldSet>
-                )}
-              </>
-            )}
 
-            <FieldSet data-invalid={Boolean(errors.permissions)}>
-              <FieldLegend>{t("access.roles.fields.permissions")}</FieldLegend>
-              {errors.permissions && <FieldError>{errors.permissions}</FieldError>}
-              <div className="grid gap-6 sm:grid-cols-2">
-                {groupByArea(catalog).map(([area, entries]) => (
-                  <FieldSet key={area} data-testid={`permissions-${area}`}>
-                    <FieldLegend variant="label">{t(`access.areas.${area}`)}</FieldLegend>
-                    <FieldGroup className="gap-3">
-                      {entries.map((entry) => {
-                        const inScope = entry.scopes.includes(form.data.scope);
-                        const id = `permission-${entry.name}`;
-                        return (
-                          <Field key={entry.name} orientation="horizontal" data-disabled={!inScope || readOnly}>
-                            <Checkbox
-                              id={id}
-                              checked={form.data.permissions.includes(entry.name)}
-                              disabled={!inScope || readOnly}
-                              onCheckedChange={(checked) => toggle(entry.name, checked === true)}
-                            />
+                  <Field data-invalid={Boolean(errors.description)}>
+                    <FieldLabel htmlFor="role-description">{t("access.roles.fields.description")}</FieldLabel>
+                    <Textarea
+                      id="role-description"
+                      rows={2}
+                      value={form.data.description}
+                      onChange={(event) => form.setData("description", event.target.value)}
+                      aria-invalid={Boolean(errors.description)}
+                    />
+                    {errors.description && <FieldError>{errors.description}</FieldError>}
+                  </Field>
+
+                  {role ? (
+                    <Field>
+                      <FieldLabel>{t("access.roles.fields.scope")}</FieldLabel>
+                      <div>
+                        <Badge variant="outline">{t(`scope.${role.scope}`)}</Badge>
+                      </div>
+                    </Field>
+                  ) : (
+                    <FieldSet data-invalid={Boolean(errors.scope)}>
+                      <FieldLegend variant="label">{t("access.roles.fields.scope")}</FieldLegend>
+                      <FieldDescription>{t("access.roles.fields.scopeHint")}</FieldDescription>
+                      <RadioGroup
+                        value={form.data.scope}
+                        onValueChange={(value) => changeScope(value as Scope)}
+                        className="grid gap-3 sm:grid-cols-2"
+                      >
+                        {SCOPES.map((scope) => (
+                          <Field key={scope} orientation="horizontal">
+                            <RadioGroupItem id={`role-scope-${scope}`} value={scope} />
                             <FieldContent>
-                              <FieldLabel htmlFor={id}>{t(`access.permissions.${entry.name}.label`)}</FieldLabel>
-                              <FieldDescription>
-                                {inScope
-                                  ? t(`access.permissions.${entry.name}.description`)
-                                  : t("access.roles.notInScope")}
-                              </FieldDescription>
+                              <FieldLabel htmlFor={`role-scope-${scope}`}>{t(`scope.${scope}`)}</FieldLabel>
+                              <FieldDescription>{t(`access.roles.fields.${scope}Description`)}</FieldDescription>
                             </FieldContent>
                           </Field>
-                        );
-                      })}
-                    </FieldGroup>
-                  </FieldSet>
-                ))}
-              </div>
-            </FieldSet>
+                        ))}
+                      </RadioGroup>
+                      {errors.scope && <FieldError>{errors.scope}</FieldError>}
+                    </FieldSet>
+                  )}
+                </>
+              )}
 
-            {errors.base && <FieldError>{errors.base}</FieldError>}
-            {errors.id && <FieldError>{errors.id}</FieldError>}
-          </FieldGroup>
+              <FieldSet data-invalid={Boolean(errors.permissions)}>
+                <FieldLegend variant="label">{t("access.roles.fields.permissions")}</FieldLegend>
+                {errors.permissions && <FieldError>{errors.permissions}</FieldError>}
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {groupByArea(catalog).map(([area, entries]) => {
+                    // Só o que o escopo permite: o resto nem aparece
+                    const available = entries.filter((entry) => entry.scopes.includes(form.data.scope));
+                    if (available.length === 0) return null;
+                    return (
+                      <fieldset key={area} data-testid={`permissions-${area}`} className="rounded-lg border">
+                        <legend className="sr-only">{t(`access.areas.${area}`)}</legend>
+                        <div className="border-b bg-muted/40 px-3 py-2 text-xs font-medium">
+                          {t(`access.areas.${area}`)}
+                        </div>
+                        <div className="divide-y">
+                          {available.map((entry) => {
+                            const id = `permission-${entry.name}`;
+                            return (
+                              <Field key={entry.name} orientation="horizontal" className="px-3 py-2.5" data-disabled={readOnly}>
+                                <Checkbox
+                                  id={id}
+                                  checked={form.data.permissions.includes(entry.name)}
+                                  disabled={readOnly}
+                                  onCheckedChange={(checked) => toggle(entry.name, checked === true)}
+                                />
+                                <FieldContent>
+                                  <FieldLabel htmlFor={id}>{t(`access.permissions.${entry.name}.label`)}</FieldLabel>
+                                  <FieldDescription className="text-xs">
+                                    {t(`access.permissions.${entry.name}.description`)}
+                                  </FieldDescription>
+                                </FieldContent>
+                              </Field>
+                            );
+                          })}
+                        </div>
+                      </fieldset>
+                    );
+                  })}
+                </div>
+              </FieldSet>
 
-          <DialogFooter>
+              {errors.base && <FieldError>{errors.base}</FieldError>}
+              {errors.id && <FieldError>{errors.id}</FieldError>}
+            </FieldGroup>
+          </FormDialogBody>
+          <FormDialogFooter>
             <DialogClose asChild>
               <Button type="button" variant="outline">
                 {readOnly ? t("common.close") : t("common.cancel")}
@@ -252,9 +255,9 @@ export function RoleEditorDialog({
                 {role ? t("common.save") : t("common.create")}
               </Button>
             )}
-          </DialogFooter>
-        </form>
-      </DialogContent>
+          </FormDialogFooter>
+        </FormDialogForm>
+      </FormDialogContent>
     </Dialog>
   );
 }

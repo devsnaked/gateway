@@ -8,15 +8,13 @@ import { CheckboxList } from "@/components/integration/checkbox-list";
 import { MerchantSelect } from "@/components/integration/merchant-select";
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+  FormDialogBody,
+  FormDialogContent,
+  FormDialogFooter,
+  FormDialogForm,
+  FormDialogHeader,
+} from "@/components/form-dialog";
+import { Dialog, DialogClose, DialogTrigger } from "@/components/ui/dialog";
 import {
   Field,
   FieldContent,
@@ -70,8 +68,8 @@ export function ApiKeyFormDialog({
           {t("integration.apiKeys.new")}
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-xl">
-        <form
+      <FormDialogContent size="md">
+        <FormDialogForm
           onSubmit={(event) => {
             event.preventDefault();
             form.post("/api-keys", {
@@ -83,66 +81,68 @@ export function ApiKeyFormDialog({
             });
           }}
         >
-          <DialogHeader>
-            <DialogTitle>{t("integration.apiKeys.form.title")}</DialogTitle>
-            <DialogDescription>{t("integration.apiKeys.form.description")}</DialogDescription>
-          </DialogHeader>
-          <FieldGroup className="py-6">
-            <Field data-invalid={Boolean(errors.name)}>
-              <FieldLabel htmlFor="api-key-name">{t("integration.apiKeys.fields.name")}</FieldLabel>
-              <Input
-                id="api-key-name"
-                required
-                autoFocus
-                placeholder={t("integration.apiKeys.form.namePlaceholder")}
-                value={form.data.name}
-                onChange={(event) => form.setData("name", event.target.value)}
-                aria-invalid={Boolean(errors.name)}
+          <FormDialogHeader
+            title={t("integration.apiKeys.form.title")}
+            description={t("integration.apiKeys.form.description")}
+          />
+          <FormDialogBody>
+            <FieldGroup>
+              <Field data-invalid={Boolean(errors.name)}>
+                <FieldLabel htmlFor="api-key-name">{t("integration.apiKeys.fields.name")}</FieldLabel>
+                <Input
+                  id="api-key-name"
+                  required
+                  autoFocus
+                  placeholder={t("integration.apiKeys.form.namePlaceholder")}
+                  value={form.data.name}
+                  onChange={(event) => form.setData("name", event.target.value)}
+                  aria-invalid={Boolean(errors.name)}
+                />
+                {errors.name && <FieldError>{errors.name}</FieldError>}
+              </Field>
+              {platform && (
+                <MerchantSelect
+                  id="api-key-merchant"
+                  merchants={merchants}
+                  value={form.data.merchant_id}
+                  onChange={(value) => form.setData("merchant_id", value)}
+                  error={errors.merchant_id}
+                />
+              )}
+              <FieldSet data-invalid={Boolean(errors.mode)}>
+                <FieldLegend variant="label">{t("common.mode")}</FieldLegend>
+                <RadioGroup
+                  value={form.data.mode}
+                  onValueChange={(value) => form.setData("mode", value as (typeof MODES)[number])}
+                  className="grid gap-3 sm:grid-cols-2"
+                >
+                  {MODES.map((mode) => (
+                    <FieldLabel key={mode} htmlFor={`api-key-mode-${mode}`}>
+                      <Field orientation="horizontal">
+                        <RadioGroupItem id={`api-key-mode-${mode}`} value={mode} />
+                        <FieldContent>
+                          <span className="font-medium">{t(`mode.${mode}`)}</span>
+                          <FieldDescription>{t(`integration.apiKeys.form.${mode}Hint`)}</FieldDescription>
+                        </FieldContent>
+                      </Field>
+                    </FieldLabel>
+                  ))}
+                </RadioGroup>
+                {errors.mode && <FieldError>{errors.mode}</FieldError>}
+              </FieldSet>
+              <CheckboxList
+                id="api-key-permission"
+                legend={t("integration.apiKeys.fields.permissions")}
+                options={permissionsCatalog}
+                label={(permission) => t(`integration.permissions.${permission}`, { defaultValue: permission })}
+                value={form.data.permissions}
+                onChange={(value) => form.setData("permissions", value)}
+                error={errors.permissions}
               />
-              {errors.name && <FieldError>{errors.name}</FieldError>}
-            </Field>
-            {platform && (
-              <MerchantSelect
-                id="api-key-merchant"
-                merchants={merchants}
-                value={form.data.merchant_id}
-                onChange={(value) => form.setData("merchant_id", value)}
-                error={errors.merchant_id}
-              />
-            )}
-            <FieldSet data-invalid={Boolean(errors.mode)}>
-              <FieldLegend variant="label">{t("common.mode")}</FieldLegend>
-              <RadioGroup
-                value={form.data.mode}
-                onValueChange={(value) => form.setData("mode", value as (typeof MODES)[number])}
-                className="grid gap-3 sm:grid-cols-2"
-              >
-                {MODES.map((mode) => (
-                  <FieldLabel key={mode} htmlFor={`api-key-mode-${mode}`}>
-                    <Field orientation="horizontal">
-                      <RadioGroupItem id={`api-key-mode-${mode}`} value={mode} />
-                      <FieldContent>
-                        <span className="font-medium">{t(`mode.${mode}`)}</span>
-                        <FieldDescription>{t(`integration.apiKeys.form.${mode}Hint`)}</FieldDescription>
-                      </FieldContent>
-                    </Field>
-                  </FieldLabel>
-                ))}
-              </RadioGroup>
-              {errors.mode && <FieldError>{errors.mode}</FieldError>}
-            </FieldSet>
-            <CheckboxList
-              id="api-key-permission"
-              legend={t("integration.apiKeys.fields.permissions")}
-              options={permissionsCatalog}
-              label={(permission) => t(`integration.permissions.${permission}`, { defaultValue: permission })}
-              value={form.data.permissions}
-              onChange={(value) => form.setData("permissions", value)}
-              error={errors.permissions}
-            />
-            {errors.base && <FieldError>{errors.base}</FieldError>}
-          </FieldGroup>
-          <DialogFooter>
+              {errors.base && <FieldError>{errors.base}</FieldError>}
+            </FieldGroup>
+          </FormDialogBody>
+          <FormDialogFooter>
             <DialogClose asChild>
               <Button type="button" variant="outline">
                 {t("common.cancel")}
@@ -152,9 +152,9 @@ export function ApiKeyFormDialog({
               {form.processing && <Loader2 className="animate-spin" />}
               {t("common.create")}
             </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
+          </FormDialogFooter>
+        </FormDialogForm>
+      </FormDialogContent>
     </Dialog>
   );
 }

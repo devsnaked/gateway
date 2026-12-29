@@ -1,5 +1,7 @@
 {
   "access": {
+    "searchUsers": "Search by name or email…",
+    "searchRoles": "Search by name or description…",
     "users": {
       "title": "Users",
       "description": "Who can access the dashboard and with which role.",
@@ -54,7 +56,6 @@
       "deleteTitle": "Delete the role {{name}}?",
       "deleteDescription": "This action cannot be undone.",
       "deleteInUse": "This role still has users: move them to another role before deleting.",
-      "notInScope": "Not available for this scope",
       "fields": {
         "name": "Name",
         "description": "Description",
@@ -101,42 +102,96 @@
     },
     "permissions": {
       "dashboard": {
-        "view": { "label": "View dashboard", "description": "Indicators and latest operations." }
+        "view": {
+          "label": "View dashboard",
+          "description": "Indicators and latest operations."
+        }
       },
       "merchants": {
-        "read": { "label": "View merchants", "description": "Merchant registration data." },
-        "manage": { "label": "Manage merchants", "description": "Create, edit, suspend and reactivate merchants." }
+        "read": {
+          "label": "View merchants",
+          "description": "Merchant registration data."
+        },
+        "manage": {
+          "label": "Manage merchants",
+          "description": "Create, edit, suspend and reactivate merchants."
+        }
       },
       "providers": {
-        "read": { "label": "View providers", "description": "Provider accounts and connection, without secrets." },
-        "manage": { "label": "Manage providers", "description": "Register providers and change credentials." }
+        "read": {
+          "label": "View providers",
+          "description": "Provider accounts and connection, without secrets."
+        },
+        "manage": {
+          "label": "Manage providers",
+          "description": "Register providers and change credentials."
+        }
       },
       "routing": {
-        "manage": { "label": "Manage routing", "description": "Choose the provider for each merchant and Pix method." }
+        "manage": {
+          "label": "Manage routing",
+          "description": "Choose the provider for each merchant and Pix method."
+        }
       },
       "charges": {
-        "read": { "label": "View charges", "description": "List and inspect Pix charges." },
-        "create": { "label": "Create charges", "description": "Issue Pix charges." }
+        "read": {
+          "label": "View charges",
+          "description": "List and inspect Pix charges."
+        },
+        "create": {
+          "label": "Create charges",
+          "description": "Issue Pix charges."
+        }
       },
       "payouts": {
-        "read": { "label": "View payouts", "description": "List and inspect Pix payouts." },
-        "create": { "label": "Create payouts", "description": "Send Pix payouts." }
+        "read": {
+          "label": "View payouts",
+          "description": "List and inspect Pix payouts."
+        },
+        "create": {
+          "label": "Create payouts",
+          "description": "Send Pix payouts."
+        }
       },
       "api_keys": {
-        "read": { "label": "View API keys", "description": "List the integration keys." },
-        "manage": { "label": "Manage API keys", "description": "Create and revoke integration keys." }
+        "read": {
+          "label": "View API keys",
+          "description": "List the integration keys."
+        },
+        "manage": {
+          "label": "Manage API keys",
+          "description": "Create and revoke integration keys."
+        }
       },
       "webhooks": {
-        "read": { "label": "View webhooks", "description": "Endpoints and delivery history." },
-        "manage": { "label": "Manage webhooks", "description": "Create, edit and remove endpoints and redeliver events." }
+        "read": {
+          "label": "View webhooks",
+          "description": "Endpoints and delivery history."
+        },
+        "manage": {
+          "label": "Manage webhooks",
+          "description": "Create, edit and remove endpoints and redeliver events."
+        }
       },
       "users": {
-        "read": { "label": "View users", "description": "List the dashboard users." },
-        "manage": { "label": "Manage users", "description": "Create, edit and deactivate users and reset passwords." }
+        "read": {
+          "label": "View users",
+          "description": "List the dashboard users."
+        },
+        "manage": {
+          "label": "Manage users",
+          "description": "Create, edit and deactivate users and reset passwords."
+        }
       },
       "roles": {
-        "read": { "label": "View roles", "description": "Browse roles and permissions." },
-        "manage": { "label": "Manage roles", "description": "Create, edit and delete custom roles." }
+        "read": {
+          "label": "View roles",
+          "description": "Browse roles and permissions."
+        },
+        "manage": {
+          "label": "Manage roles",
+          "description": "Create, edit and delete custom roles."
+        }
       }
     }
   }

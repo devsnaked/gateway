@@ -7,14 +7,13 @@ import { toast } from "sonner";
 import { useRoleName } from "@/components/access/role-label";
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  FormDialogBody,
+  FormDialogContent,
+  FormDialogFooter,
+  FormDialogForm,
+  FormDialogHeader,
+} from "@/components/form-dialog";
+import { Dialog, DialogClose } from "@/components/ui/dialog";
 import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -119,130 +118,128 @@ export function UserFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
-        <form onSubmit={submit} className="grid gap-6">
-          <DialogHeader>
-            <DialogTitle>{user ? t("access.users.edit") : t("access.users.new")}</DialogTitle>
-            <DialogDescription>
-              {user ? t("access.users.editDescription") : t("access.users.newDescription")}
-            </DialogDescription>
-          </DialogHeader>
-
-          <FieldGroup>
-            <Field data-invalid={Boolean(form.errors.name)}>
-              <FieldLabel htmlFor="user-name">{t("access.users.fields.name")}</FieldLabel>
-              <Input
-                id="user-name"
-                required
-                value={form.data.name}
-                onChange={(event) => form.setData("name", event.target.value)}
-                aria-invalid={Boolean(form.errors.name)}
-              />
-              {form.errors.name && <FieldError>{form.errors.name}</FieldError>}
-            </Field>
-
-            <Field data-invalid={Boolean(form.errors.email)}>
-              <FieldLabel htmlFor="user-email">{t("access.users.fields.email")}</FieldLabel>
-              <Input
-                id="user-email"
-                type="email"
-                required
-                autoComplete="off"
-                value={form.data.email}
-                onChange={(event) => form.setData("email", event.target.value)}
-                aria-invalid={Boolean(form.errors.email)}
-              />
-              {form.errors.email && <FieldError>{form.errors.email}</FieldError>}
-            </Field>
-
-            {!user && (
-              <Field data-invalid={Boolean(form.errors.password)}>
-                <FieldLabel htmlFor="user-password">{t("access.users.fields.password")}</FieldLabel>
+      <FormDialogContent size="md">
+        <FormDialogForm onSubmit={submit}>
+          <FormDialogHeader
+            title={user ? t("access.users.edit") : t("access.users.new")}
+            description={user ? t("access.users.editDescription") : t("access.users.newDescription")}
+          />
+          <FormDialogBody>
+            <FieldGroup>
+              <Field data-invalid={Boolean(form.errors.name)}>
+                <FieldLabel htmlFor="user-name">{t("access.users.fields.name")}</FieldLabel>
                 <Input
-                  id="user-password"
-                  type="password"
+                  id="user-name"
                   required
-                  autoComplete="new-password"
-                  value={form.data.password}
-                  onChange={(event) => form.setData("password", event.target.value)}
-                  aria-invalid={Boolean(form.errors.password)}
+                  value={form.data.name}
+                  onChange={(event) => form.setData("name", event.target.value)}
+                  aria-invalid={Boolean(form.errors.name)}
                 />
-                <FieldDescription>{t("access.users.fields.passwordHint")}</FieldDescription>
-                {form.errors.password && <FieldError>{form.errors.password}</FieldError>}
+                {form.errors.name && <FieldError>{form.errors.name}</FieldError>}
               </Field>
-            )}
 
-            {!self && (
-              <Field data-invalid={Boolean(form.errors.roleId)}>
-                <FieldLabel htmlFor="user-role">{t("access.users.fields.role")}</FieldLabel>
-                {options ? (
-                  <Select value={form.data.roleId} onValueChange={(value) => form.setData("roleId", value)}>
-                    <SelectTrigger id="user-role" className="w-full" aria-invalid={Boolean(form.errors.roleId)}>
-                      <SelectValue placeholder={t("access.users.fields.rolePlaceholder")} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {options.map((role) => (
-                        <SelectItem key={role.id} value={role.id}>
-                          {roleName(role)} · {t(`scope.${role.scope}`)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                ) : (
-                  <Skeleton className="h-9 w-full" />
-                )}
-                <FieldDescription>{t("access.users.fields.roleHint")}</FieldDescription>
-                {form.errors.roleId && <FieldError>{form.errors.roleId}</FieldError>}
-              </Field>
-            )}
-
-            {chooseMerchant && (
-              <Field data-invalid={Boolean(form.errors.merchantId)}>
-                <FieldLabel htmlFor="user-merchant">{t("access.users.fields.merchant")}</FieldLabel>
-                {merchants ? (
-                  <Select value={form.data.merchantId} onValueChange={(value) => form.setData("merchantId", value)}>
-                    <SelectTrigger
-                      id="user-merchant"
-                      className="w-full"
-                      aria-invalid={Boolean(form.errors.merchantId)}
-                    >
-                      <SelectValue placeholder={t("access.users.fields.merchantPlaceholder")} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {merchants.map((merchant) => (
-                        <SelectItem key={merchant.id} value={merchant.id}>
-                          {merchant.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                ) : (
-                  <Skeleton className="h-9 w-full" />
-                )}
-                <FieldDescription>{t("access.users.fields.merchantHint")}</FieldDescription>
-                {form.errors.merchantId && <FieldError>{form.errors.merchantId}</FieldError>}
-              </Field>
-            )}
-
-            {!self && (
-              <Field orientation="horizontal" data-invalid={Boolean(form.errors.active)}>
-                <FieldContent>
-                  <FieldLabel htmlFor="user-active">{t("access.users.fields.active")}</FieldLabel>
-                  <FieldDescription>{t("access.users.fields.activeHint")}</FieldDescription>
-                  {form.errors.active && <FieldError>{form.errors.active}</FieldError>}
-                </FieldContent>
-                <Switch
-                  id="user-active"
-                  checked={form.data.active}
-                  onCheckedChange={(checked) => form.setData("active", checked)}
+              <Field data-invalid={Boolean(form.errors.email)}>
+                <FieldLabel htmlFor="user-email">{t("access.users.fields.email")}</FieldLabel>
+                <Input
+                  id="user-email"
+                  type="email"
+                  required
+                  autoComplete="off"
+                  value={form.data.email}
+                  onChange={(event) => form.setData("email", event.target.value)}
+                  aria-invalid={Boolean(form.errors.email)}
                 />
+                {form.errors.email && <FieldError>{form.errors.email}</FieldError>}
               </Field>
-            )}
 
-            {baseError && <FieldError>{baseError}</FieldError>}
-          </FieldGroup>
+              {!user && (
+                <Field data-invalid={Boolean(form.errors.password)}>
+                  <FieldLabel htmlFor="user-password">{t("access.users.fields.password")}</FieldLabel>
+                  <Input
+                    id="user-password"
+                    type="password"
+                    required
+                    autoComplete="new-password"
+                    value={form.data.password}
+                    onChange={(event) => form.setData("password", event.target.value)}
+                    aria-invalid={Boolean(form.errors.password)}
+                  />
+                  <FieldDescription>{t("access.users.fields.passwordHint")}</FieldDescription>
+                  {form.errors.password && <FieldError>{form.errors.password}</FieldError>}
+                </Field>
+              )}
 
-          <DialogFooter>
+              {!self && (
+                <Field data-invalid={Boolean(form.errors.roleId)}>
+                  <FieldLabel htmlFor="user-role">{t("access.users.fields.role")}</FieldLabel>
+                  {options ? (
+                    <Select value={form.data.roleId} onValueChange={(value) => form.setData("roleId", value)}>
+                      <SelectTrigger id="user-role" className="w-full" aria-invalid={Boolean(form.errors.roleId)}>
+                        <SelectValue placeholder={t("access.users.fields.rolePlaceholder")} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {options.map((role) => (
+                          <SelectItem key={role.id} value={role.id}>
+                            {roleName(role)} · {t(`scope.${role.scope}`)}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  ) : (
+                    <Skeleton className="h-9 w-full" />
+                  )}
+                  <FieldDescription>{t("access.users.fields.roleHint")}</FieldDescription>
+                  {form.errors.roleId && <FieldError>{form.errors.roleId}</FieldError>}
+                </Field>
+              )}
+
+              {chooseMerchant && (
+                <Field data-invalid={Boolean(form.errors.merchantId)}>
+                  <FieldLabel htmlFor="user-merchant">{t("access.users.fields.merchant")}</FieldLabel>
+                  {merchants ? (
+                    <Select value={form.data.merchantId} onValueChange={(value) => form.setData("merchantId", value)}>
+                      <SelectTrigger
+                        id="user-merchant"
+                        className="w-full"
+                        aria-invalid={Boolean(form.errors.merchantId)}
+                      >
+                        <SelectValue placeholder={t("access.users.fields.merchantPlaceholder")} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {merchants.map((merchant) => (
+                          <SelectItem key={merchant.id} value={merchant.id}>
+                            {merchant.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  ) : (
+                    <Skeleton className="h-9 w-full" />
+                  )}
+                  <FieldDescription>{t("access.users.fields.merchantHint")}</FieldDescription>
+                  {form.errors.merchantId && <FieldError>{form.errors.merchantId}</FieldError>}
+                </Field>
+              )}
+
+              {!self && (
+                <Field orientation="horizontal" data-invalid={Boolean(form.errors.active)}>
+                  <FieldContent>
+                    <FieldLabel htmlFor="user-active">{t("access.users.fields.active")}</FieldLabel>
+                    <FieldDescription>{t("access.users.fields.activeHint")}</FieldDescription>
+                    {form.errors.active && <FieldError>{form.errors.active}</FieldError>}
+                  </FieldContent>
+                  <Switch
+                    id="user-active"
+                    checked={form.data.active}
+                    onCheckedChange={(checked) => form.setData("active", checked)}
+                  />
+                </Field>
+              )}
+
+              {baseError && <FieldError>{baseError}</FieldError>}
+            </FieldGroup>
+          </FormDialogBody>
+          <FormDialogFooter>
             <DialogClose asChild>
               <Button type="button" variant="outline">
                 {t("common.cancel")}
@@ -252,9 +249,9 @@ export function UserFormDialog({
               {form.processing && <Loader2 className="animate-spin" />}
               {user ? t("common.save") : t("common.create")}
             </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
+          </FormDialogFooter>
+        </FormDialogForm>
+      </FormDialogContent>
     </Dialog>
   );
 }

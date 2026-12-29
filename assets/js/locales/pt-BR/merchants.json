@@ -1,5 +1,6 @@
 {
   "merchants": {
+    "search": "Buscar por nome, documento ou email…",
     "title": "Clientes",
     "description": "Empresas que integram com o gateway e as rotas de provedor de cada uma.",
     "show": "Cliente",

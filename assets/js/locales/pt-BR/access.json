@@ -1,5 +1,7 @@
 {
   "access": {
+    "searchUsers": "Buscar por nome ou email…",
+    "searchRoles": "Buscar por nome ou descrição…",
     "users": {
       "title": "Usuários",
       "description": "Quem acessa o painel e com qual papel.",
@@ -54,7 +56,6 @@
       "deleteTitle": "Excluir o papel {{name}}?",
       "deleteDescription": "Esta ação não pode ser desfeita.",
       "deleteInUse": "Este papel ainda tem usuários: mova-os para outro papel antes de excluir.",
-      "notInScope": "Não disponível para este escopo",
       "fields": {
         "name": "Nome",
         "description": "Descrição",
@@ -101,42 +102,96 @@
     },
     "permissions": {
       "dashboard": {
-        "view": { "label": "Ver dashboard", "description": "Indicadores e últimas operações." }
+        "view": {
+          "label": "Ver dashboard",
+          "description": "Indicadores e últimas operações."
+        }
       },
       "merchants": {
-        "read": { "label": "Ver clientes", "description": "Dados cadastrais dos clientes." },
-        "manage": { "label": "Gerenciar clientes", "description": "Criar, editar, suspender e reativar clientes." }
+        "read": {
+          "label": "Ver clientes",
+          "description": "Dados cadastrais dos clientes."
+        },
+        "manage": {
+          "label": "Gerenciar clientes",
+          "description": "Criar, editar, suspender e reativar clientes."
+        }
       },
       "providers": {
-        "read": { "label": "Ver provedores", "description": "Contas de provedores e conexão, sem segredos." },
-        "manage": { "label": "Gerenciar provedores", "description": "Cadastrar provedores e alterar credenciais." }
+        "read": {
+          "label": "Ver provedores",
+          "description": "Contas de provedores e conexão, sem segredos."
+        },
+        "manage": {
+          "label": "Gerenciar provedores",
+          "description": "Cadastrar provedores e alterar credenciais."
+        }
       },
       "routing": {
-        "manage": { "label": "Gerenciar roteamento", "description": "Definir o provedor de cada cliente e método Pix." }
+        "manage": {
+          "label": "Gerenciar roteamento",
+          "description": "Definir o provedor de cada cliente e método Pix."
+        }
       },
       "charges": {
-        "read": { "label": "Ver cobranças", "description": "Listar e detalhar cobranças Pix." },
-        "create": { "label": "Criar cobranças", "description": "Gerar cobranças Pix." }
+        "read": {
+          "label": "Ver cobranças",
+          "description": "Listar e detalhar cobranças Pix."
+        },
+        "create": {
+          "label": "Criar cobranças",
+          "description": "Gerar cobranças Pix."
+        }
       },
       "payouts": {
-        "read": { "label": "Ver pagamentos", "description": "Listar e detalhar pagamentos Pix." },
-        "create": { "label": "Criar pagamentos", "description": "Enviar pagamentos Pix." }
+        "read": {
+          "label": "Ver pagamentos",
+          "description": "Listar e detalhar pagamentos Pix."
+        },
+        "create": {
+          "label": "Criar pagamentos",
+          "description": "Enviar pagamentos Pix."
+        }
       },
       "api_keys": {
-        "read": { "label": "Ver chaves de API", "description": "Listar as chaves de integração." },
-        "manage": { "label": "Gerenciar chaves de API", "description": "Criar e revogar chaves de integração." }
+        "read": {
+          "label": "Ver chaves de API",
+          "description": "Listar as chaves de integração."
+        },
+        "manage": {
+          "label": "Gerenciar chaves de API",
+          "description": "Criar e revogar chaves de integração."
+        }
       },
       "webhooks": {
-        "read": { "label": "Ver webhooks", "description": "Endpoints e histórico de entregas." },
-        "manage": { "label": "Gerenciar webhooks", "description": "Criar, editar e remover endpoints e reenviar entregas." }
+        "read": {
+          "label": "Ver webhooks",
+          "description": "Endpoints e histórico de entregas."
+        },
+        "manage": {
+          "label": "Gerenciar webhooks",
+          "description": "Criar, editar e remover endpoints e reenviar entregas."
+        }
       },
       "users": {
-        "read": { "label": "Ver usuários", "description": "Listar os usuários do painel." },
-        "manage": { "label": "Gerenciar usuários", "description": "Criar, editar e desativar usuários e redefinir senhas." }
+        "read": {
+          "label": "Ver usuários",
+          "description": "Listar os usuários do painel."
+        },
+        "manage": {
+          "label": "Gerenciar usuários",
+          "description": "Criar, editar e desativar usuários e redefinir senhas."
+        }
       },
       "roles": {
-        "read": { "label": "Ver papéis", "description": "Consultar papéis e permissões." },
-        "manage": { "label": "Gerenciar papéis", "description": "Criar, editar e excluir papéis personalizados." }
+        "read": {
+          "label": "Ver papéis",
+          "description": "Consultar papéis e permissões."
+        },
+        "manage": {
+          "label": "Gerenciar papéis",
+          "description": "Criar, editar e excluir papéis personalizados."
+        }
       }
     }
   }

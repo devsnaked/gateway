@@ -1,5 +1,6 @@
 {
   "providers": {
+    "search": "Search by name…",
     "title": "Providers",
     "description": "Payment provider accounts used to process Pix charges and payouts.",
     "show": "Provider",
@@ -49,7 +50,8 @@
       "credentialsHint": "Fields marked with * are required.",
       "credentialsEditHint": "Leave blank to keep the saved value.",
       "secretSaved": "Already saved — leave blank to keep",
-      "created": "Provider created"
+      "created": "Provider created",
+      "accountSection": "Provider account"
     },
     "check": {
       "action": "Test connection",

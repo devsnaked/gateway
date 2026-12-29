@@ -6,15 +6,13 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+  FormDialogBody,
+  FormDialogContent,
+  FormDialogFooter,
+  FormDialogForm,
+  FormDialogHeader,
+} from "@/components/form-dialog";
+import { Dialog, DialogClose, DialogTrigger } from "@/components/ui/dialog";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -72,51 +70,51 @@ export function AddRouteDialog({
           {t("merchants.routes.add")}
         </Button>
       </DialogTrigger>
-      <DialogContent>
-        <form onSubmit={submit} className="grid gap-6">
-          <DialogHeader>
-            <DialogTitle>
-              {t("merchants.routes.addTitle", { method: t(`merchants.routes.methods.${method}`) })}
-            </DialogTitle>
-            <DialogDescription>{t("merchants.routes.addDescription")}</DialogDescription>
-          </DialogHeader>
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="route-provider">{t("merchants.routes.provider")}</FieldLabel>
-              <Select
-                value={form.data.provider_id}
-                onValueChange={(value) => form.setData("provider_id", value)}
-                disabled={options.length === 0}
-              >
-                <SelectTrigger id="route-provider" className="w-full">
-                  <SelectValue placeholder={t("merchants.routes.selectProvider")} />
-                </SelectTrigger>
-                <SelectContent>
-                  {options.map((provider) => (
-                    <SelectItem key={provider.id} value={provider.id}>
-                      {provider.name} ({t(`merchants.environments.${provider.environment}`)})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              {options.length === 0 && <FieldDescription>{t("merchants.routes.noProviders")}</FieldDescription>}
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="route-priority">{t("merchants.routes.priority")}</FieldLabel>
-              <Input
-                id="route-priority"
-                type="number"
-                min={1}
-                max={100}
-                required
-                value={form.data.priority}
-                onChange={(event) => form.setData("priority", event.target.value)}
-              />
-              <FieldDescription>{t("merchants.routes.priorityHint")}</FieldDescription>
-            </Field>
-            {errors.length > 0 && <FieldError errors={errors.map((message) => ({ message }))} />}
-          </FieldGroup>
-          <DialogFooter>
+      <FormDialogContent size="sm">
+        <FormDialogForm onSubmit={submit}>
+          <FormDialogHeader
+            title={t("merchants.routes.addTitle", { method: t(`merchants.routes.methods.${method}`) })}
+            description={t("merchants.routes.addDescription")}
+          />
+          <FormDialogBody>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="route-provider">{t("merchants.routes.provider")}</FieldLabel>
+                <Select
+                  value={form.data.provider_id}
+                  onValueChange={(value) => form.setData("provider_id", value)}
+                  disabled={options.length === 0}
+                >
+                  <SelectTrigger id="route-provider" className="w-full">
+                    <SelectValue placeholder={t("merchants.routes.selectProvider")} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {options.map((provider) => (
+                      <SelectItem key={provider.id} value={provider.id}>
+                        {provider.name} ({t(`merchants.environments.${provider.environment}`)})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {options.length === 0 && <FieldDescription>{t("merchants.routes.noProviders")}</FieldDescription>}
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="route-priority">{t("merchants.routes.priority")}</FieldLabel>
+                <Input
+                  id="route-priority"
+                  type="number"
+                  min={1}
+                  max={100}
+                  required
+                  value={form.data.priority}
+                  onChange={(event) => form.setData("priority", event.target.value)}
+                />
+                <FieldDescription>{t("merchants.routes.priorityHint")}</FieldDescription>
+              </Field>
+              {errors.length > 0 && <FieldError errors={errors.map((message) => ({ message }))} />}
+            </FieldGroup>
+          </FormDialogBody>
+          <FormDialogFooter>
             <DialogClose asChild>
               <Button type="button" variant="outline">
                 {t("common.cancel")}
@@ -126,9 +124,9 @@ export function AddRouteDialog({
               {form.processing && <Loader2 className="animate-spin" />}
               {t("common.create")}
             </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
+          </FormDialogFooter>
+        </FormDialogForm>
+      </FormDialogContent>
     </Dialog>
   );
 }
