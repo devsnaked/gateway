@@ -1,99 +1,100 @@
 {
   "home": {
     "nav": {
-      "features": "Features",
-      "how": "How it works",
+      "product": "Product",
+      "how": "Integration",
       "api": "API",
       "docs": "Docs"
     },
     "signIn": "Sign in",
     "goToPanel": "Go to dashboard",
     "hero": {
-      "badge": "Pix in and Pix out · multi-provider",
-      "title": "One Pix gateway, all your providers",
-      "subtitle": "Collect and pay via Pix with a single API. Choose each merchant's provider, follow everything in real time and receive signed webhooks.",
+      "eyebrow": "Pix for businesses",
+      "title": "Collect and pay with Pix through a single API",
+      "subtitle": "QR Code charges, Pix key payouts and real-time notifications to your system. An isolated test environment and full tracking in the dashboard.",
       "primary": "Open the dashboard",
-      "secondary": "Read the API docs"
+      "secondary": "Read the docs"
     },
     "preview": {
-      "title": "Pix charge",
-      "subtitle": "Order #1042",
+      "title": "Charge",
+      "order": "Order #1042",
       "amount": "Amount",
-      "status": "Status",
-      "provider": "Provider",
-      "mode": "Mode",
-      "webhook": "charge.paid webhook delivered",
-      "paid": "Paid",
-      "live": "Live"
+      "method": "Method",
+      "methodValue": "Pix · dynamic QR Code",
+      "paidAt": "Paid at",
+      "paidAtValue": "today, 2:32 PM",
+      "endToEnd": "End-to-end",
+      "event": "Event sent",
+      "eventValue": "charge.paid → 200 OK"
     },
     "features": {
-      "title": "Everything a payment gateway needs",
-      "subtitle": "From provider routing to notifying your system, secure at every step.",
+      "title": "The essentials to run Pix",
+      "subtitle": "Everything your business needs to collect, pay and reconcile.",
       "items": {
-        "providers": {
-          "title": "Multi-provider",
-          "description": "Assign providers to each merchant by method and priority. BrasilCash comes first; new providers plug in as a module."
+        "charges": {
+          "title": "Pix charges",
+          "description": "Dynamic QR Codes with amount, expiry and order reference. Confirmation arrives as soon as the payment lands."
         },
-        "pix": {
-          "title": "Pix in and Pix out",
-          "description": "Dynamic QR Code charges and Pix key payouts, with asynchronous confirmation and automatic sync."
+        "payouts": {
+          "title": "Pix payouts",
+          "description": "Send to any Pix key (CPF, CNPJ, email, phone or random) and track it until settlement."
         },
         "webhooks": {
           "title": "Signed webhooks",
-          "description": "Charge and payout events signed with HMAC-SHA256, with backoff retries and manual redelivery."
-        },
-        "rbac": {
-          "title": "Roles and permissions",
-          "description": "Role-based access for the platform team and for each merchant, enforced across the backend."
+          "description": "Every status change becomes an HMAC-SHA256 signed event, with automatic retries and manual redelivery."
         },
         "api": {
-          "title": "Documented REST API",
-          "description": "Simple JSON endpoints, idempotency via external_id and an OpenAPI spec with Swagger."
+          "title": "REST API",
+          "description": "Plain JSON, idempotency by order reference, cursor pagination and an OpenAPI spec."
+        },
+        "sandbox": {
+          "title": "Test environment",
+          "description": "Test keys fully isolated from production. Swap the key and the integration stays the same."
         },
         "security": {
-          "title": "Secure by default",
-          "description": "Encrypted credentials, API keys stored only as hashes and secrets shown a single time."
+          "title": "Security and control",
+          "description": "Encrypted credentials, API keys stored only as hashes and role-based permissions for the whole team."
         }
       }
     },
     "how": {
-      "title": "How it works",
-      "subtitle": "From setup to the first charge in a few steps.",
+      "title": "Integrate in four steps",
+      "subtitle": "From the first test to production without changing code.",
       "steps": {
         "1": {
-          "title": "Add the provider",
-          "description": "Enter your provider account credentials and test the connection."
+          "title": "Create keys",
+          "description": "In the dashboard, create a test key and a live key with the permissions you need."
         },
         "2": {
-          "title": "Assign it to merchants",
-          "description": "Choose which providers process each merchant, by method and priority."
+          "title": "Create a charge",
+          "description": "Send the amount and the order reference; the response includes the Pix copy-and-paste code."
         },
         "3": {
-          "title": "Integrate via API",
-          "description": "Merchants create charges and payouts with a test or live API key."
+          "title": "Receive events",
+          "description": "Register your system's URL and verify the signature of every webhook."
         },
         "4": {
-          "title": "Receive events",
-          "description": "The gateway tracks the provider and notifies the merchant's system on every change."
+          "title": "Go live",
+          "description": "Swap the test key for the live one. Everything else stays the same."
         }
       }
     },
     "code": {
-      "title": "Integrate in minutes",
-      "subtitle": "Create a Pix charge with one call. The same external_id never duplicates an operation.",
+      "title": "Built for developers",
+      "subtitle": "One call creates the charge. The same order reference never duplicates an operation.",
       "charge": "Charge",
       "payout": "Payout",
       "webhook": "Webhook",
       "response": "Response"
     },
     "cta": {
-      "title": "Ready to start?",
-      "subtitle": "Sign in to the dashboard to set up providers, merchants and API keys."
+      "title": "Start with the test environment",
+      "subtitle": "Sign in to the dashboard to create keys and track every operation."
     },
     "footer": {
       "rights": "Pix payment gateway",
       "openapi": "OpenAPI spec",
-      "swagger": "Swagger",
+      "swagger": "API reference",
       "health": "Status"
     }
   }

@@ -34,14 +34,14 @@ export function DataTable<T>({
   const { t } = useTranslation();
 
   return (
-    <div className="overflow-hidden rounded-xl border bg-card">
+    <div className="overflow-hidden rounded-lg border bg-card">
       <Table>
-        <TableHeader className="bg-muted/40">
+        <TableHeader>
           <TableRow className="hover:bg-transparent">
             {columns.map((column) => (
               <TableHead
                 key={column.key}
-                className={cn("h-10 text-xs font-medium tracking-wide text-muted-foreground uppercase", column.className)}
+                className={cn("h-9 px-3 text-xs font-medium text-muted-foreground", column.className)}
               >
                 {column.header}
               </TableHead>
@@ -53,7 +53,7 @@ export function DataTable<T>({
             Array.from({ length: skeletonRows }, (_, index) => (
               <TableRow key={index} data-testid="skeleton-row">
                 {columns.map((column) => (
-                  <TableCell key={column.key} className={column.className}>
+                  <TableCell key={column.key} className={cn("px-3 py-2.5", column.className)}>
                     <Skeleton className="h-4 w-full max-w-32" />
                   </TableCell>
                 ))}
@@ -62,7 +62,7 @@ export function DataTable<T>({
           {rows?.length === 0 && (
             <TableRow className="hover:bg-transparent">
               <TableCell colSpan={columns.length} className="p-0">
-                <Empty className="border-0 py-10">
+                <Empty className="border-0 py-8">
                   <EmptyHeader>
                     <EmptyMedia variant="icon">
                       <Inbox />
@@ -81,7 +81,7 @@ export function DataTable<T>({
               onClick={onRowClick && (() => onRowClick(row))}
             >
               {columns.map((column) => (
-                <TableCell key={column.key} className={column.className}>
+                <TableCell key={column.key} className={cn("px-3 py-2", column.className)}>
                   {column.cell(row)}
                 </TableCell>
               ))}

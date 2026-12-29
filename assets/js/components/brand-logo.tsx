@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 export function BrandLogo({ className, showName = true }: { className?: string; showName?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-2 font-semibold tracking-tight", className)}>
-      <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-        <Zap className="size-4" fill="currentColor" />
+      <span className="flex size-7 items-center justify-center rounded-md bg-foreground text-background">
+        <Zap className="size-3.5" fill="currentColor" />
       </span>
       {showName && <span>Gateway</span>}
     </span>

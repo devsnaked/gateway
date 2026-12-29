@@ -47,12 +47,11 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/dashboard">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-                  <Zap className="size-4" fill="currentColor" />
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-foreground text-background">
+                  <Zap className="size-3.5" fill="currentColor" />
                 </span>
                 <span className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-semibold">{t("app.name")}</span>
-                  <span className="truncate text-xs text-muted-foreground">{t("app.tagline")}</span>
                 </span>
               </Link>
             </SidebarMenuButton>

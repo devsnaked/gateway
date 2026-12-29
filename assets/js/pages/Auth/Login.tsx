@@ -2,7 +2,6 @@ import { Head, useForm } from "@inertiajs/react";
 import { Loader2, LogIn } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -13,11 +12,10 @@ export default function Login() {
   const form = useForm({ email: "", password: "" });
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <Head title={t("auth.title")} />
-      <div className="space-y-2">
-        <BrandLogo className="mb-6 lg:hidden" />
-        <h1 className="text-2xl font-semibold tracking-tight">{t("auth.title")}</h1>
+      <div className="space-y-1">
+        <h1 className="text-lg font-semibold tracking-tight">{t("auth.title")}</h1>
         <p className="text-sm text-muted-foreground">{t("auth.subtitle")}</p>
       </div>
       <form
@@ -53,7 +51,7 @@ export default function Login() {
               onChange={(event) => form.setData("password", event.target.value)}
             />
           </Field>
-          <Button type="submit" size="lg" className="w-full" disabled={form.processing}>
+          <Button type="submit" className="w-full" disabled={form.processing}>
             {form.processing ? <Loader2 className="animate-spin" /> : <LogIn />}
             {form.processing ? t("auth.submitting") : t("auth.submit")}
           </Button>

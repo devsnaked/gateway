@@ -26,11 +26,6 @@
     "password": "Password",
     "submit": "Sign in",
     "submitting": "Signing in...",
-    "panelTitle": "Pix payments under control",
-    "panelSubtitle": "Route charges and payouts across providers, track every operation and notify your systems securely.",
-    "point1": "Multiple providers per merchant, with priority",
-    "point2": "Signed webhooks with retries",
-    "point3": "Roles and permissions for the whole team",
     "backHome": "Back to home"
   },
   "userMenu": {

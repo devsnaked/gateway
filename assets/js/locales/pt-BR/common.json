@@ -26,11 +26,6 @@
     "password": "Senha",
     "submit": "Entrar",
     "submitting": "Entrando...",
-    "panelTitle": "Pagamentos Pix sob controle",
-    "panelSubtitle": "Roteie cobranças e pagamentos entre provedores, acompanhe cada operação e notifique seus sistemas com segurança.",
-    "point1": "Vários provedores por cliente, com prioridade",
-    "point2": "Webhooks assinados com retentativas",
-    "point3": "Papéis e permissões para toda a equipe",
     "backHome": "Voltar para o início"
   },
   "userMenu": {

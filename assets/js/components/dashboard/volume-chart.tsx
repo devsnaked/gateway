@@ -34,12 +34,12 @@ export function VolumeChart({ data, showCharges, showPayouts }: { data: SeriesPo
   } satisfies ChartConfig;
 
   return (
-    <ChartContainer config={config} className="aspect-auto h-72 w-full" data-testid="volume-chart">
+    <ChartContainer config={config} className="aspect-auto h-60 w-full" data-testid="volume-chart">
       <AreaChart data={data} margin={{ left: 4, right: 12, top: 8 }}>
         <defs>
           {(["chargesCents", "payoutsCents"] as const).map((key) => (
             <linearGradient key={key} id={`fill-${key}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor={`var(--color-${key})`} stopOpacity={0.35} />
+              <stop offset="5%" stopColor={`var(--color-${key})`} stopOpacity={0.16} />
               <stop offset="95%" stopColor={`var(--color-${key})`} stopOpacity={0.02} />
             </linearGradient>
           ))}
@@ -63,10 +63,10 @@ export function VolumeChart({ data, showCharges, showPayouts }: { data: SeriesPo
           }
         />
         {showCharges && (
-          <Area dataKey="chargesCents" type="monotone" fill="url(#fill-chargesCents)" stroke="var(--color-chargesCents)" strokeWidth={2} />
+          <Area dataKey="chargesCents" type="monotone" fill="url(#fill-chargesCents)" stroke="var(--color-chargesCents)" strokeWidth={1.5} />
         )}
         {showPayouts && (
-          <Area dataKey="payoutsCents" type="monotone" fill="url(#fill-payoutsCents)" stroke="var(--color-payoutsCents)" strokeWidth={2} />
+          <Area dataKey="payoutsCents" type="monotone" fill="url(#fill-payoutsCents)" stroke="var(--color-payoutsCents)" strokeWidth={1.5} />
         )}
         <ChartLegend content={<ChartLegendContent />} />
       </AreaChart>

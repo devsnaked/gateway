@@ -1,8 +1,8 @@
 import { Deferred, Link, router, usePage } from "@inertiajs/react";
-import { ArrowDownToLine, ArrowRight, ArrowUpFromLine, Percent, TriangleAlert } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { StatCard } from "@/components/dashboard/stat-card";
+import { Metric } from "@/components/dashboard/stat-card";
 import { VolumeChart, type SeriesPoint } from "@/components/dashboard/volume-chart";
 import { DataTable, type Column } from "@/components/data-table";
 import { PageHeader } from "@/components/page-header";
@@ -29,9 +29,15 @@ interface Props {
   recent?: { charges: Charge[] | null; payouts: Payout[] | null };
 }
 
-/** Variação em relação ao período anterior; null quando não há base para comparar. */
-const change = (totals: Totals) =>
-  totals.previousDoneAmountCents > 0 ? totals.doneAmountCents / totals.previousDoneAmountCents - 1 : null;
+/**
+ * Variação em relação ao período anterior; null sem base comparável (período
+ * anterior vazio ou mais de 10x menor, em que o percentual só distrai).
+ */
+function change(totals: Totals) {
+  if (totals.previousDoneAmountCents <= 0) return null;
+  const value = totals.doneAmountCents / totals.previousDoneAmountCents - 1;
+  return value > 9 ? null : value;
+}
 
 export default function DashboardIndex({ periodDays, stats, series, recent }: Props) {
   const { t } = useTranslation();
@@ -59,44 +65,35 @@ export default function DashboardIndex({ periodDays, stats, series, recent }: Pr
 
   const charges = stats?.charges;
   const payouts = stats?.payouts;
-  const withComparison = (detail: string, totals: Totals) =>
-    change(totals) === null ? detail : `${detail} · ${t("dashboard.vsPrevious", { days: periodDays })}`;
 
   const statsFallback = (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {[ArrowDownToLine, ArrowUpFromLine, Percent, TriangleAlert].map((Icon, index) => (
-        <StatCard key={index} title="" icon={Icon} />
+    <Card className="grid gap-0 divide-y py-0 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x">
+      {[0, 1, 2, 3].map((index) => (
+        <Metric key={index} title="" />
       ))}
-    </div>
+    </Card>
   );
 
-  const recentCard = (
-    title: string,
-    href: string,
-    rows: (Charge | Payout)[] | null | undefined,
-    base: string,
-  ) => (
-    <Card className="gap-4">
-      <CardHeader className="flex flex-row items-center justify-between space-y-0">
-        <CardTitle>{title}</CardTitle>
-        <Button variant="ghost" size="sm" asChild>
+  const recentTable = (title: string, href: string, rows: (Charge | Payout)[] | null | undefined) => (
+    <section className="min-w-0 space-y-2">
+      <div className="flex items-center justify-between">
+        <h2 className="text-sm font-semibold">{title}</h2>
+        <Button variant="link" size="sm" className="h-auto px-0" asChild>
           <Link href={href}>
             {t("dashboard.seeAll")}
             <ArrowRight />
           </Link>
         </Button>
-      </CardHeader>
-      <CardContent>
-        <Deferred data="recent" fallback={<DataTable columns={columns()} rowKey={(row) => row.id} />}>
-          <DataTable
-            columns={columns()}
-            rows={rows ?? undefined}
-            rowKey={(row) => row.id}
-            onRowClick={(row) => router.visit(`${base}/${row.id}`)}
-          />
-        </Deferred>
-      </CardContent>
-    </Card>
+      </div>
+      <Deferred data="recent" fallback={<DataTable columns={columns()} rowKey={(row) => row.id} />}>
+        <DataTable
+          columns={columns()}
+          rows={rows ?? undefined}
+          rowKey={(row) => row.id}
+          onRowClick={(row) => router.visit(`${href}/${row.id}`)}
+        />
+      </Deferred>
+    </section>
   );
 
   return (
@@ -110,44 +107,42 @@ export default function DashboardIndex({ periodDays, stats, series, recent }: Pr
       </span>
 
       <Deferred data="stats" fallback={statsFallback}>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Card className="grid gap-0 divide-y py-0 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x">
           {charges && (
-            <StatCard
+            <Metric
               title={t("dashboard.chargesPaid")}
               testId={`stat-${t("dashboard.chargesPaid")}`}
-              icon={ArrowDownToLine}
               value={formatMoney(charges.doneAmountCents)}
               change={change(charges)}
-              detail={withComparison(t("dashboard.chargesCount", { count: charges.doneCount, total: charges.count }), charges)}
+              changeLabel={t("dashboard.vsPrevious", { days: periodDays })}
+              detail={t("dashboard.chargesCount", { count: charges.doneCount, total: charges.count })}
             />
           )}
           {payouts && (
-            <StatCard
+            <Metric
               title={t("dashboard.payoutsDone")}
               testId={`stat-${t("dashboard.payoutsDone")}`}
-              icon={ArrowUpFromLine}
               value={formatMoney(payouts.doneAmountCents)}
               change={change(payouts)}
-              detail={withComparison(t("dashboard.payoutsCount", { count: payouts.doneCount, total: payouts.count }), payouts)}
+              changeLabel={t("dashboard.vsPrevious", { days: periodDays })}
+              detail={t("dashboard.payoutsCount", { count: payouts.doneCount, total: payouts.count })}
             />
           )}
           {charges && (
-            <StatCard
+            <Metric
               title={t("dashboard.conversion")}
-              icon={Percent}
               value={`${charges.count > 0 ? Math.round((charges.doneCount / charges.count) * 100) : 0}%`}
               detail={t("dashboard.conversionDetail")}
             />
           )}
           {(charges || payouts) && (
-            <StatCard
+            <Metric
               title={t("dashboard.failures")}
-              icon={TriangleAlert}
               value={String((charges?.failedCount ?? 0) + (payouts?.failedCount ?? 0))}
               detail={t("dashboard.failuresCount", { charges: charges?.failedCount ?? 0, payouts: payouts?.failedCount ?? 0 })}
             />
           )}
-        </div>
+        </Card>
       </Deferred>
 
       {(canCharges || canPayouts) && (
@@ -157,7 +152,7 @@ export default function DashboardIndex({ periodDays, stats, series, recent }: Pr
             <CardDescription>{t("dashboard.chartDescription", { days: periodDays })}</CardDescription>
           </CardHeader>
           <CardContent>
-            <Deferred data="series" fallback={<Skeleton className="h-72 w-full" />}>
+            <Deferred data="series" fallback={<Skeleton className="h-60 w-full" />}>
               {series && <VolumeChart data={series} showCharges={canCharges} showPayouts={canPayouts} />}
             </Deferred>
           </CardContent>
@@ -165,8 +160,8 @@ export default function DashboardIndex({ periodDays, stats, series, recent }: Pr
       )}
 
       <div className="grid gap-6 xl:grid-cols-2">
-        {canCharges && recentCard(t("dashboard.recentCharges"), "/charges", recent?.charges, "/charges")}
-        {canPayouts && recentCard(t("dashboard.recentPayouts"), "/payouts", recent?.payouts, "/payouts")}
+        {canCharges && recentTable(t("dashboard.recentCharges"), "/charges", recent?.charges)}
+        {canPayouts && recentTable(t("dashboard.recentPayouts"), "/payouts", recent?.payouts)}
       </div>
     </>
   );
