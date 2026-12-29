@@ -61,6 +61,20 @@ defmodule Web.SessionControllerTest do
     assert redirected_to(stale) == ~p"/login"
   end
 
+  test "logout mantém o idioma escolhido", %{conn: conn} do
+    conn =
+      conn
+      |> log_in(user_fixture())
+      |> put_req_header("referer", "http://localhost/")
+      |> put(~p"/locale", %{"locale" => "en"})
+      |> recycle()
+      |> delete(~p"/logout")
+
+    login = conn |> recycle() |> get(~p"/login")
+    assert inertia_props(login).locale == "en"
+    assert inertia_props(login).auth.user == nil
+  end
+
   test "usuário desativado perde a sessão aberta", %{conn: conn} do
     user = user_fixture("platform_operator")
     conn = log_in(conn, user)

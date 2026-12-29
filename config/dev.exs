@@ -20,7 +20,8 @@ config :gateway, Core.Repo,
   password: System.get_env("DB_PASSWORD", "postgres"),
   hostname: System.get_env("DB_HOST", "localhost"),
   port: String.to_integer(System.get_env("DB_PORT", "5442")),
-  database: "gateway_dev",
+  # DB_NAME=gateway_e2e isola os testes E2E (e2e/)
+  database: System.get_env("DB_NAME", "gateway_dev"),
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
   pool_size: 10
@@ -39,7 +40,10 @@ config :gateway, Web.Endpoint,
   code_reloader: true,
   debug_errors: true,
   secret_key_base: "GZ4u5qD19E41GRMlYkzxbJF1Z4vEOUKyVl4NiWvj1gDWNOUndbKrc/3MMJVhRJqF",
-  watchers: []
+  watchers: [
+    esbuild: {Esbuild, :install_and_run, [:gateway, ~w(--sourcemap=inline --watch)]},
+    tailwind: {Tailwind, :install_and_run, [:gateway, ~w(--watch)]}
+  ]
 
 # ## SSL Support
 #

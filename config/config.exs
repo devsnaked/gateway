@@ -87,9 +87,21 @@ config :gateway, Web.Endpoint,
   pubsub_server: Core.PubSub,
   live_view: [signing_salt: "MQLvueXX"]
 
-# Versões dos binários de build de assets (perfis configurados junto com o frontend)
-config :esbuild, :version, "0.25.0"
-config :tailwind, :version, "4.3.0"
+# Build do painel: esbuild (React/TS, um chunk por página) e Tailwind v4
+config :esbuild,
+  version: "0.25.0",
+  gateway: [
+    args: ~w(js/app.tsx --bundle --splitting --format=esm --target=es2022 --jsx=automatic
+         --outdir=../priv/static/assets/js --chunk-names=chunks/[name]-[hash]),
+    cd: Path.expand("../assets", __DIR__)
+  ]
+
+config :tailwind,
+  version: "4.3.0",
+  gateway: [
+    args: ~w(--input=css/app.css --output=../priv/static/assets/css/app.css),
+    cd: Path.expand("../assets", __DIR__)
+  ]
 
 config :inertia,
   endpoint: Web.Endpoint,

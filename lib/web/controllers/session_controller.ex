@@ -26,10 +26,15 @@ defmodule Web.SessionController do
     end
   end
 
+  # Encerra a sessão (token revogado, cookie renovado) mantendo só o idioma escolhido.
   def delete(conn, _params) do
+    locale = get_session(conn, :locale)
+
     conn
     |> AshAuthentication.Plug.Helpers.revoke_session_tokens(:gateway)
-    |> configure_session(drop: true)
+    |> configure_session(renew: true)
+    |> clear_session()
+    |> then(&if(locale, do: put_session(&1, :locale, locale), else: &1))
     |> redirect(to: ~p"/login")
   end
 end

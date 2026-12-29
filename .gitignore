@@ -26,6 +26,16 @@ erl_crash.dump
 gateway-*.tar
 
 
+# Assets gerados e dependências do front
+/priv/static/assets/
+/priv/static/cache_manifest.json
+/assets/node_modules/
+
+# E2E (Playwright)
+/e2e/node_modules/
+/e2e/test-results/
+/e2e/playwright-report/
+
 # Variáveis locais (docker compose)
 /.env
 
