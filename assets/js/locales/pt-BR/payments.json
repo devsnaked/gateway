@@ -1,0 +1,47 @@
+{
+  "payments": {
+    "charges": {
+      "title": "Cobranças",
+      "description": "Cobranças Pix (QR dinâmico) recebidas pelos clientes.",
+      "show": "Cobrança",
+      "empty": "Nenhuma cobrança."
+    },
+    "payouts": {
+      "title": "Pagamentos",
+      "description": "Pagamentos Pix por chave enviados pelos clientes.",
+      "show": "Pagamento"
+    },
+    "fields": {
+      "id": "ID",
+      "txid": "TxID",
+      "externalId": "Referência do cliente",
+      "description": "Descrição",
+      "payer": "Pagador esperado",
+      "payerInfo": "Pago por",
+      "paidAmount": "Valor pago",
+      "pixCopyPaste": "Pix copia e cola",
+      "endToEnd": "End-to-end ID",
+      "expiresAt": "Vence em",
+      "paidAt": "Pago em",
+      "refundedAt": "Devolvido em",
+      "failureReason": "Motivo da falha",
+      "failureCode": "Código da falha",
+      "provider": "Provedor",
+      "key": "Chave Pix",
+      "keyType": "Tipo de chave",
+      "fee": "Tarifa",
+      "receiver": "Recebedor",
+      "completedAt": "Concluído em",
+      "document": "Documento",
+      "name": "Nome"
+    },
+    "keyTypes": {
+      "cpf": "CPF",
+      "cnpj": "CNPJ",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "evp": "Aleatória"
+    },
+    "notFound": "Operação não encontrada."
+  }
+}

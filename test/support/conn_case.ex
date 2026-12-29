@@ -47,4 +47,25 @@ defmodule Web.ConnCase do
     })
     |> Phoenix.ConnTest.recycle()
   end
+
+  @doc """
+  Abre a página (GET normal) e depois busca as deferred props `props` como o
+  front faz (visita parcial do Inertia). Devolve `{conn_da_pagina, props_resolvidas}`.
+  """
+  def deferred(conn, path, props) do
+    page = Phoenix.ConnTest.dispatch(conn, Web.Endpoint, :get, path)
+    %{component: component} = Inertia.Testing.inertia_page(page)
+    [_, version] = Regex.run(~r/"version":"([^"]*)"/, page.resp_body)
+
+    partial =
+      conn
+      |> Phoenix.ConnTest.recycle()
+      |> Plug.Conn.put_req_header("x-inertia", "true")
+      |> Plug.Conn.put_req_header("x-inertia-version", to_string(version))
+      |> Plug.Conn.put_req_header("x-inertia-partial-component", component)
+      |> Plug.Conn.put_req_header("x-inertia-partial-data", Enum.join(props, ","))
+      |> Phoenix.ConnTest.dispatch(Web.Endpoint, :get, path)
+
+    {page, Phoenix.ConnTest.json_response(partial, 200)["props"]}
+  end
 end

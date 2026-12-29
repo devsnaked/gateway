@@ -20,6 +20,13 @@ export interface SharedProps {
   [key: string]: unknown;
 }
 
+/** Página de uma lista paginada por cursor (props camelCase vindas do backend). */
+export interface Page<T> {
+  data: T[];
+  hasMore: boolean;
+  nextCursor: string | null;
+}
+
 declare module "@inertiajs/core" {
   export interface InertiaConfig {
     sharedPageProps: SharedProps;

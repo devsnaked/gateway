@@ -1,0 +1,113 @@
+{
+  "app": {
+    "name": "Gateway",
+    "tagline": "Pagamentos Pix multi-provedor"
+  },
+  "nav": {
+    "main": "Principal",
+    "dashboard": "Painel",
+    "operations": "Operações",
+    "charges": "Cobranças",
+    "payouts": "Pagamentos",
+    "registry": "Cadastros",
+    "merchants": "Clientes",
+    "providers": "Provedores",
+    "integration": "Integração",
+    "apiKeys": "Chaves de API",
+    "webhooks": "Webhooks",
+    "access": "Acesso",
+    "users": "Usuários",
+    "roles": "Papéis"
+  },
+  "auth": {
+    "title": "Entrar",
+    "subtitle": "Use seu email e senha para acessar o painel.",
+    "email": "Email",
+    "password": "Senha",
+    "submit": "Entrar",
+    "submitting": "Entrando..."
+  },
+  "userMenu": {
+    "language": "Idioma",
+    "theme": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema",
+    "logout": "Sair"
+  },
+  "languages": {
+    "pt-BR": "Português (Brasil)",
+    "en": "English"
+  },
+  "scope": {
+    "platform": "Plataforma",
+    "merchant": "Cliente"
+  },
+  "error": {
+    "back": "Voltar ao painel",
+    "403": {
+      "title": "Acesso negado",
+      "description": "Seu papel não tem permissão para esta página."
+    },
+    "404": {
+      "title": "Página não encontrada",
+      "description": "O endereço não existe ou foi removido."
+    },
+    "500": {
+      "title": "Erro inesperado",
+      "description": "Algo deu errado do nosso lado. Tente de novo em instantes."
+    }
+  },
+  "common": {
+    "actions": "Ações",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "create": "Criar",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "confirm": "Confirmar",
+    "close": "Fechar",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "all": "Todos",
+    "next": "Próxima",
+    "first": "Início",
+    "noResults": "Nenhum resultado.",
+    "loading": "Carregando...",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "details": "Detalhes",
+    "back": "Voltar",
+    "yes": "Sim",
+    "no": "Não",
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "createdAt": "Criado em",
+    "updatedAt": "Atualizado em",
+    "merchant": "Cliente",
+    "allMerchants": "Todos os clientes",
+    "mode": "Modo",
+    "status": "Status",
+    "amount": "Valor",
+    "saved": "Salvo com sucesso"
+  },
+  "mode": {
+    "live": "Produção",
+    "test": "Teste"
+  },
+  "status": {
+    "pending": "Pendente",
+    "paid": "Pago",
+    "expired": "Expirado",
+    "failed": "Falhou",
+    "refunded": "Devolvido",
+    "created": "Criado",
+    "authorized": "Autorizado",
+    "processing": "Processando",
+    "completed": "Concluído",
+    "returned": "Devolvido",
+    "delivered": "Entregue",
+    "active": "Ativo",
+    "suspended": "Suspenso"
+  }
+}

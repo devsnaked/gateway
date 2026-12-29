@@ -1,0 +1,47 @@
+{
+  "payments": {
+    "charges": {
+      "title": "Charges",
+      "description": "Pix charges (dynamic QR) received by merchants.",
+      "show": "Charge",
+      "empty": "No charges."
+    },
+    "payouts": {
+      "title": "Payouts",
+      "description": "Pix key payouts sent by merchants.",
+      "show": "Payout"
+    },
+    "fields": {
+      "id": "ID",
+      "txid": "TxID",
+      "externalId": "Merchant reference",
+      "description": "Description",
+      "payer": "Expected payer",
+      "payerInfo": "Paid by",
+      "paidAmount": "Paid amount",
+      "pixCopyPaste": "Pix copy and paste",
+      "endToEnd": "End-to-end ID",
+      "expiresAt": "Expires at",
+      "paidAt": "Paid at",
+      "refundedAt": "Refunded at",
+      "failureReason": "Failure reason",
+      "failureCode": "Failure code",
+      "provider": "Provider",
+      "key": "Pix key",
+      "keyType": "Key type",
+      "fee": "Fee",
+      "receiver": "Receiver",
+      "completedAt": "Completed at",
+      "document": "Document",
+      "name": "Name"
+    },
+    "keyTypes": {
+      "cpf": "CPF",
+      "cnpj": "CNPJ",
+      "email": "Email",
+      "phone": "Phone",
+      "evp": "Random"
+    },
+    "notFound": "Operation not found."
+  }
+}

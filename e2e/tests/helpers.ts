@@ -6,6 +6,7 @@ export const USERS = {
   admin: { email: "admin@e2e.local", name: "Admin E2E" },
   operator: { email: "operador@e2e.local", name: "Operador E2E" },
   merchant: { email: "cliente@e2e.local", name: "Cliente E2E" },
+  developer: { email: "dev@e2e.local", name: "Dev E2E" },
 } as const;
 
 /** Faz login pela tela e espera o painel. */

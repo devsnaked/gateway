@@ -48,6 +48,34 @@ defmodule Web.Router do
 
     delete "/logout", SessionController, :delete
     get "/", DashboardController, :index
+
+    # Operações
+    resources "/charges", ChargeController, only: [:index, :show]
+    resources "/payouts", PayoutController, only: [:index, :show]
+
+    # Clientes e rotas de provedor
+    resources "/merchants", MerchantController, only: [:index, :show, :create, :update]
+    post "/merchants/:id/suspend", MerchantController, :suspend
+    post "/merchants/:id/activate", MerchantController, :activate
+    post "/merchants/:merchant_id/routes", MerchantRouteController, :create
+    patch "/routes/:id", MerchantRouteController, :update
+    delete "/routes/:id", MerchantRouteController, :delete
+
+    # Integração
+    resources "/api-keys", ApiKeyController, only: [:index, :create]
+    post "/api-keys/:id/revoke", ApiKeyController, :revoke
+    resources "/webhooks", WebhookController, only: [:index, :create, :update, :delete]
+    post "/webhooks/:id/rotate", WebhookController, :rotate
+    post "/webhook-deliveries/:id/redeliver", WebhookController, :redeliver
+
+    # Provedores
+    resources "/providers", ProviderController, only: [:index, :show, :create, :update]
+    post "/providers/:id/check", ProviderController, :check
+
+    # Acesso
+    resources "/users", UserController, only: [:index, :create, :update]
+    post "/users/:id/password", UserController, :password
+    resources "/roles", RoleController, only: [:index, :create, :update, :delete]
   end
 
   # Documentação da API v1 (página HTML do Swagger fora do pipeline JSON)

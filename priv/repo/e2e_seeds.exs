@@ -36,13 +36,108 @@ merchant =
 for {name, email, role, merchant_id} <- [
       {"Admin E2E", "admin@e2e.local", "platform_admin", nil},
       {"Operador E2E", "operador@e2e.local", "platform_operator", nil},
-      {"Cliente E2E", "cliente@e2e.local", "merchant_viewer", merchant.id}
+      {"Cliente E2E", "cliente@e2e.local", "merchant_viewer", merchant.id},
+      {"Dev E2E", "dev@e2e.local", "merchant_developer", merchant.id}
     ] do
   Core.Accounts.create_user!(
     %{name: name, email: email, password: password, role_id: roles[role].id, merchant_id: merchant_id},
     authorize?: false
   )
 end
+
+other_merchant =
+  Core.Merchants.create_merchant!(
+    %{name: "Outra Loja E2E", document: "12345678909", email: "outra@e2e.local"},
+    authorize?: false
+  )
+
+# Provedor sandbox (credenciais fictícias: nenhuma chamada real é feita pelo seed)
+provider =
+  Core.Providers.create_provider!(
+    %{
+      name: "BrasilCash Sandbox E2E",
+      kind: :brasil_cash,
+      environment: :sandbox,
+      credentials: %{
+        "client_id" => "e2e-client",
+        "client_secret" => "e2e-secret",
+        "username" => "e2e-user",
+        "password" => "e2e-pass",
+        "webhook_secret" => "whsec_e2e",
+        "pix_key" => "11222333000181"
+      }
+    },
+    authorize?: false
+  )
+
+for method <- [:pix_in, :pix_out] do
+  Core.Providers.create_merchant_provider!(
+    %{merchant_id: merchant.id, provider_id: provider.id, method: method},
+    authorize?: false
+  )
+end
+
+Core.Merchants.create_api_key!(
+  %{name: "Chave E2E", mode: :test, permissions: Core.Authz.api_key_permissions(), merchant_id: merchant.id},
+  authorize?: false
+)
+
+endpoint =
+  Core.Webhooks.create_webhook_endpoint!(
+    %{url: "https://loja.e2e.local/hooks", events: ["charge.paid", "payout.completed"], merchant_id: merchant.id},
+    authorize?: false
+  )
+
+# Operações gravadas direto (Ash.Seed não executa as actions, então não chama o provedor)
+now = DateTime.utc_now()
+
+for {owner, amount, status, ref} <- [
+      {merchant, 2590, :paid, "pedido-e2e-1"},
+      {merchant, 1500, :pending, "pedido-e2e-2"},
+      {merchant, 990, :failed, "pedido-e2e-3"},
+      {other_merchant, 4200, :paid, "pedido-outra-1"}
+    ] do
+  Ash.Seed.seed!(Core.Payments.Charge, %{
+    merchant_id: owner.id,
+    provider_id: provider.id,
+    mode: :test,
+    txid: :crypto.strong_rand_bytes(20) |> Base.encode32(padding: false),
+    amount_cents: amount,
+    external_id: ref,
+    status: status,
+    paid_amount_cents: if(status == :paid, do: amount),
+    paid_at: if(status == :paid, do: now),
+    expires_at: DateTime.add(now, 3600),
+    pix_copy_paste: "00020126580014br.gov.bcb.pix#{ref}6304ABCD"
+  })
+end
+
+for {amount, status} <- [{10_000, :completed}, {5_000, :processing}] do
+  Ash.Seed.seed!(Core.Payments.Payout, %{
+    merchant_id: merchant.id,
+    provider_id: provider.id,
+    mode: :test,
+    amount_cents: amount,
+    key_type: :cpf,
+    key: "12345678909",
+    status: status,
+    fee_cents: 50,
+    completed_at: if(status == :completed, do: now)
+  })
+end
+
+Ash.Seed.seed!(Core.Webhooks.WebhookDelivery, %{
+  merchant_id: merchant.id,
+  webhook_endpoint_id: endpoint.id,
+  event_id: Ecto.UUID.generate(),
+  event_type: "charge.paid",
+  payload: %{"type" => "charge.paid", "data" => %{"id" => "e2e"}},
+  status: :failed,
+  attempts: 7,
+  last_error: "HTTP 500",
+  response_status: 500,
+  next_attempt_at: now
+})
 
 IO.puts("e2e: dados semeados em #{database}")
 

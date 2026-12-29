@@ -1,15 +1,54 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
-import en from "@/locales/en.json";
-import ptBR from "@/locales/pt-BR.json";
+import enAccess from "@/locales/en/access.json";
+import enCommon from "@/locales/en/common.json";
+import enDashboard from "@/locales/en/dashboard.json";
+import enIntegration from "@/locales/en/integration.json";
+import enMerchants from "@/locales/en/merchants.json";
+import enPayments from "@/locales/en/payments.json";
+import enProviders from "@/locales/en/providers.json";
+import ptAccess from "@/locales/pt-BR/access.json";
+import ptCommon from "@/locales/pt-BR/common.json";
+import ptDashboard from "@/locales/pt-BR/dashboard.json";
+import ptIntegration from "@/locales/pt-BR/integration.json";
+import ptMerchants from "@/locales/pt-BR/merchants.json";
+import ptPayments from "@/locales/pt-BR/payments.json";
+import ptProviders from "@/locales/pt-BR/providers.json";
 import type { Locale } from "@/types";
 
 export const locales: Locale[] = ["pt-BR", "en"];
 
+// Um arquivo por área do painel (cada um com sua chave de topo) mesclado num
+// único namespace: as telas usam t("area.chave").
+const resources = {
+  "pt-BR": {
+    translation: {
+      ...ptCommon,
+      ...ptDashboard,
+      ...ptPayments,
+      ...ptMerchants,
+      ...ptIntegration,
+      ...ptProviders,
+      ...ptAccess,
+    },
+  },
+  en: {
+    translation: {
+      ...enCommon,
+      ...enDashboard,
+      ...enPayments,
+      ...enMerchants,
+      ...enIntegration,
+      ...enProviders,
+      ...enAccess,
+    },
+  },
+};
+
 export function setupI18n(locale: Locale) {
   return i18n.use(initReactI18next).init({
-    resources: { "pt-BR": { translation: ptBR }, en: { translation: en } },
+    resources,
     lng: locale,
     fallbackLng: "pt-BR",
     interpolation: { escapeValue: false },

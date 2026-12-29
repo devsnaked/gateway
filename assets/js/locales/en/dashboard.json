@@ -1,0 +1,17 @@
+{
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Hello, {{name}}",
+    "role": "You are signed in as {{role}} ({{scope}}).",
+    "period": "Last {{days}} days",
+    "chargesPaid": "Paid charges",
+    "chargesCount": "{{count}} paid out of {{total}} issued",
+    "payoutsDone": "Completed payouts",
+    "payoutsCount": "{{count}} completed out of {{total}} created",
+    "failures": "Failures",
+    "failuresCount": "{{charges}} charges and {{payouts}} payouts",
+    "recentCharges": "Latest charges",
+    "recentPayouts": "Latest payouts",
+    "seeAll": "See all"
+  }
+}

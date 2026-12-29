@@ -1,0 +1,17 @@
+{
+  "dashboard": {
+    "title": "Painel",
+    "welcome": "Olá, {{name}}",
+    "role": "Você está acessando como {{role}} ({{scope}}).",
+    "period": "Últimos {{days}} dias",
+    "chargesPaid": "Cobranças pagas",
+    "chargesCount": "{{count}} pagas de {{total}} emitidas",
+    "payoutsDone": "Pagamentos concluídos",
+    "payoutsCount": "{{count}} concluídos de {{total}} criados",
+    "failures": "Falhas",
+    "failuresCount": "{{charges}} cobranças e {{payouts}} pagamentos",
+    "recentCharges": "Últimas cobranças",
+    "recentPayouts": "Últimos pagamentos",
+    "seeAll": "Ver todos"
+  }
+}

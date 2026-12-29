@@ -1,0 +1,113 @@
+{
+  "app": {
+    "name": "Gateway",
+    "tagline": "Multi-provider Pix payments"
+  },
+  "nav": {
+    "main": "Main",
+    "dashboard": "Dashboard",
+    "operations": "Operations",
+    "charges": "Charges",
+    "payouts": "Payouts",
+    "registry": "Registry",
+    "merchants": "Merchants",
+    "providers": "Providers",
+    "integration": "Integration",
+    "apiKeys": "API keys",
+    "webhooks": "Webhooks",
+    "access": "Access",
+    "users": "Users",
+    "roles": "Roles"
+  },
+  "auth": {
+    "title": "Sign in",
+    "subtitle": "Use your email and password to access the dashboard.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in..."
+  },
+  "userMenu": {
+    "language": "Language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "logout": "Sign out"
+  },
+  "languages": {
+    "pt-BR": "Português (Brasil)",
+    "en": "English"
+  },
+  "scope": {
+    "platform": "Platform",
+    "merchant": "Merchant"
+  },
+  "error": {
+    "back": "Back to dashboard",
+    "403": {
+      "title": "Access denied",
+      "description": "Your role is not allowed to access this page."
+    },
+    "404": {
+      "title": "Page not found",
+      "description": "This address does not exist or was removed."
+    },
+    "500": {
+      "title": "Unexpected error",
+      "description": "Something went wrong on our side. Please try again shortly."
+    }
+  },
+  "common": {
+    "actions": "Actions",
+    "save": "Save",
+    "cancel": "Cancel",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "close": "Close",
+    "search": "Search",
+    "filter": "Filter",
+    "all": "All",
+    "next": "Next",
+    "first": "First",
+    "noResults": "No results.",
+    "loading": "Loading...",
+    "copy": "Copy",
+    "copied": "Copied",
+    "details": "Details",
+    "back": "Back",
+    "yes": "Yes",
+    "no": "No",
+    "active": "Active",
+    "inactive": "Inactive",
+    "createdAt": "Created at",
+    "updatedAt": "Updated at",
+    "merchant": "Merchant",
+    "allMerchants": "All merchants",
+    "mode": "Mode",
+    "status": "Status",
+    "amount": "Amount",
+    "saved": "Saved successfully"
+  },
+  "mode": {
+    "live": "Live",
+    "test": "Test"
+  },
+  "status": {
+    "pending": "Pending",
+    "paid": "Paid",
+    "expired": "Expired",
+    "failed": "Failed",
+    "refunded": "Refunded",
+    "created": "Created",
+    "authorized": "Authorized",
+    "processing": "Processing",
+    "completed": "Completed",
+    "returned": "Returned",
+    "delivered": "Delivered",
+    "active": "Active",
+    "suspended": "Suspended"
+  }
+}
