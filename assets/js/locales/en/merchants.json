@@ -1,3 +1,71 @@
 {
-  "merchants": {}
+  "merchants": {
+    "title": "Merchants",
+    "description": "Companies integrated with the gateway and the provider routes of each one.",
+    "show": "Merchant",
+    "new": "New merchant",
+    "fields": {
+      "id": "ID",
+      "name": "Name",
+      "document": "CPF/CNPJ",
+      "email": "Email",
+      "users": "Users",
+      "apiKeys": "Active keys"
+    },
+    "form": {
+      "createTitle": "New merchant",
+      "createDescription": "Register the company that will integrate through the API.",
+      "editTitle": "Edit merchant",
+      "editDescription": "Update the name and contact email.",
+      "documentHint": "CPF or CNPJ, with or without punctuation. Cannot be changed later."
+    },
+    "toast": {
+      "created": "Merchant created",
+      "updated": "Merchant updated",
+      "suspended": "Merchant suspended",
+      "activated": "Merchant activated"
+    },
+    "suspend": {
+      "action": "Suspend",
+      "title": "Suspend merchant?",
+      "description": "{{name}} stops operating: the merchant's API keys and users lose access until it is reactivated."
+    },
+    "activate": {
+      "action": "Activate",
+      "title": "Activate merchant?",
+      "description": "{{name}} resumes operating with its existing API keys and users."
+    },
+    "environments": {
+      "sandbox": "Sandbox",
+      "production": "Production"
+    },
+    "routes": {
+      "title": "Processing routes",
+      "description": "Providers used by this merchant for each method. The lowest priority number is tried first. Test API keys use sandbox providers; live keys use production providers.",
+      "methods": {
+        "pix_in": "Charges (Pix in)",
+        "pix_out": "Payouts (Pix out)"
+      },
+      "priority": "Priority",
+      "provider": "Provider",
+      "environment": "Environment",
+      "active": "Active",
+      "providerInactive": "provider inactive",
+      "toggle": "Enable or disable the {{name}} route",
+      "add": "Add route",
+      "addTitle": "Add route — {{method}}",
+      "addDescription": "Choose an active provider that supports this method.",
+      "selectProvider": "Select the provider",
+      "noProviders": "No active provider available for this method.",
+      "priorityHint": "From 1 to 100. The lowest number is tried first.",
+      "deleteLabel": "Delete {{name}} route",
+      "deleteTitle": "Delete route?",
+      "deleteDescription": "{{name}} will no longer be used for this merchant's {{method}}.",
+      "toast": {
+        "added": "Route added",
+        "updated": "Route updated",
+        "deleted": "Route deleted"
+      }
+    }
+  }
 }

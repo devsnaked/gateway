@@ -1,3 +1,71 @@
 {
-  "merchants": {}
+  "merchants": {
+    "title": "Clientes",
+    "description": "Empresas que integram com o gateway e as rotas de provedor de cada uma.",
+    "show": "Cliente",
+    "new": "Novo cliente",
+    "fields": {
+      "id": "ID",
+      "name": "Nome",
+      "document": "CPF/CNPJ",
+      "email": "Email",
+      "users": "Usuários",
+      "apiKeys": "Chaves ativas"
+    },
+    "form": {
+      "createTitle": "Novo cliente",
+      "createDescription": "Cadastre a empresa que vai integrar pela API.",
+      "editTitle": "Editar cliente",
+      "editDescription": "Atualize o nome e o email de contato.",
+      "documentHint": "CPF ou CNPJ, com ou sem pontuação. Não pode ser alterado depois."
+    },
+    "toast": {
+      "created": "Cliente criado",
+      "updated": "Cliente atualizado",
+      "suspended": "Cliente suspenso",
+      "activated": "Cliente ativado"
+    },
+    "suspend": {
+      "action": "Suspender",
+      "title": "Suspender cliente?",
+      "description": "{{name}} deixa de operar: chaves de API e usuários do cliente ficam sem acesso até a reativação."
+    },
+    "activate": {
+      "action": "Ativar",
+      "title": "Ativar cliente?",
+      "description": "{{name}} volta a operar com as chaves de API e usuários existentes."
+    },
+    "environments": {
+      "sandbox": "Sandbox",
+      "production": "Produção"
+    },
+    "routes": {
+      "title": "Rotas de processamento",
+      "description": "Provedores usados por este cliente em cada método. O menor número de prioridade é tentado primeiro. Chaves de API de teste usam provedores sandbox; chaves de produção usam provedores de produção.",
+      "methods": {
+        "pix_in": "Cobranças (Pix in)",
+        "pix_out": "Pagamentos (Pix out)"
+      },
+      "priority": "Prioridade",
+      "provider": "Provedor",
+      "environment": "Ambiente",
+      "active": "Ativa",
+      "providerInactive": "provedor inativo",
+      "toggle": "Ativar ou desativar a rota de {{name}}",
+      "add": "Adicionar rota",
+      "addTitle": "Adicionar rota — {{method}}",
+      "addDescription": "Escolha um provedor ativo que suporte este método.",
+      "selectProvider": "Selecione o provedor",
+      "noProviders": "Nenhum provedor ativo disponível para este método.",
+      "priorityHint": "De 1 a 100. O menor número é tentado primeiro.",
+      "deleteLabel": "Excluir rota de {{name}}",
+      "deleteTitle": "Excluir rota?",
+      "deleteDescription": "{{name}} deixa de ser usado para {{method}} deste cliente.",
+      "toast": {
+        "added": "Rota adicionada",
+        "updated": "Rota atualizada",
+        "deleted": "Rota excluída"
+      }
+    }
+  }
 }

@@ -1,3 +1,121 @@
 {
-  "integration": {}
+  "integration": {
+    "permissions": {
+      "charges": {
+        "read": "Read charges",
+        "create": "Create charges"
+      },
+      "payouts": {
+        "read": "Read payouts",
+        "create": "Create payouts"
+      }
+    },
+    "events": {
+      "charge": {
+        "created": "Charge created",
+        "paid": "Charge paid",
+        "expired": "Charge expired",
+        "failed": "Charge failed",
+        "refunded": "Charge refunded"
+      },
+      "payout": {
+        "processing": "Payout processing",
+        "completed": "Payout completed",
+        "failed": "Payout failed",
+        "returned": "Payout returned"
+      }
+    },
+    "selectMerchant": "Select the merchant",
+    "apiKeys": {
+      "title": "API keys",
+      "description": "Keys your system uses to call the gateway API. The secret is shown only once, on creation.",
+      "new": "New key",
+      "created": "Key created",
+      "revoked": "Revoked",
+      "neverUsed": "Never used",
+      "fields": {
+        "name": "Name",
+        "permissions": "Permissions",
+        "lastUsedAt": "Last used",
+        "revokedAt": "Revoked at"
+      },
+      "form": {
+        "title": "New API key",
+        "description": "Choose the mode and what the key can do. Grant only the permissions the integration needs.",
+        "namePlaceholder": "e.g. Online store",
+        "testHint": "Sandbox operations, no real money.",
+        "liveHint": "Real operations, in production."
+      },
+      "revoke": {
+        "action": "Revoke",
+        "title": "Revoke the key \"{{name}}\"?",
+        "description": "The key stops working immediately and cannot be reactivated. Integrations using it will stop.",
+        "success": "Key revoked"
+      },
+      "secret": {
+        "title": "New key secret",
+        "description": "Send this value in the Authorization: Bearer header of API calls.",
+        "warning": "This is the only time the secret is shown. Copy it and keep it somewhere safe; if you lose it, revoke the key and create another."
+      }
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "description": "Addresses in your system that receive gateway events, and the delivery history.",
+      "new": "New endpoint",
+      "tabs": {
+        "endpoints": "Endpoints",
+        "deliveries": "Deliveries"
+      },
+      "fields": {
+        "url": "URL",
+        "events": "Events",
+        "description": "Description",
+        "active": "Active",
+        "event": "Event",
+        "attempts": "Attempts",
+        "lastError": "Last error",
+        "nextAttemptAt": "Next attempt",
+        "deliveredAt": "Delivered at"
+      },
+      "form": {
+        "createTitle": "New endpoint",
+        "editTitle": "Edit endpoint",
+        "description": "Enter an https URL and the events it should receive.",
+        "urlPlaceholder": "https://your-system.com/webhooks/gateway",
+        "descriptionPlaceholder": "e.g. Production server",
+        "activeHint": "Inactive endpoints receive no new deliveries."
+      },
+      "created": "Endpoint created",
+      "updated": "Endpoint updated",
+      "delete": {
+        "title": "Delete the endpoint?",
+        "description": "{{url}} stops receiving events and its delivery history is erased.",
+        "success": "Endpoint deleted"
+      },
+      "rotate": {
+        "action": "Rotate secret",
+        "title": "Generate a new secret?",
+        "description": "The current secret stops working right away: update your system with the new one to keep validating signatures.",
+        "confirm": "Generate new secret",
+        "success": "Secret rotated"
+      },
+      "redeliver": {
+        "action": "Redeliver",
+        "success": "Redelivery scheduled"
+      },
+      "secret": {
+        "title": "Endpoint secret",
+        "description": "Use this value to validate the x-gateway-signature of deliveries.",
+        "warning": "This is the only time the secret is shown. Copy it and keep it somewhere safe; if you lose it, rotate to generate another."
+      },
+      "signature": {
+        "title": "How to validate the signature",
+        "intro": "Each delivery carries the x-gateway-signature header in the format t=<timestamp>,v1=<signature>.",
+        "step1": "Split t (Unix seconds) and v1 from the header.",
+        "step2": "Compute the HMAC-SHA256 of \"t.body\" (the timestamp, a dot and the raw request body, without reformatting the JSON) with the endpoint secret, as hex.",
+        "step3": "Compare it to v1 in constant time and reject timestamps older than 5 minutes to prevent replay.",
+        "step4": "Reply 2xx quickly. Failures are retried with growing delays; use the event id to ignore repeats."
+      }
+    }
+  }
 }

@@ -8,7 +8,8 @@ const ALL = "__all__";
 
 /**
  * Filtros de status e (para a plataforma) de cliente. Mudar um filtro volta
- * para a primeira página e recarrega só a lista (`prop`).
+ * para a primeira página e recarrega só a lista (`prop`). As props chegam em
+ * camelCase (`merchantId`); a URL continua com `merchant_id`.
  */
 export function ListFilters({
   prop,
@@ -47,7 +48,7 @@ export function ListFilters({
         </SelectContent>
       </Select>
       {merchants && merchants.length > 0 && (
-        <Select value={filters.merchant_id ?? ALL} onValueChange={(value) => apply("merchant_id", value)}>
+        <Select value={filters.merchantId ?? ALL} onValueChange={(value) => apply("merchant_id", value)}>
           <SelectTrigger className="w-56" aria-label={t("common.merchant")}>
             <SelectValue />
           </SelectTrigger>

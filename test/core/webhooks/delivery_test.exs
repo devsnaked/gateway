@@ -77,9 +77,14 @@ defmodule Core.Webhooks.DeliveryTest do
       assert retry.response_status == 500
       assert_in_delta DateTime.diff(retry.next_attempt_at, DateTime.utc_now()), 30, 3
 
+      # horário da aplicação (o relógio do Postgres no Docker pode divergir)
       Repo.query!(
-        "update webhook_deliveries set attempts = $1, next_attempt_at = now() - interval '1 second' where id = $2",
-        [Delivery.max_attempts() - 1, Ecto.UUID.dump!(delivery.id)]
+        "update webhook_deliveries set attempts = $1, next_attempt_at = $2 where id = $3",
+        [
+          Delivery.max_attempts() - 1,
+          DateTime.add(DateTime.utc_now(), -60),
+          Ecto.UUID.dump!(delivery.id)
+        ]
       )
 
       run()

@@ -1,3 +1,143 @@
 {
-  "access": {}
+  "access": {
+    "users": {
+      "title": "Usuários",
+      "description": "Quem acessa o painel e com qual papel.",
+      "new": "Novo usuário",
+      "newDescription": "O usuário entra com o email e a senha definidos aqui.",
+      "edit": "Editar usuário",
+      "editDescription": "Altere os dados de acesso do usuário.",
+      "resetPassword": "Redefinir senha",
+      "resetPasswordDescription": "Defina uma nova senha para {{name}}. As sessões abertas dele serão encerradas.",
+      "created": "Usuário criado",
+      "updated": "Usuário atualizado",
+      "activated": "Usuário ativado",
+      "deactivated": "Usuário desativado",
+      "passwordReset": "Senha redefinida",
+      "you": "você",
+      "actionsFor": "Ações de {{name}}",
+      "activeFor": "Ativo: {{name}}",
+      "fields": {
+        "name": "Nome",
+        "email": "Email",
+        "password": "Senha",
+        "newPassword": "Nova senha",
+        "passwordHint": "Mínimo de 8 caracteres.",
+        "role": "Papel",
+        "rolePlaceholder": "Escolha um papel",
+        "roleHint": "Só aparecem os papéis cujas permissões você também tem.",
+        "merchant": "Cliente",
+        "merchantPlaceholder": "Escolha o cliente",
+        "merchantHint": "Papéis de cliente precisam de um cliente vinculado.",
+        "active": "Ativo",
+        "activeHint": "Usuários inativos não entram no painel."
+      }
+    },
+    "roles": {
+      "title": "Papéis",
+      "description": "Conjuntos de permissões atribuídos aos usuários.",
+      "new": "Novo papel",
+      "newDescription": "Escolha o escopo e marque as permissões do papel.",
+      "edit": "Editar papel",
+      "editDescription": "Altere o nome, a descrição e as permissões. O escopo não muda.",
+      "view": "Ver permissões",
+      "viewDescription": "Papel de sistema: somente leitura.",
+      "created": "Papel criado",
+      "updated": "Papel atualizado",
+      "deleted": "Papel excluído",
+      "system": "Sistema",
+      "noDescription": "Sem descrição.",
+      "usersCount_one": "{{count}} usuário",
+      "usersCount_other": "{{count}} usuários",
+      "permissionsCount_one": "{{count}} permissão",
+      "permissionsCount_other": "{{count}} permissões",
+      "deleteTitle": "Excluir o papel {{name}}?",
+      "deleteDescription": "Esta ação não pode ser desfeita.",
+      "deleteInUse": "Este papel ainda tem usuários: mova-os para outro papel antes de excluir.",
+      "notInScope": "Não disponível para este escopo",
+      "fields": {
+        "name": "Nome",
+        "description": "Descrição",
+        "scope": "Escopo",
+        "scopeHint": "Plataforma enxerga todos os clientes; cliente só os dados do próprio cliente.",
+        "permissions": "Permissões",
+        "platformDescription": "Equipe do gateway.",
+        "merchantDescription": "Usuários de um cliente."
+      }
+    },
+    "systemRoles": {
+      "platform_admin": {
+        "name": "Administrador da plataforma",
+        "description": "Acesso total ao gateway, incluindo provedores, roteamento e papéis."
+      },
+      "platform_operator": {
+        "name": "Operador da plataforma",
+        "description": "Leitura de todos os clientes, operações, provedores e acessos."
+      },
+      "merchant_admin": {
+        "name": "Administrador do cliente",
+        "description": "Gerencia tudo do próprio cliente, incluindo usuários."
+      },
+      "merchant_developer": {
+        "name": "Desenvolvedor do cliente",
+        "description": "Integração: operações Pix, chaves de API e webhooks."
+      },
+      "merchant_viewer": {
+        "name": "Leitura do cliente",
+        "description": "Consulta o dashboard, as cobranças e os pagamentos."
+      }
+    },
+    "areas": {
+      "dashboard": "Dashboard",
+      "merchants": "Clientes",
+      "providers": "Provedores",
+      "routing": "Roteamento",
+      "charges": "Cobranças",
+      "payouts": "Pagamentos",
+      "api_keys": "Chaves de API",
+      "webhooks": "Webhooks",
+      "users": "Usuários",
+      "roles": "Papéis"
+    },
+    "permissions": {
+      "dashboard": {
+        "view": { "label": "Ver dashboard", "description": "Indicadores e últimas operações." }
+      },
+      "merchants": {
+        "read": { "label": "Ver clientes", "description": "Dados cadastrais dos clientes." },
+        "manage": { "label": "Gerenciar clientes", "description": "Criar, editar, suspender e reativar clientes." }
+      },
+      "providers": {
+        "read": { "label": "Ver provedores", "description": "Contas de provedores e conexão, sem segredos." },
+        "manage": { "label": "Gerenciar provedores", "description": "Cadastrar provedores e alterar credenciais." }
+      },
+      "routing": {
+        "manage": { "label": "Gerenciar roteamento", "description": "Definir o provedor de cada cliente e método Pix." }
+      },
+      "charges": {
+        "read": { "label": "Ver cobranças", "description": "Listar e detalhar cobranças Pix." },
+        "create": { "label": "Criar cobranças", "description": "Gerar cobranças Pix." }
+      },
+      "payouts": {
+        "read": { "label": "Ver pagamentos", "description": "Listar e detalhar pagamentos Pix." },
+        "create": { "label": "Criar pagamentos", "description": "Enviar pagamentos Pix." }
+      },
+      "api_keys": {
+        "read": { "label": "Ver chaves de API", "description": "Listar as chaves de integração." },
+        "manage": { "label": "Gerenciar chaves de API", "description": "Criar e revogar chaves de integração." }
+      },
+      "webhooks": {
+        "read": { "label": "Ver webhooks", "description": "Endpoints e histórico de entregas." },
+        "manage": { "label": "Gerenciar webhooks", "description": "Criar, editar e remover endpoints e reenviar entregas." }
+      },
+      "users": {
+        "read": { "label": "Ver usuários", "description": "Listar os usuários do painel." },
+        "manage": { "label": "Gerenciar usuários", "description": "Criar, editar e desativar usuários e redefinir senhas." }
+      },
+      "roles": {
+        "read": { "label": "Ver papéis", "description": "Consultar papéis e permissões." },
+        "manage": { "label": "Gerenciar papéis", "description": "Criar, editar e excluir papéis personalizados." }
+      }
+    }
+  }
 }

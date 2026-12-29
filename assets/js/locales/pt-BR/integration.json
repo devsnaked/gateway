@@ -1,3 +1,121 @@
 {
-  "integration": {}
+  "integration": {
+    "permissions": {
+      "charges": {
+        "read": "Consultar cobranças",
+        "create": "Criar cobranças"
+      },
+      "payouts": {
+        "read": "Consultar pagamentos",
+        "create": "Criar pagamentos"
+      }
+    },
+    "events": {
+      "charge": {
+        "created": "Cobrança criada",
+        "paid": "Cobrança paga",
+        "expired": "Cobrança expirada",
+        "failed": "Cobrança falhou",
+        "refunded": "Cobrança devolvida"
+      },
+      "payout": {
+        "processing": "Pagamento em processamento",
+        "completed": "Pagamento concluído",
+        "failed": "Pagamento falhou",
+        "returned": "Pagamento devolvido"
+      }
+    },
+    "selectMerchant": "Selecione o cliente",
+    "apiKeys": {
+      "title": "Chaves de API",
+      "description": "Chaves para o seu sistema chamar a API do gateway. O segredo aparece uma única vez, na criação.",
+      "new": "Nova chave",
+      "created": "Chave criada",
+      "revoked": "Revogada",
+      "neverUsed": "Nunca usada",
+      "fields": {
+        "name": "Nome",
+        "permissions": "Permissões",
+        "lastUsedAt": "Último uso",
+        "revokedAt": "Revogada em"
+      },
+      "form": {
+        "title": "Nova chave de API",
+        "description": "Escolha o modo e o que a chave pode fazer. Dê só as permissões que a integração precisa.",
+        "namePlaceholder": "Ex.: Loja virtual",
+        "testHint": "Operações em sandbox, sem dinheiro real.",
+        "liveHint": "Operações reais, em produção."
+      },
+      "revoke": {
+        "action": "Revogar",
+        "title": "Revogar a chave \"{{name}}\"?",
+        "description": "A chave deixa de funcionar imediatamente e não pode ser reativada. Integrações que a usam vão parar.",
+        "success": "Chave revogada"
+      },
+      "secret": {
+        "title": "Segredo da nova chave",
+        "description": "Use este valor no cabeçalho Authorization: Bearer das chamadas à API.",
+        "warning": "Esta é a única vez que o segredo é exibido. Copie e guarde em local seguro; se perder, revogue a chave e crie outra."
+      }
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "description": "Endereços do seu sistema que recebem os eventos do gateway, e o histórico de entregas.",
+      "new": "Novo endpoint",
+      "tabs": {
+        "endpoints": "Endpoints",
+        "deliveries": "Entregas"
+      },
+      "fields": {
+        "url": "URL",
+        "events": "Eventos",
+        "description": "Descrição",
+        "active": "Ativo",
+        "event": "Evento",
+        "attempts": "Tentativas",
+        "lastError": "Último erro",
+        "nextAttemptAt": "Próxima tentativa",
+        "deliveredAt": "Entregue em"
+      },
+      "form": {
+        "createTitle": "Novo endpoint",
+        "editTitle": "Editar endpoint",
+        "description": "Informe uma URL https e os eventos que ela deve receber.",
+        "urlPlaceholder": "https://seu-sistema.com/webhooks/gateway",
+        "descriptionPlaceholder": "Ex.: Servidor de produção",
+        "activeHint": "Endpoints inativos não recebem novas entregas."
+      },
+      "created": "Endpoint criado",
+      "updated": "Endpoint atualizado",
+      "delete": {
+        "title": "Excluir o endpoint?",
+        "description": "{{url}} deixa de receber eventos e o histórico de entregas dele é apagado.",
+        "success": "Endpoint excluído"
+      },
+      "rotate": {
+        "action": "Rotacionar secret",
+        "title": "Gerar um secret novo?",
+        "description": "O secret atual para de valer na hora: atualize seu sistema com o novo para continuar validando as assinaturas.",
+        "confirm": "Gerar novo secret",
+        "success": "Secret rotacionado"
+      },
+      "redeliver": {
+        "action": "Reenviar",
+        "success": "Reenvio agendado"
+      },
+      "secret": {
+        "title": "Secret do endpoint",
+        "description": "Use este valor para validar a assinatura x-gateway-signature das entregas.",
+        "warning": "Esta é a única vez que o secret é exibido. Copie e guarde em local seguro; se perder, rotacione para gerar outro."
+      },
+      "signature": {
+        "title": "Como validar a assinatura",
+        "intro": "Cada entrega traz o cabeçalho x-gateway-signature no formato t=<timestamp>,v1=<assinatura>.",
+        "step1": "Separe t (segundos Unix) e v1 do cabeçalho.",
+        "step2": "Calcule o HMAC-SHA256 de \"t.corpo\" (o timestamp, um ponto e o corpo bruto da requisição, sem reformatar o JSON) usando o secret do endpoint, em hexadecimal.",
+        "step3": "Compare com v1 em tempo constante e recuse timestamps com mais de 5 minutos, para evitar replay.",
+        "step4": "Responda 2xx rapidamente. Falhas são reenviadas com espera crescente; use o id do evento para ignorar repetições."
+      }
+    }
+  }
 }

@@ -1,3 +1,73 @@
 {
-  "providers": {}
+  "providers": {
+    "title": "Providers",
+    "description": "Payment provider accounts used to process Pix charges and payouts.",
+    "show": "Provider",
+    "new": "New provider",
+    "fields": {
+      "id": "ID",
+      "name": "Name",
+      "kind": "Type",
+      "environment": "Environment",
+      "active": "Active",
+      "methods": "Supported methods",
+      "lastCheck": "Last check",
+      "lastCheckedAt": "Checked at",
+      "lastCheckError": "Last check error",
+      "routesCount": "Routes",
+      "method": "Method",
+      "priority": "Priority"
+    },
+    "kinds": {
+      "brasil_cash": "BrasilCash"
+    },
+    "environments": {
+      "sandbox": "Sandbox",
+      "production": "Production"
+    },
+    "methods": {
+      "pix_in": "Pix charges",
+      "pix_out": "Pix payouts"
+    },
+    "credentialFields": {
+      "client_id": "Client ID",
+      "client_secret": "Client secret",
+      "username": "API username",
+      "password": "API password",
+      "webhook_secret": "Webhook secret",
+      "pix_key": "Account Pix key"
+    },
+    "credentials": {
+      "title": "Credentials",
+      "description": "Secret fields are never shown again after being saved.",
+      "notSet": "not set"
+    },
+    "form": {
+      "createTitle": "New provider",
+      "editTitle": "Edit provider",
+      "description": "Enter the provider account details.",
+      "credentialsHint": "Fields marked with * are required.",
+      "credentialsEditHint": "Leave blank to keep the saved value.",
+      "secretSaved": "Already saved — leave blank to keep",
+      "created": "Provider created"
+    },
+    "check": {
+      "action": "Test connection",
+      "running": "Testing...",
+      "success": "Connection working",
+      "failure": "Connection failed",
+      "balance": "Available balance: {{available}} · blocked: {{blocked}}",
+      "never": "Never checked",
+      "ok": "OK",
+      "failed": "Failed"
+    },
+    "webhook": {
+      "title": "Provider webhooks",
+      "description": "For the gateway to receive notifications, configure this webhook URL at the provider:"
+    },
+    "routes": {
+      "title": "Merchants using this provider",
+      "description": "Processing routes per merchant and method (lower priority is tried first)."
+    }
+  }
 }
