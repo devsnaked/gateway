@@ -1,11 +1,10 @@
-# Script for populating the database. You can run it as:
+# Dados obrigatórios (papéis de sistema) e admin inicial de desenvolvimento.
 #
 #     mix run priv/repo/seeds.exs
 #
-# Inside the script, you can read and write to any of your
-# repositories directly:
-#
-#     Gateway.Repo.insert!(%Gateway.SomeSchema{})
-#
-# We recommend using the bang functions (`insert!`, `update!`
-# and so on) as they will fail if something goes wrong.
+# O admin só é criado quando não existe nenhum usuário. Em dev o padrão é
+# admin@gateway.local / admin12345 (sobrescreva com ADMIN_EMAIL/ADMIN_PASSWORD).
+Core.Accounts.Seeds.run(
+  admin_email: System.get_env("ADMIN_EMAIL", "admin@gateway.local"),
+  admin_password: System.get_env("ADMIN_PASSWORD", "admin12345")
+)

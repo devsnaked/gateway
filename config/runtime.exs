@@ -17,11 +17,10 @@ import Config
 # Alternatively, you can use `mix phx.gen.release` to generate a `bin/server`
 # script that automatically sets the env var above.
 if System.get_env("PHX_SERVER") do
-  config :gateway, GatewayWeb.Endpoint, server: true
+  config :gateway, Web.Endpoint, server: true
 end
 
-config :gateway, GatewayWeb.Endpoint,
-  http: [port: String.to_integer(System.get_env("PORT", "4000"))]
+config :gateway, Web.Endpoint, http: [port: String.to_integer(System.get_env("PORT", "4010"))]
 
 if config_env() == :prod do
   database_url =
@@ -33,7 +32,7 @@ if config_env() == :prod do
 
   maybe_ipv6 = if System.get_env("ECTO_IPV6") in ~w(true 1), do: [:inet6], else: []
 
-  config :gateway, Gateway.Repo,
+  config :gateway, Core.Repo,
     # ssl: true,
     url: database_url,
     pool_size: String.to_integer(System.get_env("POOL_SIZE") || "10"),
@@ -57,7 +56,7 @@ if config_env() == :prod do
 
   config :gateway, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
-  config :gateway, GatewayWeb.Endpoint,
+  config :gateway, Web.Endpoint,
     url: [host: host, port: 443, scheme: "https"],
     http: [
       # Enable IPv6 and bind on all interfaces.
@@ -78,12 +77,30 @@ if config_env() == :prod do
         "ash keyset signing"
       )
 
+  cloak_key =
+    System.get_env("CLOAK_KEY") ||
+      raise """
+      environment variable CLOAK_KEY is missing.
+      Gere com: elixir -e 'IO.puts(Base.encode64(:crypto.strong_rand_bytes(32)))'
+      """
+
+  config :gateway, Core.Vault,
+    ciphers: [
+      default:
+        {Cloak.Ciphers.AES.GCM, tag: "AES.GCM.V1", key: Base.decode64!(cloak_key), iv_length: 12}
+    ]
+
+  config :gateway,
+    token_signing_secret:
+      System.get_env("TOKEN_SIGNING_SECRET") ||
+        raise("Missing environment variable `TOKEN_SIGNING_SECRET`!")
+
   # ## SSL Support
   #
   # To get SSL working, you will need to add the `https` key
   # to your endpoint configuration:
   #
-  #     config :gateway, GatewayWeb.Endpoint,
+  #     config :gateway, Web.Endpoint,
   #       https: [
   #         ...,
   #         port: 443,
@@ -105,7 +122,7 @@ if config_env() == :prod do
   # We also recommend setting `force_ssl` in your config/prod.exs,
   # ensuring no data is ever sent via http, always redirecting to https:
   #
-  #     config :gateway, GatewayWeb.Endpoint,
+  #     config :gateway, Web.Endpoint,
   #       force_ssl: [hsts: true]
   #
   # Check `Plug.SSL` for all available options in `force_ssl`.

@@ -1,4 +1,4 @@
-defmodule Gateway.MixProject do
+defmodule Core.MixProject do
   use Mix.Project
 
   def project do
@@ -20,7 +20,7 @@ defmodule Gateway.MixProject do
   # Type `mix help compile.app` for more information.
   def application do
     [
-      mod: {Gateway.Application, []},
+      mod: {Core.Application, []},
       extra_applications: [:logger, :runtime_tools]
     ]
   end
@@ -40,6 +40,17 @@ defmodule Gateway.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
+      {:bcrypt_elixir, "~> 3.0"},
+      {:ash_authentication, "~> 4.0"},
+      {:oban, "~> 2.0"},
+      {:req, "~> 0.7"},
+      {:ash_oban, "~> 0.10"},
+      {:ash_cloak, "~> 0.5"},
+      {:cloak, "~> 1.1"},
+      {:picosat_elixir, "~> 0.2"},
+      {:inertia, "~> 3.4"},
+      {:esbuild, "~> 0.10.1", runtime: Mix.env() == :dev},
+      {:tailwind, "~> 0.5.3", runtime: Mix.env() == :dev},
       {:sourceror, "~> 1.8", only: [:dev, :test]},
       {:open_api_spex, "~> 3.0"},
       {:ash_json_api, "~> 1.0"},

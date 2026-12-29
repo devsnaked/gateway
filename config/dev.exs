@@ -4,11 +4,22 @@ config :ash,
   policies: [show_policy_breakdowns?: true],
   keyset_signing_secret: "DDbRau5BQ4TM+glVoIfdLHmCZmnfpOI18NLhUJqu9rY"
 
-# Configure your database
-config :gateway, Gateway.Repo,
-  username: "postgres",
-  password: "postgres",
-  hostname: "localhost",
+# Chave do cofre de segredos (somente dev)
+config :gateway, Core.Vault,
+  ciphers: [
+    default:
+      {Cloak.Ciphers.AES.GCM,
+       tag: "AES.GCM.V1",
+       key: Base.decode64!("IQVjQB9sJp0nNP2oQFiyAa5y3LS+fGD592kMZ2XB0jU="),
+       iv_length: 12}
+  ]
+
+# Configure your database (Postgres do docker-compose.yml, porta 5442 no host)
+config :gateway, Core.Repo,
+  username: System.get_env("DB_USER", "postgres"),
+  password: System.get_env("DB_PASSWORD", "postgres"),
+  hostname: System.get_env("DB_HOST", "localhost"),
+  port: String.to_integer(System.get_env("DB_PORT", "5442")),
   database: "gateway_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
@@ -20,7 +31,7 @@ config :gateway, Gateway.Repo,
 # The watchers configuration can be used to run external
 # watchers to your application. For example, we can use it
 # to bundle .js and .css sources.
-config :gateway, GatewayWeb.Endpoint,
+config :gateway, Web.Endpoint,
   # Binding to loopback ipv4 address prevents access from other machines.
   # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
   http: [ip: {127, 0, 0, 1}],
@@ -54,7 +65,11 @@ config :gateway, GatewayWeb.Endpoint,
 # different ports.
 
 # Enable dev routes for dashboard and mailbox
-config :gateway, dev_routes: true
+config :gateway,
+  dev_routes: true,
+  token_signing_secret: "h8Y7TlgUrtU7J1WEyhKUmLruaP3Sc1hX",
+  # permite webhooks para http://localhost em desenvolvimento
+  allow_http_webhooks: true
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"

@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n>1);\n"
+
+msgid "is required"
+msgstr "é obrigatório"
+
+msgid "is invalid"
+msgstr "é inválido"
+
+msgid "has already been taken"
+msgstr "já está em uso"
+
+msgid "length must be greater than or equal to %{min}"
+msgstr "deve ter pelo menos %{min} caracteres"
+
+msgid "length must be less than or equal to %{max}"
+msgstr "deve ter no máximo %{max} caracteres"
+
+msgid "must be greater than or equal to %{min}"
+msgstr "deve ser maior ou igual a %{min}"
+
+msgid "must be less than or equal to %{max}"
+msgstr "deve ser menor ou igual a %{max}"
+
+msgid "must be greater than %{greater_than}"
+msgstr "deve ser maior que %{greater_than}"
+
+msgid "must match %{regex}"
+msgstr "formato inválido"
+
+msgid "must be one of %{values}"
+msgstr "deve ser um de: %{values}"
+
+msgid "confirmation did not match value"
+msgstr "a confirmação não confere"
+
+msgid "unexpected error"
+msgstr "erro inesperado"
+
+msgid "not found"
+msgstr "não encontrado"
+
+msgid "forbidden"
+msgstr "sem permissão"
+
+msgid "system roles cannot be changed"
+msgstr "papéis de sistema não podem ser alterados"
+
+msgid "system roles cannot be removed"
+msgstr "papéis de sistema não podem ser removidos"
+
+msgid "you cannot deactivate your own user"
+msgstr "você não pode desativar o próprio usuário"
+
+msgid "you cannot change your own role"
+msgstr "você não pode trocar o próprio papel"
+
+msgid "permissions not allowed for scope %{scope}: %{invalid}"
+msgstr "permissões não permitidas para o escopo %{scope}: %{invalid}"
+
+msgid "role not found"
+msgstr "papel não encontrado"
+
+msgid "role not available for this user"
+msgstr "papel indisponível para este usuário"
+
+msgid "the role has permissions you do not have"
+msgstr "o papel tem permissões que você não possui"
+
+msgid "the role has users assigned"
+msgstr "o papel tem usuários vinculados"
+
+msgid "must be a valid CPF or CNPJ"
+msgstr "deve ser um CPF ou CNPJ válido"
+
+msgid "must use https"
+msgstr "deve usar https"
+
+msgid "must be a valid URL"
+msgstr "deve ser uma URL válida"
+
+msgid "select at least one event"
+msgstr "selecione ao menos um evento"
+
+msgid "unknown events: %{invalid}"
+msgstr "eventos desconhecidos: %{invalid}"
+
+msgid "select at least one permission"
+msgstr "selecione ao menos uma permissão"
+
+msgid "permissions not allowed for API keys: %{invalid}"
+msgstr "permissões não permitidas para chaves de API: %{invalid}"
+
+msgid "key already revoked"
+msgstr "chave já revogada"
+
+msgid "is required for merchant roles"
+msgstr "é obrigatório para papéis de cliente"
+
+msgid "platform roles cannot belong to a merchant"
+msgstr "papéis da plataforma não podem pertencer a um cliente"

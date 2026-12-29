@@ -1,112 +1,103 @@
-## `msgid`s in this file come from POT (.pot) files.
-##
-## Do not add, change, or remove `msgid`s manually here as
-## they're tied to the ones in the corresponding POT file
-## (with the same domain).
-##
-## Use `mix gettext.extract --merge` or `mix gettext.merge`
-## to merge POT files into PO files.
 msgid ""
 msgstr ""
 "Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-## From Ecto.Changeset.cast/4
-msgid "can't be blank"
+msgid "is required"
 msgstr ""
 
-## From Ecto.Changeset.unique_constraint/3
-msgid "has already been taken"
-msgstr ""
-
-## From Ecto.Changeset.put_change/3
 msgid "is invalid"
 msgstr ""
 
-## From Ecto.Changeset.validate_acceptance/3
-msgid "must be accepted"
+msgid "has already been taken"
 msgstr ""
 
-## From Ecto.Changeset.validate_format/3
-msgid "has invalid format"
+msgid "length must be greater than or equal to %{min}"
 msgstr ""
 
-## From Ecto.Changeset.validate_subset/3
-msgid "has an invalid entry"
+msgid "length must be less than or equal to %{max}"
 msgstr ""
 
-## From Ecto.Changeset.validate_exclusion/3
-msgid "is reserved"
+msgid "must be greater than or equal to %{min}"
 msgstr ""
 
-## From Ecto.Changeset.validate_confirmation/3
-msgid "does not match confirmation"
+msgid "must be less than or equal to %{max}"
 msgstr ""
 
-## From Ecto.Changeset.no_assoc_constraint/3
-msgid "is still associated with this entry"
+msgid "must be greater than %{greater_than}"
 msgstr ""
 
-msgid "are still associated with this entry"
+msgid "must match %{regex}"
 msgstr ""
 
-## From Ecto.Changeset.validate_length/3
-msgid "should have %{count} item(s)"
-msgid_plural "should have %{count} item(s)"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "should be %{count} character(s)"
-msgid_plural "should be %{count} character(s)"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "should be %{count} byte(s)"
-msgid_plural "should be %{count} byte(s)"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "should have at least %{count} item(s)"
-msgid_plural "should have at least %{count} item(s)"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "should be at least %{count} character(s)"
-msgid_plural "should be at least %{count} character(s)"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "should be at least %{count} byte(s)"
-msgid_plural "should be at least %{count} byte(s)"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "should have at most %{count} item(s)"
-msgid_plural "should have at most %{count} item(s)"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "should be at most %{count} character(s)"
-msgid_plural "should be at most %{count} character(s)"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "should be at most %{count} byte(s)"
-msgid_plural "should be at most %{count} byte(s)"
-msgstr[0] ""
-msgstr[1] ""
-
-## From Ecto.Changeset.validate_number/3
-msgid "must be less than %{number}"
+msgid "must be one of %{values}"
 msgstr ""
 
-msgid "must be greater than %{number}"
+msgid "confirmation did not match value"
 msgstr ""
 
-msgid "must be less than or equal to %{number}"
+msgid "unexpected error"
 msgstr ""
 
-msgid "must be greater than or equal to %{number}"
+msgid "not found"
 msgstr ""
 
-msgid "must be equal to %{number}"
+msgid "forbidden"
+msgstr ""
+
+msgid "system roles cannot be changed"
+msgstr ""
+
+msgid "system roles cannot be removed"
+msgstr ""
+
+msgid "you cannot deactivate your own user"
+msgstr ""
+
+msgid "you cannot change your own role"
+msgstr ""
+
+msgid "permissions not allowed for scope %{scope}: %{invalid}"
+msgstr ""
+
+msgid "role not found"
+msgstr ""
+
+msgid "role not available for this user"
+msgstr ""
+
+msgid "the role has permissions you do not have"
+msgstr ""
+
+msgid "the role has users assigned"
+msgstr ""
+
+msgid "must be a valid CPF or CNPJ"
+msgstr ""
+
+msgid "must use https"
+msgstr ""
+
+msgid "must be a valid URL"
+msgstr ""
+
+msgid "select at least one event"
+msgstr ""
+
+msgid "unknown events: %{invalid}"
+msgstr ""
+
+msgid "select at least one permission"
+msgstr ""
+
+msgid "permissions not allowed for API keys: %{invalid}"
+msgstr ""
+
+msgid "key already revoked"
+msgstr ""
+
+msgid "is required for merchant roles"
+msgstr ""
+
+msgid "platform roles cannot belong to a merchant"
 msgstr ""

@@ -7,6 +7,18 @@
 # General application configuration
 import Config
 
+config :ash_oban, pro?: false
+
+config :gateway, Oban,
+  engine: Oban.Engines.Basic,
+  notifier: Oban.Notifiers.Postgres,
+  # payments: chamadas aos provedores; webhooks: entrega aos clientes
+  queues: [default: 10, payments: 20, webhooks: 20],
+  lifeline: [rescue_after: {2, :hours}],
+  pruner: [max_age: {7, :day}],
+  repo: Core.Repo,
+  cron: [crontab: []]
+
 config :mime,
   extensions: %{"json" => "application/vnd.api+json"},
   types: %{"application/vnd.api+json" => ["json"]}
@@ -42,6 +54,9 @@ config :spark,
     remove_parens?: true,
     "Ash.Resource": [
       section_order: [
+        :authentication,
+        :token,
+        :user_identity,
         :json_api,
         :postgres,
         :resource,
@@ -66,19 +81,35 @@ config :spark,
   ]
 
 config :gateway,
-  ecto_repos: [Gateway.Repo],
-  generators: [timestamp_type: :utc_datetime, binary_id: true]
+  ecto_repos: [Core.Repo],
+  generators: [timestamp_type: :utc_datetime, binary_id: true],
+  ash_domains: [Core.Accounts, Core.Merchants, Core.Webhooks]
 
 # Configure the endpoint
-config :gateway, GatewayWeb.Endpoint,
+config :gateway, Web.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
   render_errors: [
-    formats: [json: GatewayWeb.ErrorJSON],
+    formats: [json: Web.ErrorJSON],
     layout: false
   ],
-  pubsub_server: Gateway.PubSub,
+  pubsub_server: Core.PubSub,
   live_view: [signing_salt: "MQLvueXX"]
+
+# Versões dos binários de build de assets (perfis configurados junto com o frontend)
+config :esbuild, :version, "0.25.0"
+config :tailwind, :version, "4.3.0"
+
+config :inertia,
+  endpoint: Web.Endpoint,
+  static_paths: ["/assets/js/app.js", "/assets/css/app.css"],
+  default_version: "1",
+  camelize_props: true,
+  history: [encrypt: false],
+  ssr: false
+
+# Idiomas do painel e das mensagens da API (pt_BR padrão)
+config :gateway, Web.Gettext, default_locale: "pt_BR", locales: ~w(pt_BR en)
 
 # Configure Elixir's Logger
 config :logger, :default_formatter,

@@ -1,0 +1,44 @@
+name: gateway
+
+# Dev:  `docker compose up db` sobe só o Postgres (porta 5442 no host) e a API roda com `mix phx.server`.
+# Full: `docker compose up --build` sobe Postgres + API em release de produção (porta 4011 no host).
+# Variáveis vêm do arquivo .env (copie de .env.example).
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: gateway_dev
+    ports:
+      - "${DB_PORT:-5442}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ecto://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/gateway_prod
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      CLOAK_KEY: ${CLOAK_KEY}
+      PHX_HOST: ${PHX_HOST:-localhost}
+      PHX_SERVER: "true"
+      PORT: "4000"
+    ports:
+      - "${API_DOCKER_PORT:-4011}:4000"
+    # Release não tem `mix ash.setup`: cria o banco (idempotente) e migra antes de subir.
+    command: ["sh", "-c", "/app/bin/gateway eval 'Core.Release.setup()' && /app/bin/server"]
+
+volumes:
+  pgdata:

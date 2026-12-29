@@ -1,0 +1,5 @@
+# Scripts executados dentro do container precisam de LF.
+rel/overlays/bin/server text eol=lf
+rel/overlays/bin/migrate text eol=lf
+*.sh text eol=lf
+Dockerfile text eol=lf
