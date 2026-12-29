@@ -14,7 +14,7 @@ defmodule Core.Webhooks.Changes.PublishStatusChange do
       event = opts[:event] || event_for(record, changeset.data.status)
 
       if event,
-        do: Core.Webhooks.publish(record.merchant_id, event, Core.Webhooks.Payloads.data(record))
+        do: Core.Webhooks.publish(record.merchant_id, event, Core.Payments.Public.data(record))
 
       {:ok, record}
     end)

@@ -23,10 +23,13 @@ defmodule Web.Plugs.Locale do
     |> assign(:html_lang, locale)
   end
 
-  defp from_session(conn) do
+  # API sem sessão: só o Accept-Language vale.
+  defp from_session(%Plug.Conn{private: %{plug_session_fetch: :done}} = conn) do
     locale = get_session(conn, :locale)
     if Map.has_key?(@supported, locale), do: locale
   end
+
+  defp from_session(_conn), do: nil
 
   defp from_header(conn) do
     conn

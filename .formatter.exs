@@ -4,7 +4,6 @@
     :ash_cloak,
     :ash_oban,
     :oban,
-    :ash_json_api,
     :ash_phoenix,
     :ash_postgres,
     :ash,

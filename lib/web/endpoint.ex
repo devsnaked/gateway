@@ -43,7 +43,7 @@ defmodule Web.Endpoint do
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
 
   plug Plug.Parsers,
-    parsers: [:urlencoded, :multipart, :json, AshJsonApi.Plug.Parser],
+    parsers: [:urlencoded, :multipart, :json],
     pass: ["*/*"],
     # webhooks de provedor precisam do corpo bruto para validar a assinatura
     body_reader: {Web.CacheBodyReader, :read_body, []},

@@ -53,7 +53,6 @@ defmodule Core.MixProject do
       {:tailwind, "~> 0.5.3", runtime: Mix.env() == :dev},
       {:sourceror, "~> 1.8", only: [:dev, :test]},
       {:open_api_spex, "~> 3.0"},
-      {:ash_json_api, "~> 1.0"},
       {:ash_phoenix, "~> 2.0"},
       {:ash_postgres, "~> 2.0"},
       {:ash, "~> 3.0"},

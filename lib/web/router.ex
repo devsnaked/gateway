@@ -20,6 +20,16 @@ defmodule Web.Router do
     plug :accepts, ["json"]
   end
 
+  pipeline :api_v1 do
+    plug :accepts, ["json"]
+    plug Web.Plugs.Locale
+    plug OpenApiSpex.Plug.PutApiSpec, module: Web.ApiSpec
+  end
+
+  pipeline :api_key do
+    plug Web.Plugs.ApiKeyAuth
+  end
+
   scope "/", Web do
     pipe_through [:browser, :redirect_if_authenticated]
 
@@ -40,14 +50,21 @@ defmodule Web.Router do
     get "/", DashboardController, :index
   end
 
-  scope "/api/json" do
-    pipe_through [:api]
+  # Documentação da API v1 (página HTML do Swagger fora do pipeline JSON)
+  scope "/api/v1" do
+    pipe_through :api_v1
+    get "/openapi.json", OpenApiSpex.Plug.RenderSpec, []
+  end
 
-    forward "/swaggerui", OpenApiSpex.Plug.SwaggerUI,
-      path: "/api/json/open_api",
-      default_model_expand_depth: 4
+  scope "/api/v1" do
+    get "/docs", OpenApiSpex.Plug.SwaggerUI, path: "/api/v1/openapi.json"
+  end
 
-    forward "/", Web.AshJsonApiRouter
+  scope "/api/v1", Web.Api.V1 do
+    pipe_through [:api_v1, :api_key]
+
+    resources "/charges", ChargeController, only: [:index, :show, :create]
+    resources "/payouts", PayoutController, only: [:index, :show, :create]
   end
 
   scope "/webhooks", Web do

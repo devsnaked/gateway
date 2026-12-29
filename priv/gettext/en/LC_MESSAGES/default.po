@@ -25,3 +25,28 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Sign in"
 msgstr ""
+
+#: lib/web/api/v1/errors.ex:66
+#, elixir-autogen, elixir-format
+msgid "Conflicts with an existing operation"
+msgstr ""
+
+#: lib/web/api/v1/errors.ex:67
+#, elixir-autogen, elixir-format
+msgid "Invalid request"
+msgstr ""
+
+#: lib/web/api/v1/errors.ex:60
+#, elixir-autogen, elixir-format
+msgid "Missing or invalid API key"
+msgstr ""
+
+#: lib/web/api/v1/errors.ex:65
+#, elixir-autogen, elixir-format
+msgid "Resource not found"
+msgstr ""
+
+#: lib/web/api/v1/errors.ex:63
+#, elixir-autogen, elixir-format
+msgid "This API key does not have permission for this operation"
+msgstr ""

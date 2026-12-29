@@ -1,7 +1,7 @@
-defmodule Core.Webhooks.Payloads do
+defmodule Core.Payments.Public do
   @moduledoc """
-  Representação pública de cobranças e pagamentos enviada aos clientes nos
-  webhooks (sem dados internos como o provedor que processou).
+  Representação pública de cobranças e pagamentos: a mesma na API v1 e nos
+  webhooks. Nunca expõe dados internos (provedor, referências do provedor).
   """
   alias Core.Payments.{Charge, Payout}
 

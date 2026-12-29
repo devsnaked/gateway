@@ -3,11 +3,42 @@ msgstr ""
 "Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n>1);\n"
 
+#: lib/web/controllers/dashboard_controller.ex:8
+#, elixir-autogen, elixir-format
 msgid "Dashboard"
 msgstr "Painel"
 
+#: lib/web/controllers/session_controller.ex:24
+#, elixir-autogen, elixir-format
 msgid "Invalid email or password"
 msgstr "Email ou senha inválidos"
 
+#: lib/web/controllers/session_controller.ex:8
+#, elixir-autogen, elixir-format
 msgid "Sign in"
 msgstr "Entrar"
+
+#: lib/web/api/v1/errors.ex:66
+#, elixir-autogen, elixir-format
+msgid "Conflicts with an existing operation"
+msgstr "Conflita com uma operação existente"
+
+#: lib/web/api/v1/errors.ex:67
+#, elixir-autogen, elixir-format
+msgid "Invalid request"
+msgstr "Requisição inválida"
+
+#: lib/web/api/v1/errors.ex:60
+#, elixir-autogen, elixir-format
+msgid "Missing or invalid API key"
+msgstr "Chave de API ausente ou inválida"
+
+#: lib/web/api/v1/errors.ex:65
+#, elixir-autogen, elixir-format
+msgid "Resource not found"
+msgstr "Recurso não encontrado"
+
+#: lib/web/api/v1/errors.ex:63
+#, elixir-autogen, elixir-format
+msgid "This API key does not have permission for this operation"
+msgstr "Esta chave de API não tem permissão para esta operação"
