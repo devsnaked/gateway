@@ -1,34 +1,19 @@
 {
   "home": {
+    "title": "Collect and pay with Pix through a single API",
     "nav": {
       "docs": "Docs"
     },
     "signIn": "Sign in",
     "goToPanel": "Go to dashboard",
-    "hero": {
-      "title": "Collect and pay with Pix through a single API",
-      "subtitle": "QR Code charges, Pix key payouts and real-time notifications to your system.",
-      "primary": "Open the dashboard",
-      "secondary": "Read the docs"
-    },
-    "screenshotAlt": "Gateway dashboard showing daily charge and payout volume",
-    "highlights": {
-      "charges": {
-        "title": "Pix charges",
-        "description": "Dynamic QR Codes with amount, expiry and your order reference."
-      },
-      "payouts": {
-        "title": "Pix payouts",
-        "description": "Send to any Pix key and track it until settlement."
-      },
-      "webhooks": {
-        "title": "Signed webhooks",
-        "description": "Every status change reaches your system signed and with retries."
-      }
-    },
-    "footer": {
-      "rights": "Pix payment gateway",
-      "health": "Status"
+    "live": {
+      "total": "Processed today",
+      "transactionsToday": "Transactions today",
+      "chargesPerSecond": "Collections/s",
+      "payoutsPerSecond": "Payouts/s",
+      "chargeEvent": "Pix received",
+      "payoutEvent": "Pix sent",
+      "mapLabel": "World map with the Pix transactions being processed in each region"
     }
   }
 }

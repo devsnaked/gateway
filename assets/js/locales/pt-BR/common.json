@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Gateway",
+    "name": "Zorvion",
     "tagline": "Pagamentos Pix multi-provedor"
   },
   "nav": {
@@ -34,6 +34,7 @@
   "userMenu": {
     "language": "Idioma",
     "theme": "Tema",
+    "toggleTheme": "Alternar tema claro/escuro",
     "light": "Claro",
     "dark": "Escuro",
     "system": "Sistema",

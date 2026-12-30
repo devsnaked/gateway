@@ -10,7 +10,7 @@ defmodule Web.Layouts do
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="csrf-token" content={get_csrf_token()} />
-        <.inertia_title>{assigns[:page_title] || "Gateway"}</.inertia_title>
+        <.inertia_title>{assigns[:page_title] || "Zorvion"}</.inertia_title>
         <.inertia_head content={@inertia_head} />
         <script>
           (() => {

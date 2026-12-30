@@ -1,34 +1,19 @@
 {
   "home": {
+    "title": "Receba e pague com Pix por uma única API",
     "nav": {
       "docs": "Documentação"
     },
     "signIn": "Entrar",
     "goToPanel": "Ir para o painel",
-    "hero": {
-      "title": "Receba e pague com Pix por uma única API",
-      "subtitle": "Cobranças por QR Code, pagamentos por chave e notificações em tempo real para o seu sistema.",
-      "primary": "Acessar o painel",
-      "secondary": "Ler a documentação"
-    },
-    "screenshotAlt": "Painel do gateway com o volume diário de cobranças e pagamentos",
-    "highlights": {
-      "charges": {
-        "title": "Cobranças Pix",
-        "description": "QR Code dinâmico com valor, vencimento e a referência do seu pedido."
-      },
-      "payouts": {
-        "title": "Pagamentos Pix",
-        "description": "Envie para qualquer chave Pix e acompanhe até a liquidação."
-      },
-      "webhooks": {
-        "title": "Webhooks assinados",
-        "description": "Cada mudança de status chega ao seu sistema com assinatura e retentativas."
-      }
-    },
-    "footer": {
-      "rights": "Gateway de pagamentos Pix",
-      "health": "Status"
+    "live": {
+      "total": "Total processado hoje",
+      "transactionsToday": "Transações hoje",
+      "chargesPerSecond": "Recebimentos/s",
+      "payoutsPerSecond": "Pagamentos/s",
+      "chargeEvent": "Pix recebido",
+      "payoutEvent": "Pix enviado",
+      "mapLabel": "Mapa-múndi com as transações Pix sendo processadas em cada região"
     }
   }
 }

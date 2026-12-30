@@ -1,7 +1,8 @@
 import { Link, router, usePage } from "@inertiajs/react";
-import { ChevronsUpDown, LogOut, Zap } from "lucide-react";
+import { ChevronsUpDown, LogOut } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { BrandMark } from "@/components/brand-logo";
 import { PreferencesMenu } from "@/components/preferences-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -47,11 +48,9 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/dashboard">
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                  <Zap className="size-3.5" fill="currentColor" />
-                </span>
+                <BrandMark className="h-6" />
                 <span className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold">{t("app.name")}</span>
+                  <span className="truncate font-medium tracking-[0.32em] uppercase">{t("app.name")}</span>
                 </span>
               </Link>
             </SidebarMenuButton>

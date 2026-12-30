@@ -1,13 +1,11 @@
 import { Link } from "@inertiajs/react";
-import { Settings2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { BrandLogo } from "@/components/brand-logo";
 import { FlashToasts } from "@/components/flash-toasts";
-import { PreferencesMenu } from "@/components/preferences-menu";
-import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { LanguageMenu } from "@/components/language-menu";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { useLocaleSync } from "@/hooks/use-locale-sync";
 
 /**
@@ -26,16 +24,10 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             <Link href="/">
               <BrandLogo />
             </Link>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="preferences" data-testid="guest-preferences">
-                  <Settings2 />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="min-w-48">
-                <PreferencesMenu />
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <div className="flex items-center gap-1">
+              <LanguageMenu />
+              <ThemeToggle />
+            </div>
           </header>
           <main className="flex flex-1 items-center justify-center py-10">
             <div className="w-full max-w-sm duration-300 animate-in fade-in-0">{children}</div>
