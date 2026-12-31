@@ -3,10 +3,25 @@ import { cn } from "@/lib/utils"
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 
+/**
+ * Raiz do menu. O Radix fecha o menu quando a janela perde o foco; navegadores embutidos (o do Cube, onde o painel é
+ * testado) tiram o foco da página logo depois de cada clique, e o menu fechava assim que abria. O fechamento com a
+ * página sem foco é ignorado; clique fora, Esc e escolher um item continuam fechando.
+ */
 function DropdownMenu({
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
-  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
+  const open = openProp ?? uncontrolledOpen
+  const handleOpenChange = (next: boolean) => {
+    if (!next && !document.hasFocus()) return
+    setUncontrolledOpen(next)
+    onOpenChange?.(next)
+  }
+  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" open={open} onOpenChange={handleOpenChange} {...props} />
 }
 
 function DropdownMenuPortal({

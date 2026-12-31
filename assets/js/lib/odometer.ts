@@ -1,5 +1,3 @@
-import { useRef } from "react";
-
 // Mecânica de hodômetro compartilhada pelas rodas de dígitos em HTML (`RollingNumber`) e em canvas (`CylinderNumber`).
 
 /** Velocidade máxima de uma roda na tela (dígitos por segundo): acima disso ela gira num loop contínuo e legível. */
@@ -21,34 +19,38 @@ function carryPositions(value: number, wheels: number) {
 }
 
 /**
- * Posição desenhada de cada roda e a velocidade do valor (unidades por segundo, com sinal, suavizada). Cada roda
- * persegue a posição real com velocidade limitada e aproximação suave, sempre no sentido em que o valor anda: rodas
- * rápidas demais para a tela (centavos com muito volume) giram num loop contínuo em vez de saltar de dígito em dígito
- * a cada quadro, e assentam no dígito certo quando o valor desacelera.
+ * Estado de um hodômetro: posição desenhada de cada roda e a velocidade do valor (unidades por segundo, com sinal,
+ * suavizada). Cada roda persegue a posição real com velocidade limitada e aproximação suave, sempre no sentido em que
+ * o valor anda: rodas rápidas demais para a tela (centavos com muito volume) giram num loop contínuo em vez de saltar
+ * de dígito em dígito a cada quadro, e assentam no dígito certo quando o valor desacelera. `step` roda uma vez por
+ * quadro, no relógio único (`frame-loop`).
  */
-export function useOdometer(value: number, wheels: number) {
-  const state = useRef({ value, time: performance.now(), speed: 0, positions: [] as number[] });
-  const now = performance.now();
-  const dt = Math.min(0.25, (now - state.current.time) / 1000);
-  if (dt > 0) {
-    const instant = (value - state.current.value) / dt;
-    state.current.speed += (instant - state.current.speed) * Math.min(1, dt * 4);
+export class Odometer {
+  positions: number[] = [];
+  speed = 0;
+  private value: number | null = null;
+
+  step(value: number, wheels: number, dt: number) {
+    const seconds = dt / 1000;
+    if (this.value !== null && seconds > 0) {
+      const instant = (value - this.value) / seconds;
+      this.speed += (instant - this.speed) * Math.min(1, seconds * 4);
+    }
+    this.value = value;
+    const targets = carryPositions(value, wheels);
+    this.positions = targets.map((target, k) => {
+      const current = this.positions[k];
+      if (current === undefined || seconds <= 0) return current ?? target;
+      let delta = target - current;
+      const shortest = ((((delta + 5) % 10) + 10) % 10) - 5;
+      if (Math.abs(shortest) < 0.002) return target;
+      // perto do alvo, o caminho curto; longe, o sentido em que o valor anda (nunca volta para trás num valor que cresce)
+      if (Math.abs(shortest) < 0.5) delta = shortest;
+      else delta = this.speed >= 0 ? ((delta % 10) + 10) % 10 : (((delta % 10) + 10) % 10) - 10;
+      const eased = delta * (1 - Math.exp(-seconds / SETTLE_SECONDS));
+      const capped = Math.sign(eased) * Math.min(Math.abs(eased), MAX_DIGITS_PER_SECOND * seconds);
+      return (((current + capped) % 10) + 10) % 10;
+    });
+    return this.positions;
   }
-  const { speed } = state.current;
-  const targets = carryPositions(value, wheels);
-  const positions = targets.map((target, k) => {
-    const current = state.current.positions[k];
-    if (current === undefined || dt <= 0) return current ?? target;
-    let delta = target - current;
-    const shortest = ((((delta + 5) % 10) + 10) % 10) - 5;
-    if (Math.abs(shortest) < 0.002) return target;
-    // perto do alvo, o caminho curto; longe, o sentido em que o valor anda (nunca volta para trás num valor que cresce)
-    if (Math.abs(shortest) < 0.5) delta = shortest;
-    else delta = speed >= 0 ? ((delta % 10) + 10) % 10 : (((delta % 10) + 10) % 10) - 10;
-    const eased = delta * (1 - Math.exp(-dt / SETTLE_SECONDS));
-    const capped = Math.sign(eased) * Math.min(Math.abs(eased), MAX_DIGITS_PER_SECOND * dt);
-    return ((((current + capped) % 10) + 10) % 10);
-  });
-  state.current = { value, time: now, speed, positions };
-  return { positions, speed };
 }

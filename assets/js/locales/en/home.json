@@ -11,9 +11,35 @@
       "transactionsToday": "Transactions today",
       "chargesPerSecond": "Collections/s",
       "payoutsPerSecond": "Payouts/s",
-      "chargeEvent": "Pix received",
-      "payoutEvent": "Pix sent",
+      "volumeToday": "Volume today",
+      "approvalRate": "Approval",
+      "avgConfirmation": "Avg. confirmation",
+      "avgTicket": "Avg. ticket",
+      "peakTps": "Peak TPS",
+      "uptime": "Uptime",
+      "webhooksDelivered": "Webhooks delivered",
+      "latencyP95": "p95 latency",
+      "activeClients": "Active clients",
+      "paid": "Paid",
+      "sent": "Sent",
+      "declined": "Declined",
       "mapLabel": "World map with the Pix transactions being processed in each region"
+    },
+    "map": {
+      "backToWorld": "Back to world",
+      "continents": {
+        "southAmerica": "South America",
+        "northAmerica": "North America",
+        "europe": "Europe",
+        "africa": "Africa",
+        "asia": "Asia",
+        "oceania": "Oceania"
+      }
+    },
+    "partners": {
+      "client": "Client",
+      "partner": "Partner",
+      "server": "Zorvion server"
     }
   }
 }
