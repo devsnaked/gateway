@@ -3,6 +3,7 @@ import { memo, useEffect, useRef, useState, useSyncExternalStore, type CSSProper
 import { FlowCanvas, type ActiveFlow } from "@/components/flow-canvas";
 import { PartnerMarkers } from "@/components/partner-markers";
 import { RequestFlow } from "@/components/request-flow";
+import { WaveAnchor } from "@/components/wave-anchor";
 import { snapToLandMesh, waveOffset, WorldCanvas, type MapView } from "@/components/world-canvas";
 import { continentAt, continentTransform, type ContinentId } from "@/lib/continents";
 import { onFrame } from "@/lib/frame-loop";
@@ -187,7 +188,7 @@ export const LiveWorldMap = memo(function LiveWorldMap({ store, renderTooltip, o
           <RequestFlow
             key={flow.id}
             event={flow}
-            from={from}
+            anchor={(props) => <WaveAnchor at={from} {...props} />}
             starts={starts}
             tooltip={flow.tooltip ? (resolved) => renderTooltip(flow, resolved) : undefined}
             onEnd={flow.tooltip ? onFlowEnd : undefined}

@@ -45,6 +45,12 @@ export function continentSide(id: ContinentId) {
   return CONTINENT_BOXES.find((box) => box.id === id)!.side;
 }
 
+/** Centro da caixa do continente em lat/lng (graus): para onde o globo gira quando ele é tocado. */
+export function continentCenter(id: ContinentId) {
+  const box = CONTINENTS.find((continent) => continent.id === id)!;
+  return { lat: (box.south + box.north) / 2, lng: (box.west + box.east) / 2 };
+}
+
 /** Fração da tela que o continente aproximado ocupa no máximo (largura e altura) e os limites da escala. */
 const FIT = { width: 0.5, height: 0.78 };
 const MIN_SCALE = 1.4;

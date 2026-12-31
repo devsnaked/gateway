@@ -34,9 +34,9 @@ test("clicar num continente aproxima o mapa e Esc volta ao mundo", async ({ page
   const map = page.getByTestId("live-map");
   await expect(map).toBeVisible();
 
-  // um pino no Brasil: o clique sobe até o mapa e aproxima a América do Sul (força: os pinos balançam com as ondas e
-  // nunca ficam "parados" para o Playwright)
-  await page.getByRole("button", { name: /^Serra Digital/ }).click({ force: true });
+  // um pino no sul do Brasil (fora do painel do total, que fica no centro): o clique sobe até o mapa e aproxima a
+  // América do Sul (força: os pinos balançam com as ondas e nunca ficam "parados" para o Playwright)
+  await page.getByRole("button", { name: /^Pampa Shop/ }).click({ force: true });
   const back = page.getByRole("button", { name: /Ver o mundo/ });
   await expect(back).toContainText("América do Sul");
   await expect(map).toHaveCSS("transform", /matrix\((?!1, 0, 0, 1, 0, 0\))/);

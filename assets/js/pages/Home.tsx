@@ -8,12 +8,14 @@ import { CylinderNumber } from "@/components/cylinder-number";
 import { DayVolumeSparkline } from "@/components/day-volume-sparkline";
 import { IntentStatusIcon } from "@/components/intent-status-icon";
 import { LanguageMenu } from "@/components/language-menu";
+import { LiveGlobe } from "@/components/live-globe";
 import { LiveWorldMap, type ScreenPoint } from "@/components/live-world-map";
 import { RollingNumber } from "@/components/rolling-number";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TransferParticle } from "@/components/transfer-particle";
 import { Button } from "@/components/ui/button";
 import { useLiveActivity } from "@/hooks/use-live-activity";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { continentSide, type ContinentId } from "@/lib/continents";
 import { formatMoney } from "@/lib/format";
 import { GLASS_SURFACE } from "@/lib/glass";
@@ -44,6 +46,8 @@ export default function Home() {
   const { auth } = usePage().props;
   const panel = auth.user ? { href: "/dashboard", label: t("home.goToPanel") } : { href: "/login", label: t("home.signIn") };
   const live = useLiveActivity();
+  // celular: globo 3D no lugar do mapa plano (e sem o zoom por continente, que divide a tela)
+  const isMobile = useIsMobile();
   const integer = new Intl.NumberFormat(i18n.language);
   const rate = new Intl.NumberFormat(i18n.language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   // as taxas vão às rodas em décimos (a casa decimal também é uma roda)
@@ -134,17 +138,28 @@ export default function Home() {
       <Head title={t("home.title")} />
       <h1 className="sr-only">{t("home.title")}</h1>
 
-      {/* o mapa cobre a página inteira, inclusive atrás do header transparente; o mapa em si fica abaixo dele (pt-16) */}
-      <LiveWorldMap
-        className="absolute inset-0 pt-16 duration-1000 animate-in fade-in-0"
-        style={MAP_MASK}
-        store={live.store}
-        renderTooltip={renderTooltip}
-        onFlowEnd={launchParticle}
-        zoom={zoom}
-        onZoom={requestZoom}
-        label={t("home.live.mapLabel")}
-      />
+      {isMobile ? (
+        // celular: globo 3D no alto da tela, o total e as métricas embaixo dele
+        <LiveGlobe
+          className="absolute inset-x-0 top-14 h-[54svh] duration-1000 animate-in fade-in-0"
+          store={live.store}
+          renderTooltip={renderTooltip}
+          onFlowEnd={launchParticle}
+          label={t("home.live.mapLabel")}
+        />
+      ) : (
+        // o mapa cobre a página inteira, inclusive atrás do header transparente; o mapa em si fica abaixo dele (pt-16)
+        <LiveWorldMap
+          className="absolute inset-0 pt-16 duration-1000 animate-in fade-in-0"
+          style={MAP_MASK}
+          store={live.store}
+          renderTooltip={renderTooltip}
+          onFlowEnd={launchParticle}
+          zoom={zoom}
+          onZoom={requestZoom}
+          label={t("home.live.mapLabel")}
+        />
+      )}
 
       {particles.map((particle) => (
         <TransferParticle
@@ -182,9 +197,9 @@ export default function Home() {
         </div>
       </header>
 
-      {/* pb-16 compensa a altura do header: o bloco fica no centro exato da tela; o main deixa o mouse passar para os
-          marcadores do mapa (só o bloco de dados o recebe) */}
-      <main className="pointer-events-none relative flex min-h-0 flex-1 flex-col justify-center pb-16">
+      {/* desktop: pb-16 compensa a altura do header e o bloco fica no centro exato da tela; celular: o bloco desce para
+          baixo do globo. O main deixa o mouse passar para o mapa (só o bloco de dados o recebe) */}
+      <main className="pointer-events-none relative flex min-h-0 flex-1 flex-col justify-end pb-24 md:justify-center md:pb-16">
         {/* sem caixas: tipografia limpa direto sobre o mapa (rótulos pequenos em caixa alta, valores embaixo) */}
         {/* desliza para o lado oposto ao continente aproximado (num elemento à parte: a seção tem animação de entrada) */}
         <div className="relative mx-auto max-w-[calc(100%-2rem)]" style={shift}>
@@ -218,49 +233,52 @@ export default function Home() {
             <p
               ref={totalRef}
               data-testid="live-total"
-              className="mt-2 text-5xl font-semibold tracking-tight tabular-nums sm:text-7xl"
+              className="mt-2 text-4xl font-semibold tracking-tight tabular-nums md:text-7xl"
             >
               <CylinderNumber read={() => shown.total} format={formatMoney} />
             </p>
 
             {/* principais: quantidade e ritmo de entrada e saída (compactos: o total é o destaque) */}
-            <dl className="mt-4 flex items-start justify-center gap-8 sm:gap-10">
+            <dl className="mt-3 flex items-start justify-center gap-4 md:mt-4 md:gap-10">
               <div className="flex flex-col items-center gap-0.5">
-                <dt className={cn(LABEL, "text-[10px]")}>{t("home.live.transactionsToday")}</dt>
-                <dd className="text-xl font-semibold tabular-nums">
+                <dt className={cn(LABEL, "text-[9px] md:text-[10px]")}>{t("home.live.transactionsToday")}</dt>
+                <dd className="text-lg font-semibold tabular-nums md:text-xl">
                   <RollingNumber read={() => shown.count} format={integer.format} />
                 </dd>
               </div>
               <div className="flex flex-col items-center gap-0.5">
-                <dt className={cn(LABEL, "flex items-center gap-1.5 text-[10px]")}>
+                <dt className={cn(LABEL, "flex items-center gap-1.5 text-[9px] md:text-[10px]")}>
                   <span className="size-1.5 rounded-full bg-positive" />
                   {t("home.live.chargesPerSecond")}
                 </dt>
-                <dd data-testid="live-charges-rate" className="text-xl font-semibold tabular-nums">
+                <dd data-testid="live-charges-rate" className="text-lg font-semibold tabular-nums md:text-xl">
                   <RollingNumber read={() => shown.charge * 10} format={formatTenths} />
                 </dd>
               </div>
               <div className="flex flex-col items-center gap-0.5">
-                <dt className={cn(LABEL, "flex items-center gap-1.5 text-[10px]")}>
+                <dt className={cn(LABEL, "flex items-center gap-1.5 text-[9px] md:text-[10px]")}>
                   <span className="size-1.5 rounded-full bg-negative" />
                   {t("home.live.payoutsPerSecond")}
                 </dt>
-                <dd data-testid="live-payouts-rate" className="text-xl font-semibold tabular-nums">
+                <dd data-testid="live-payouts-rate" className="text-lg font-semibold tabular-nums md:text-xl">
                   <RollingNumber read={() => shown.payout * 10} format={formatTenths} />
                 </dd>
               </div>
             </dl>
 
-            <span aria-hidden className="mt-4 h-px w-12 bg-border" />
+            <span aria-hidden className="mt-3 h-px w-12 bg-border md:mt-4" />
 
-            {/* saúde do gateway: duas linhas de quatro métricas secundárias, com um divisor entre elas */}
-            <dl className="mt-4 grid grid-cols-4 gap-x-4 gap-y-2.5" data-testid="live-metrics">
+            {/* saúde do gateway: métricas secundárias em dois grupos de quatro, com um divisor entre os grupos; no celular
+                os rótulos encolhem e quebram linha para caber em quatro colunas (o painel fica baixo e o globo maior) */}
+            <dl className="mt-3 grid grid-cols-4 gap-x-3 gap-y-2 md:mt-4 md:gap-x-4 md:gap-y-2.5" data-testid="live-metrics">
               {metrics.map(({ key, read, format }, index) => (
                 <Fragment key={key}>
-                  {index === 4 && <div aria-hidden className="col-span-4 h-px bg-border/60" />}
+                  {index === 4 && <div aria-hidden className="col-span-full h-px bg-border/60" />}
                   <div className="flex flex-col items-center gap-0.5">
-                    <dt className={cn(LABEL, "text-[9px] tracking-[0.12em]")}>{t(`home.live.${key}`)}</dt>
-                    <dd className="text-xs font-medium tabular-nums">
+                    <dt className={cn(LABEL, "text-[8px] leading-tight tracking-[0.1em] whitespace-normal md:text-[9px] md:tracking-[0.12em] md:whitespace-nowrap")}>
+                      {t(`home.live.${key}`)}
+                    </dt>
+                    <dd className="text-[11px] font-medium tabular-nums md:text-xs">
                       <RollingNumber read={read} format={format} />
                     </dd>
                   </div>
@@ -272,12 +290,12 @@ export default function Home() {
       </main>
 
       {/* volume do dia por hora, no rodapé da página */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center duration-1000 animate-in fade-in-0">
+      <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 flex justify-center duration-1000 animate-in fade-in-0 md:bottom-6">
         <div className="flex flex-col items-center gap-1.5" style={shift}>
           <span className={LABEL}>{t("home.live.volumeToday")}</span>
           <DayVolumeSparkline
             data={live.hourly}
-            className="pointer-events-auto h-16"
+            className="pointer-events-auto h-12 md:h-16"
             style={{ width: blockWidth ?? "min(56rem, calc(100vw - 3rem))" }}
           />
         </div>
